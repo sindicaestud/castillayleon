@@ -60,8 +60,8 @@ h1.centro{font:900 35px/1.2 Lato,Arial,sans-serif;color:var(--rojo);text-align:c
 .entradilla a:hover,.texto a:not(.boton):hover,.entradilla a:focus-visible{text-decoration:underline}
 .firma{font:900 16px/1.35 Lato,Arial,sans-serif;text-align:center;margin:0 0 46px}
 .firma span{color:#737373}
-.dos:has(#articulo){column-gap:33px}
-#articulo{font:17.28px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.dos:has(.texto){column-gap:33px}
+.texto{font:17.28px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 @media(max-width:600px){h1.centro{font-size:27px;margin-bottom:22px}.firma{margin-bottom:30px}}
 .entradilla{line-height:1.35;margin:0 24px 20px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pie{margin-top:auto;background:var(--gris);text-align:center;font-size:12.5px;padding:4px 8px;color:#555}
