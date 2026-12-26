@@ -33,10 +33,24 @@
     ? `<img class="foto" loading="lazy" alt="" src="${esc(n.imagen)}">`
     : `<span class="foto cartel" style="--c:${cat(n)[1]}"><b>${rotulo === false ? "" : esc(cat(n)[0])}</b></span>`;
   const url = n => esc(n.url);
+  // Entradilla con formato: solo negrita, cursiva, listas y enlaces seguros.
+  function rico(html) {
+    const limpia = nodo => [...nodo.childNodes].map(h => {
+      if (h.nodeType === 3) return esc(h.data);
+      if (h.nodeType !== 1 || /^(SCRIPT|STYLE|IFRAME|IMG|FIGURE)$/.test(h.tagName)) return "";
+      const d = limpia(h), t = h.tagName.toLowerCase();
+      if (t === "a") return /^(https?:|mailto:|tel:|\/)/i.test(h.getAttribute("href") || "") ? `<a href="${esc(h.getAttribute("href"))}">${d}</a>` : d;
+      if (/^h[1-6]$/.test(t)) return `<p><strong>${d}</strong></p>`;
+      if (t === "br") return "<br>";
+      if (t === "p" && !d.trim()) return "";
+      return /^(p|strong|b|em|i|ul|ol|li)$/.test(t) ? `<${t}>${d}</${t}>` : d;
+    }).join("");
+    return limpia(new DOMParser().parseFromString(html || "", "text/html").body);
+  }
   // Solo la imagen y el titular son enlace, para poder seleccionar el texto.
   const enlaceFoto = n => `<a class="ver" href="${url(n)}" tabindex="-1" aria-hidden="true">${foto(n)}</a>`;
   const titular = n => `<h2><a href="${url(n)}">${esc(n.titulo)}</a></h2>`;
-  const resto = n => `<p>${esc(plano(n.texto))}</p><div class="pie">${fecha(n.fecha)}<b>${esc(cat(n)[0])}</b></div>`;
+  const resto = n => `<div class="entradilla">${rico(n.entradilla)}</div><div class="pie">${fecha(n.fecha)}<b>${esc(cat(n)[0])}</b></div>`;
   const card = n => `<article class="card">${enlaceFoto(n)}${titular(n)}${resto(n)}</article>`;
   const destacada = n => `<article class="card grande"><div class="tapa">${enlaceFoto(n)}${titular(n)}</div>${resto(n)}</article>`;
   const mini = n => `<a class="mini" href="${url(n)}">${foto(n, false)}<span>${esc(n.titulo)}</span></a>`;
