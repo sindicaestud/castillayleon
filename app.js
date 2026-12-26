@@ -1,5 +1,7 @@
 (function () {
-  const C = window.CONFIG;
+  const K = window.CONFIG, G = K.general || {}, B = K.botones || {};
+  const C = { nombre: K.nombre, subtitulo: K.subtitulo, webEstatal: K.webEstatal, borrador: !!G.borrador, email: G.email || "" };
+  const enlace = k => (B[k] && B[k].enlace) || "";
   const N = [...window.NOTICIAS].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const CAT = {
     movimiento: ["Movimiento estudiantil", "#be1622"],
@@ -23,34 +25,33 @@
   const segura = u => /^https?:\/\//i.test(u) ? u : "#";
   const cat = n => CAT[n.categoria] || CAT.movimiento;
   const fecha = f => new Date(f + "T12:00").toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" });
-  const plano = t => t.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
-  const formato = t => t.split(/\n\s*\n/).map(p => "<p>" + esc(p)
-    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>')
-    .replace(/\n/g, "<br>") + "</p>").join("");
+  const plano = t => new DOMParser().parseFromString(t || "", "text/html").body.textContent;
   const hueco = t => C.borrador ? `<span class="hueco">${t}</span>` : "";
 
   const foto = (n, rotulo) => n.imagen
-    ? `<img class="foto" loading="lazy" alt="" src="${esc(/^https?:/i.test(n.imagen) ? n.imagen : "img/" + n.imagen)}">`
+    ? `<img class="foto" loading="lazy" alt="" src="${esc(n.imagen)}">`
     : `<span class="foto cartel" style="--c:${cat(n)[1]}"><b>${rotulo === false ? "" : esc(cat(n)[0])}</b></span>`;
-  const url = n => "noticia.html?id=" + encodeURIComponent(n.id);
+  const url = n => esc(n.url);
   const card = (n, extra) => `<a class="card ${extra || ""}" href="${url(n)}">${foto(n)}<h2>${esc(n.titulo)}</h2>
     <p>${esc(plano(n.texto))}</p><div class="pie">${fecha(n.fecha)}<b>${esc(cat(n)[0])}</b></div></a>`;
   const mini = n => `<a class="mini" href="${url(n)}">${foto(n, false)}<span>${esc(n.titulo)}</span></a>`;
   // Botón con imagen subida desde el gestor, o el de color si no hay imagen.
-  const imagen = k => (C.imagenes || {})[k];
+  const imagen = k => {
+    if (k === "logo") return G.logo ? { src: G.logo } : null;
+    return B[k] && B[k].imagen ? { src: B[k].imagen, texto: B[k].texto_encima } : null;
+  };
   const conImagen = (k, texto) => { const i = imagen(k);
     return `<img src="${esc(i.src)}" alt="${i.texto ? "" : esc(texto)}">` + (i.texto ? `<span class="encima">${esc(texto)}</span>` : ""); };
   const banda = (k, href, t, s) => imagen(k)
     ? `<a class="foto-boton" href="${href}">${conImagen(k, t)}</a>`
     : `<a class="banda" href="${href}"><b>${t}</b>${s}</a>`;
   const redes = () => `<div class="redes">` + Object.entries(REDES).map(([k, r]) => {
-    if (imagen(k) && (C.redes[k] || C.borrador)) {
+    if (imagen(k) && (enlace(k) || C.borrador)) {
       const h = conImagen(k, r[0] + " " + r[1]);
-      return C.redes[k] ? `<a class="foto-boton" href="${esc(segura(C.redes[k]))}">${h}</a>` : `<div class="foto-boton falta">${h}<span class="hueco">Falta el enlace</span></div>`;
+      return enlace(k) ? `<a class="foto-boton" href="${esc(segura(enlace(k)))}">${h}</a>` : `<div class="foto-boton falta">${h}<span class="hueco">Falta el enlace</span></div>`;
     }
     const dentro = `<i aria-hidden="true">${r[2]}</i><span><b>${r[0].toUpperCase()}</b> ${r[1]}`;
-    if (C.redes[k]) return `<a class="red" style="--c:${r[3]}" href="${esc(segura(C.redes[k]))}">${dentro}</span></a>`;
+    if (enlace(k)) return `<a class="red" style="--c:${r[3]}" href="${esc(segura(enlace(k)))}">${dentro}</span></a>`;
     return C.borrador ? `<div class="red falta" style="--c:${r[3]}">${dentro} (falta enlace)</span></div>` : "";
   }).join("") + `</div>`;
 
@@ -108,7 +109,7 @@
   if (pagina === "noticias" && z) {
     const c = CAT[P.get("cat")] ? P.get("cat") : "", q = (P.get("q") || "").trim();
     const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const l = N.filter(n => (!c || n.categoria === c) && (!q || norm(n.titulo + " " + n.texto).includes(norm(q))));
+    const l = N.filter(n => (!c || n.categoria === c) && (!q || norm(n.titulo + " " + plano(n.texto)).includes(norm(q))));
     const t = q ? "Resultados: " + q : c ? CAT[c][0] : "Noticias";
     document.title = t + " | " + C.nombre;
     z.innerHTML = `<h1 class="titulo">${esc(t)}</h1>` + rejilla(l, "?" + (c ? `cat=${c}&` : "") + (q ? `q=${encodeURIComponent(q)}&` : ""));
@@ -116,19 +117,20 @@
   if (pagina === "cronicas") z.innerHTML = `<h1 class="titulo">Crónicas y fotos</h1>` + rejilla(N.filter(n => n.cronica), "?");
   const art = $("#articulo");
   if (art) {
-    const n = N.find(x => x.id === P.get("id"));
-    if (n) document.title = n.titulo + " | " + C.nombre;
-    art.innerHTML = n ? `${foto(n)}<h1 class="centro">${esc(n.titulo)}</h1><p><small>${fecha(n.fecha)} · ${esc(cat(n)[0])}</small></p>${formato(n.texto)}` : `<h1 class="centro">Noticia no encontrada</h1><p><a href="noticias.html">Ver todas las noticias</a></p>`;
+    const n = N.find(x => x.url === art.dataset.url);
+    if (n) {
+      art.insertAdjacentHTML("afterbegin", foto(n));
+      art.querySelector("h1").insertAdjacentHTML("afterend", `<p><small>${fecha(n.fecha)} · ${esc(cat(n)[0])}</small></p>`);
+    }
   }
   const lat = $("#lateral");
   if (lat) lat.innerHTML = redes() + `<div class="lista">${N.slice(0, 6).map(mini).join("")}</div>`;
   const prov = $("#provincias");
-  if (prov) prov.innerHTML = Object.entries(C.provincias).filter(([, v]) => v || C.borrador)
+  if (prov) prov.innerHTML = (K.provincias || []).map(p => [p.nombre, p.contacto]).filter(([, v]) => v || C.borrador)
     .map(([k, v]) => `<details><summary>${esc(k)}</summary><div>${v ? esc(v) : hueco("Falta el contacto de esta provincia")}</div></details>`).join("");
   document.querySelectorAll("[data-email]").forEach(e => {
     e.innerHTML = C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : hueco("falta el correo");
   });
   document.querySelectorAll("[data-estatal]").forEach(e => { e.href = C.webEstatal; });
-  window.CATEGORIAS = CAT;
-  window.BOTONES = { logo: "Logo de la cabecera", instagram: "Instagram", tiktok: "TikTok", x: "X", facebook: "Facebook", youtube: "YouTube", whatsapp: "WhatsApp", telegram: "Telegram", afiliate: "Afíliate", newsletter: "Newsletter", encuentranos: "Encuéntranos" };
+  document.querySelectorAll("[data-dato]").forEach(e => { e.innerHTML = G[e.dataset.dato] ? esc(G[e.dataset.dato]) : hueco(e.dataset.falta); });
 })();

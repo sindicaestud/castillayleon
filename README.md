@@ -1,19 +1,12 @@
 # Web de la sección de Castilla y León
 
-## Publicarla gratis en GitHub Pages
+- **Web:** https://sindicaestud.github.io/castillayleon/
+- **Panel (Sveltia CMS):** https://sindicaestud.github.io/castillayleon/admin/
 
-1. Crea una cuenta en github.com y un repositorio **público**, por ejemplo `castillayleon`.
-2. Pulsa **Add file > Upload files** y arrastra todo el contenido de esta carpeta, no la carpeta entera. `index.html` debe quedar en la raíz. Pulsa **Commit changes**.
-3. Ve a **Settings > Pages**. En **Source** elige **Deploy from a branch**, rama **main** y carpeta **/(root)**. Guarda.
-4. En unos minutos estará en `https://TU-USUARIO.github.io/castillayleon/`.
+Para entrar en el panel: **Iniciar sesión con un token de acceso**. El token se crea en GitHub (Settings > Developer settings > Fine-grained tokens), solo para este repositorio y con **Contents: Read and write**. El navegador lo recuerda: cierra sesión en ordenadores compartidos. Si se filtra, bórralo en GitHub.
 
-## Poner los datos
+Desde el panel se cambian las noticias (`_noticias`), el logo, los botones, el correo, las provincias y los datos de privacidad (`_data`). Las fotos van a `img/subidas`. GitHub Pages reconstruye la web con Jekyll en cada cambio.
 
-Todo se cambia desde `gestor.html` en la web publicada: imágenes y enlaces de los botones, noticias, correo y provincias.
-La primera vez necesitas una clave de GitHub; el propio gestor explica cómo crearla. Dale acceso solo a este repositorio.
-
-Completa a mano los huecos amarillos de `privacidad.html`.
-
-Solo puede guardar cambios quien tenga una clave con permiso. Si una clave se pierde o se filtra, bórrala en GitHub.
+Si cambia la dirección de la web, hay que actualizar `_config.yml` y `admin/config.yml`.
 
 Antes de publicar fotos, comprueba que tenéis permiso, sobre todo si salen menores.
