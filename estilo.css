@@ -13,11 +13,11 @@ img{max-width:100%}
 /* Cabecera */
 header{background:linear-gradient(var(--rojo) 0 88px,var(--gris) 88px);box-shadow:0 3px 8px #0003;position:relative;z-index:5}
 header .w{display:grid;grid-template-columns:230px 1fr;position:relative}
-header .w::before{content:"";position:absolute;right:calc(100% - 245px);top:0;width:100vw;height:88px;background:var(--fondo);clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%)}
+header .w::before{content:"";position:absolute;right:calc(100% - 264px);top:0;width:100vw;height:88px;background:var(--fondo);clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%)}
 .marca{grid-row:1/3;position:relative;align-self:center;text-decoration:none;color:#fff;background:var(--oscuro);padding:16px 14px;margin-right:22px;border-left:8px solid #f5b700}
 .marca b{display:block;font:900 31px/1 Lato,Arial,sans-serif;text-transform:uppercase}
 .marca span{display:block;font-size:12.5px;line-height:1.3;margin-top:8px}
-.arriba{height:88px;display:flex;align-items:center;justify-content:flex-end;gap:28px;padding-left:40px}
+.arriba{height:88px;display:flex;align-items:center;justify-content:flex-end;gap:28px;padding-left:48px}
 .arriba>a{color:#fff;font-size:14px;margin-right:auto}
 .buscar{display:flex}
 .buscar input{width:250px;height:40px;border:0;padding:0 13px;font:inherit;font-size:16px}
@@ -49,7 +49,7 @@ h1.centro{font:900 33px/1.25 Lato,Arial,sans-serif;color:var(--rojo);text-align:
 .cartel b{position:relative;font:900 clamp(20px,2.4vw,30px)/1.05 Lato,Arial,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
 .card h2{font-size:22px;line-height:1.2;color:#555;text-align:center;margin:22px 22px 14px}
 .card:hover h2{color:var(--rojo)}
-.card p{margin:0 24px 20px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card p{line-height:1.35;margin:0 24px 20px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pie{margin-top:auto;background:var(--gris);text-align:center;font-size:12.5px;padding:4px 8px;color:#555}
 .pie b{color:#000;border-left:2px solid #000;margin-left:6px;padding-left:7px}
 .principal{display:flex;flex-direction:column}
