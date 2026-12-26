@@ -158,13 +158,6 @@ singletons:
         fields:
           - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-      - name: encuentranos
-        label: Encuéntranos
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
   - name: provincias
     label: Contacto por provincias
     icon: location_on
