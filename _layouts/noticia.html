@@ -2,13 +2,14 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="{{ site.baseurl }}/">
 <title>{{ page.title | escape }} | Castilla y León</title>
-{% assign resumen = content | strip_html | normalize_whitespace | truncate: 180 %}<meta name="description" content="{{ resumen | escape_once }}">
+{% assign resumen = page.entradilla | default: content | markdownify | strip_html | normalize_whitespace | truncate: 180 %}<meta name="description" content="{{ resumen | escape_once }}">
 <meta property="og:type" content="article"><meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ resumen | escape_once }}"><meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
 {% if page.imagen and page.imagen != "" %}<meta property="og:image" content="{% unless page.imagen contains '://' %}{{ site.url }}{% endunless %}{{ page.imagen | escape }}">{% endif %}
 <link rel="stylesheet" href='estilo.css?v={{ site.time | date: "%s" }}'></head>
 <body data-page="noticias"><main class="w dos"><article class="texto" id="articulo" data-url="{{ page.url | remove_first: '/' }}">
 <h1 class="centro">{{ page.title | escape }}</h1>
+{% if page.entradilla and page.entradilla != "" %}<div class="intro">{{ page.entradilla | markdownify }}</div>{% endif %}
 {{ content }}
 </article><aside id="lateral"></aside></main>
 <script src='config.js?v={{ site.time | date: "%s" }}'></script><script src='noticias.js?v={{ site.time | date: "%s" }}'></script><script src='app.js?v={{ site.time | date: "%s" }}'></script></body></html>
