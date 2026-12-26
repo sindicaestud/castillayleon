@@ -1,11 +1,12 @@
 ---
 ---
-<!DOCTYPE html>
+{% for p in site.paginas %}{% if p.path contains "_paginas/contacto." %}{% assign pag = p %}{% endif %}{% endfor %}<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contacto | Castilla y León</title><link rel="stylesheet" href='estilo.css?v={{ site.time | date: "%s" }}'></head>
-<body data-page="afiliate"><main class="w dos"><article class="texto">
-<h1 class="centro">Contacta con nosotros</h1>
-<p>Somos la sección de Castilla y León. Escríbenos si quieres organizarte, si hay un problema en tu centro o si quieres contarnos una movilización.</p>
+<title>{{ pag.title | escape }} | Castilla y León</title><link rel="stylesheet" href='estilo.css?v={{ site.time | date: "%s" }}'></head>
+<body data-page="afiliate"><main class="w dos"><article class="texto pagina">
+{% if pag.imagen and pag.imagen != "" %}<img class="foto" src="{{ pag.imagen | escape }}" alt="">{% endif %}
+<h1 class="centro">{{ pag.title | escape }}</h1>
+{{ pag.content | markdownify }}
 <div class="nota centrado"><b>Correo:</b> <span data-email></span></div>
 <div id="provincias"></div>
 </article><aside id="lateral"></aside></main>

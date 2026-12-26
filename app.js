@@ -158,6 +158,11 @@
       art.querySelector("h1").insertAdjacentHTML("afterend", `<p><small>${fecha(n.fecha)} · ${esc(cat(n)[0])}</small></p>`);
     }
   }
+  // En las páginas, un enlace en negrita solo en su línea se ve como botón.
+  document.querySelectorAll(".pagina>p").forEach(p => {
+    const l = p.querySelector("a");
+    if (l && p.querySelector("strong") && l.textContent.trim() === p.textContent.trim()) { l.className = "boton"; p.className = "centrado"; }
+  });
   const lat = $("#lateral");
   if (lat) lat.innerHTML = redes() + `<div class="lista">${N.slice(0, 6).map(mini).join("")}</div>`;
   const prov = $("#provincias");

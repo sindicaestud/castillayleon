@@ -184,3 +184,4 @@ footer li{border-bottom:1px solid #fff6;padding:10px 6px}
 @media(max-width:600px){.caja.con-insta{grid-template-columns:minmax(0,1fr)}.caja.con-insta .redes{grid-template-columns:1fr 1fr}
 .card .tapa h2{position:static;padding:16px 18px 0;font-size:21px}}
 .foto-boton:hover img{filter:brightness(1.08)}
+.texto{overflow-wrap:anywhere;min-width:0}

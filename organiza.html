@@ -1,15 +1,11 @@
 ---
 ---
-<!DOCTYPE html>
+{% for p in site.paginas %}{% if p.path contains "_paginas/organiza." %}{% assign pag = p %}{% endif %}{% endfor %}<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Organízate en tu centro | Castilla y León</title><link rel="stylesheet" href='estilo.css?v={{ site.time | date: "%s" }}'></head>
-<body data-page="afiliate"><main class="w dos"><article class="texto">
-<h1 class="centro">Organízate en tu centro de estudios</h1>
-<p>Con un grupo organizado en el instituto o la facultad es más fácil convocar asambleas, repartir información y responder si la dirección pone trabas.</p>
-<h2>Cómo empezar</h2>
-<ol><li>Habla con compañeras y compañeros que quieran participar.</li>
-<li>Escríbenos y te ayudamos a preparar la primera reunión: <span data-email></span>.</li>
-<li>Descarga la guía de legalización de Castilla y León en la web estatal y sigue sus pasos.</li></ol>
-<p class="centrado"><a class="boton" data-estatal href="#">Buscar la guía en la web estatal</a></p>
+<title>{{ pag.title | escape }} | Castilla y León</title><link rel="stylesheet" href='estilo.css?v={{ site.time | date: "%s" }}'></head>
+<body data-page="afiliate"><main class="w dos"><article class="texto pagina">
+{% if pag.imagen and pag.imagen != "" %}<img class="foto" src="{{ pag.imagen | escape }}" alt="">{% endif %}
+<h1 class="centro">{{ pag.title | escape }}</h1>
+{{ pag.content | markdownify }}
 </article><aside id="lateral"></aside></main>
 <script src='config.js?v={{ site.time | date: "%s" }}'></script><script src='noticias.js?v={{ site.time | date: "%s" }}'></script><script src='app.js?v={{ site.time | date: "%s" }}'></script></body></html>
