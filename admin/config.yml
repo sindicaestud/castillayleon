@@ -108,7 +108,8 @@ collections:
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
+          - { name: body, label: Texto encima del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
+          - { name: debajo, label: Texto debajo del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
       - name: privacidad
         label: Política de privacidad
         file: _paginas/privacidad.md
