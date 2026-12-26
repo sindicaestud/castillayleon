@@ -102,8 +102,10 @@
   // Cabecera y pie comunes
   const pagina = document.body.dataset.page;
   const item = (id, href, t, s, sub) => `<div><a class="${pagina === id ? "on" : ""}" href="${href}">${t}${s ? `<small>${s}</small>` : ""}</a>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
-  const subNoticias = Object.entries(CAT).map(([k, v]) => `<a href="noticias.html?cat=${k}">${v[0]}</a>`).join("");
-  const subAfiliate = `<a href="afiliate.html">Afíliate</a><a href="contacto.html">Contacta con nosotros</a><a href="organiza.html">Organízate en tu centro</a><a href="newsletter.html">Newsletter</a>`;
+  const opcion = (href, t, s) => `<a href="${href}">${t}${s ? `<small>${s}</small>` : ""}</a>`;
+  // La primera palabra de cada sección va en negrita y el resto debajo, en gris.
+  const subNoticias = Object.entries(CAT).map(([k, v]) => { const [t, ...s] = v[0].split(" "); return opcion("noticias.html?cat=" + k, t, s.join(" ")); }).join("");
+  const subAfiliate = opcion("afiliate.html", "Afíliate", "al sindicato") + opcion("organiza.html", "Legaliza", "el sindicato en tu IES") + opcion("contacto.html", "Contacta", "con nosotros");
   document.body.insertAdjacentHTML("afterbegin",
     (C.borrador ? `<div class="aviso">Web en preparación: faltan datos por completar</div>` : "") +
     `<header><div class="w">
