@@ -60,6 +60,7 @@ collections:
       - { name: imagen, label: Foto o cartel, widget: image, required: false, hint: "Sin foto se dibuja un cartel con el color de la sección." }
       - { name: destacada, label: Destacar en la portada, widget: boolean, default: false, required: false, hint: "Si hay varias destacadas, sale la más reciente." }
       - { name: cronica, label: Mostrar en Crónicas y fotos, widget: boolean, default: false, required: false }
+      - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto bajo el titular, con negritas y enlaces. En las tarjetas se ven 3 o 4 líneas. Vacía, se usa el principio del texto." }
       - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list] }
 
 singletons:
