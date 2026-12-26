@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Afiliación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f1f1f1;
+            padding: 10px;
+        }
+
+        .form-container {
+            background-color: #f1f1f1;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -8px 12px;
+        }
+
+        .form-group {
+            flex: 1 0 300px;
+            padding: 0 8px;
+            margin-bottom: 12px;
+        }
+
+        .form-group.full-width {
+            flex: 1 0 100%;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .required::after {
+            content: " *";
+            color: #d32f2f;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background-color: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #d32f2f;
+            box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2);
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 5px;
+        }
+
+        .checkbox-container input {
+            width: auto;
+            margin-right: 8px;
+            margin-top: 3px;
+        }
+
+        .checkbox-container label {
+            font-weight: normal;
+            line-height: 1.4;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-container a {
+            color: #d32f2f;
+            text-decoration: none;
+        }
+
+        .checkbox-container a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background-color: #b71c1c;
+        }
+
+        .submit-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 30px 20px;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .success-message h2 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            font-weight: 900;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .success-message .divider {
+            width: 60px;
+            height: 3px;
+            background: #d32f2f;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+        }
+
+        .success-message .whatsapp-message {
+            background-color: #d32f2f;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: 'Lato', sans-serif;
+            border: 2px solid #b71c1c;
+        }
+
+        .success-message .email-message {
+            background-color: #ffffff;
+            color: #333333;
+            padding: 16px 20px;
+            border-radius: 4px;
+            font-size: 1rem;
+            border: 2px solid #d32f2f;
+            font-weight: 500;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .success-message .email-message strong {
+            color: #d32f2f;
+            font-weight: 900;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .success-message .email-message .email-link {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: #d32f2f;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s;
+            font-family: 'Lato', sans-serif;
+            border: 2px solid #b71c1c;
+        }
+
+        .success-message .email-message .email-link:hover {
+            background-color: #b71c1c;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 15px 12px;
+            }
+
+            .form-group {
+                flex: 1 0 100%;
+            }
+
+            input, select, textarea {
+                padding: 9px 11px;
+            }
+
+            .success-message h2 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 12px 10px;
+            }
+
+            body {
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div id="message" class="message"></div>
+
+    <form id="contactForm">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="nombre" class="required">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="apellidos" class="required">Apellidos</label>
+                <input type="text" id="apellidos" name="apellidos" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="telefono" class="required">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="required">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="provincia" class="required">Provincia</label>
+                <select id="provincia" name="provincia" required>
+                    <option value="">Elige Provincia</option>
+                    <option value="Ávila">Ávila</option>
+                    <option value="Burgos">Burgos</option>
+                    <option value="León">León</option>
+                    <option value="Palencia">Palencia</option>
+                    <option value="Salamanca">Salamanca</option>
+                    <option value="Segovia">Segovia</option>
+                    <option value="Soria">Soria</option>
+                    <option value="Valladolid">Valladolid</option>
+                    <option value="Zamora">Zamora</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="localidad" class="required">Localidad</label>
+                <input type="text" id="localidad" name="localidad" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="codigoPostal" class="required">Código Postal</label>
+                <input type="text" id="codigoPostal" name="codigoPostal"
+                       pattern="[0-9]{5}" maxlength="5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="centroEstudios">Centro de estudios (opcional)</label>
+                <input type="text" id="centroEstudios" name="centroEstudios">
+            </div>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group full-width">
+                <div class="checkbox-container">
+                    <input type="checkbox" id="privacidad" name="privacidad" required>
+                    <label for="privacidad">
+                        He leído y acepto la
+                        <a href="https://www.sindicatodeestudiantescyl.net/comunidad/politica-de-privacidad"
+                           target="_blank" rel="noopener">
+                            política de privacidad
+                        </a> *
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <div class="checkbox-container">
+                    <input type="checkbox" id="newsletter" name="newsletter">
+                    <label for="newsletter">
+                        Deseo suscribirme a la newsletter para recibir novedades y comunicaciones por email
+                    </label>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+            Enviar
+        </button>
+
+    </form>
+
+    <div id="successMessage" class="success-message hidden">
+
+        <h2>¡Formulario enviado correctamente!</h2>
+
+        <div class="divider"></div>
+
+        <div class="whatsapp-message">
+            💬 Nos pondremos cuanto antes en contacto contigo por WhatsApp
+        </div>
+
+        <div id="emailMessage" class="email-message hidden">
+            Te hemos enviado un mail de confirmación<br>
+            <strong>Te recomendamos mirar la bandeja de SPAM</strong>
+            por si se ha colado allí
+            <br><br>
+
+            <a href="#" id="openEmailLink" class="email-link">
+                Abrir correo
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbw6U7ykdMoBTlEAWA7yVKHg1R-7w1lTwgXaWdfXdLKwl1AewobdfNPIrLdLiulduMoNvA/exec";
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const form = document.getElementById('contactForm');
+    const messageDiv = document.getElementById('message');
+    const submitBtn = document.getElementById('submitBtn');
+    const successMessage = document.getElementById('successMessage');
+    const emailMessage = document.getElementById('emailMessage');
+    const openEmailLink = document.getElementById('openEmailLink');
+
+    form.addEventListener('submit', async function(e) {
+
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+
+        const newsletterChecked =
+            document.getElementById('newsletter').checked;
+
+        const userEmail =
+            document.getElementById('email').value.trim();
+
+        const formData = {
+            nombre: document.getElementById('nombre').value.trim(),
+            apellidos: document.getElementById('apellidos').value.trim(),
+            telefono: document.getElementById('telefono').value.trim(),
+            email: userEmail,
+            provincia: document.getElementById('provincia').value,
+            localidad: document.getElementById('localidad').value.trim(),
+            codigoPostal: document.getElementById('codigoPostal').value.trim(),
+            centroEstudios: document.getElementById('centroEstudios').value.trim(),
+            privacidad: document.getElementById('privacidad').checked
+                ? 'privacidad aceptada' : 'no aceptada',
+            newsletter: newsletterChecked ? 'Sí' : 'No',
+            fecha: new Date().toLocaleString('es-ES'),
+            origen: 'Formulario Web Sindicato Estudiantes'
+        };
+
+        try {
+
+            const params = new URLSearchParams(formData).toString();
+
+            await fetch(URL_APPS_SCRIPT, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: params
+            });
+
+            if (newsletterChecked && userEmail) {
+                openEmailLink.href = 'mailto:' + userEmail;
+            }
+
+            form.classList.add('hidden');
+            successMessage.classList.remove('hidden');
+
+            if (newsletterChecked) {
+                emailMessage.classList.remove('hidden');
+            }
+
+        } catch (error) {
+
+            console.error('Error enviando formulario:', error);
+
+            showMessage(
+                'No se ha podido conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.',
+                'error'
+            );
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar';
+
+        }
+
+    });
+
+    function showMessage(text, type) {
+
+        messageDiv.textContent = text;
+        messageDiv.className = 'message ' + type;
+        messageDiv.style.display = 'block';
+
+    }
+
+    const codigoPostalInput =
+        document.getElementById('codigoPostal');
+
+    codigoPostalInput.addEventListener('input', function() {
+        const cp = this.value.replace(/\D/g, '');
+        this.value = cp.slice(0, 5);
+    });
+
+    const telefonoInput =
+        document.getElementById('telefono');
+
+    telefonoInput.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '');
+    });
+
+});
+
+</script>
+
+</body>
+</html>
