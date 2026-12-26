@@ -1,37 +1,44 @@
 {
+  "publicacion": "https://www.instagram.com/p/DgiB_GziBhN/",
+  "publicacion_permiso": false,
   "instagram": {
     "enlace": "https://www.instagram.com/sindicaestudian/",
-    "imagen": "/castillayleon/img/botones/instagram-1798248671532.webp",
+    "imagen": "/castillayleon/img/subidas/boton-instagram.webp",
     "texto_encima": false
   },
   "tiktok": {
-    "enlace": "",
-    "imagen": "",
+    "enlace": "https://www.tiktok.com/@sindicaestudian",
+    "imagen": "/castillayleon/img/subidas/boton-tiktok.webp",
     "texto_encima": false
   },
   "x": {
-    "enlace": "",
-    "imagen": "",
+    "enlace": "https://twitter.com/SindicaEstudian",
+    "imagen": "/castillayleon/img/subidas/boton-x.webp",
     "texto_encima": false
   },
   "facebook": {
-    "enlace": "",
-    "imagen": "",
+    "enlace": "https://www.facebook.com/Sindicato.de.Estudiantes",
+    "imagen": "/castillayleon/img/subidas/boton-facebook.webp",
     "texto_encima": false
   },
   "youtube": {
-    "enlace": "",
-    "imagen": "",
+    "enlace": "https://www.youtube.com/channel/UC8AznISQLP71rhXiDi1n38Q",
+    "imagen": "/castillayleon/img/subidas/boton-youtube.webp",
+    "texto_encima": false
+  },
+  "flickr": {
+    "enlace": "https://www.flickr.com/photos/191752888@N05/albums",
+    "imagen": "/castillayleon/img/subidas/boton-flickr.webp",
     "texto_encima": false
   },
   "whatsapp": {
-    "enlace": "",
-    "imagen": "",
+    "enlace": "https://api.whatsapp.com/send?phone=34613222144&text=Quiero%20informaci%C3%B3n%20o%20afiliarme%20al%20Sindicato%20de%20Estudiantes",
+    "imagen": "/castillayleon/img/subidas/boton-whatsapp.webp",
     "texto_encima": false
   },
   "telegram": {
-    "enlace": "",
-    "imagen": "",
+    "enlace": "https://t.me/sindicaestudian",
+    "imagen": "/castillayleon/img/subidas/boton-telegram.webp",
     "texto_encima": false
   },
   "afiliate": {
