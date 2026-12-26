@@ -52,7 +52,21 @@ h1.centro{font:900 33px/1.25 Lato,Arial,sans-serif;color:var(--rojo);text-align:
 .card p{margin:0 24px 20px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pie{margin-top:auto;background:var(--gris);text-align:center;font-size:12.5px;padding:4px 8px;color:#555}
 .pie b{color:#000;border-left:2px solid #000;margin-left:6px;padding-left:7px}
-.grande h2{color:var(--rojo);font-size:25px}
+.principal{display:flex;flex-direction:column}
+.principal .card{flex:1}
+.tapa{position:relative;flex:1 0 auto}
+.tapa .foto{object-position:top}
+.tapa .cartel{justify-content:flex-start}
+.card .tapa h2{position:absolute;left:5%;right:5%;bottom:26px;margin:0;padding:10px 20px;background:#fffffff0;color:var(--rojo);font-size:25px;line-height:1.22}
+.card.grande:hover h2{color:var(--oscuro)}
+.card.grande p{margin:18px 18px 14px;-webkit-line-clamp:3;flex:none}
+/* La caja de redes marca la altura y la columna de la noticia se ajusta a ella */
+@media(min-width:1081px){
+  .igualada .principal{height:0;min-height:100%}
+  .igualada .grande{min-height:0}
+  .igualada .tapa{flex:1 1 0;min-height:0}
+  .igualada .tapa .foto{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+}
 .lista{display:flex;flex-direction:column;gap:9px}
 .mini{display:grid;grid-template-columns:125px 1fr;background:#fff;border:1px solid #ccc;min-height:84px;text-decoration:none;color:#444;font:900 14px/1.25 Lato,Arial,sans-serif}
 .mini .foto{height:100%;aspect-ratio:auto;padding:8px}
@@ -66,14 +80,11 @@ h1.centro{font:900 33px/1.25 Lato,Arial,sans-serif;color:var(--rojo);text-align:
 .red i{width:48px;align-self:stretch;display:grid;place-items:center;background:#fff3;font:900 15px Lato,Arial,sans-serif}
 .red.falta{opacity:.55}
 .caja{background:var(--gris);padding:12px}
-.derecha{display:flex;flex-direction:column}
-.derecha .caja{flex:1}
-.derecha>.foto-boton{margin-top:12px}
-.caja .redes{margin:0}
+.caja .redes{margin:0;grid-template-columns:1fr 1fr}
 .caja.con-insta{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,1.95fr);gap:20px;align-content:start}
-.caja.con-insta .redes{align-content:space-between}
+.caja.con-insta .redes{grid-template-columns:minmax(0,1fr);align-content:space-between}
 #lateral .redes{grid-template-columns:1fr 1fr}
-.insta{background:#fff;border-radius:3px;min-height:520px;display:grid}
+.insta{background:#fff;border-radius:3px;min-height:636px;display:grid}
 .insta .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:none!important}
 .insta blockquote.instagram-media{display:grid;place-items:center;border:0}
 .permiso{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
@@ -159,5 +170,7 @@ footer li{border-bottom:1px solid #fff6;padding:10px 6px}
   .logo~.arriba{padding-top:0}
   header .w:has(.logo){padding-top:10px}
 }
-@media(max-width:1080px){.caja.con-insta{grid-template-columns:minmax(0,1fr)}.caja .redes{grid-template-columns:1fr 1fr}}
+@media(max-width:1080px){.portada{grid-template-columns:minmax(0,1fr)}.caja.con-insta{width:100%;max-width:640px;margin:auto}}
+@media(max-width:600px){.caja.con-insta{grid-template-columns:minmax(0,1fr)}.caja.con-insta .redes{grid-template-columns:1fr 1fr}
+.card .tapa h2{position:static;padding:16px 18px 0;font-size:22px}}
 .foto-boton:hover img{filter:brightness(1.08)}

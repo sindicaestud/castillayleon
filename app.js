@@ -35,6 +35,8 @@
   const url = n => esc(n.url);
   const card = (n, extra) => `<a class="card ${extra || ""}" href="${url(n)}">${foto(n)}<h2>${esc(n.titulo)}</h2>
     <p>${esc(plano(n.texto))}</p><div class="pie">${fecha(n.fecha)}<b>${esc(cat(n)[0])}</b></div></a>`;
+  const destacada = n => `<a class="card grande" href="${url(n)}"><div class="tapa">${foto(n)}<h2>${esc(n.titulo)}</h2></div>
+    <p>${esc(plano(n.texto))}</p><div class="pie">${fecha(n.fecha)}<b>${esc(cat(n)[0])}</b></div></a>`;
   const mini = n => `<a class="mini" href="${url(n)}">${foto(n, false)}<span>${esc(n.titulo)}</span></a>`;
   // Botón con imagen subida desde el gestor, o el de color si no hay imagen.
   const imagen = k => {
@@ -116,10 +118,10 @@
   if (pagina === "inicio") {
     const d = N.find(n => n.destacada) || N[0];
     const r = N.filter(n => n !== d);
-    z.innerHTML = `<div class="portada"><div>${d ? card(d, "grande") : ""}
+    z.innerHTML = `<div class="portada${post ? " igualada" : ""}"><div class="principal">${d ? destacada(d) : ""}
         ${banda("afiliate", "afiliate.html", "Afíliate y apoya", "la lucha en Castilla y León")}
         ${banda("newsletter", "newsletter.html", "Newsletter", "Recibe todas las novedades")}</div>
-      <div class="derecha"><div class="caja${post ? " con-insta" : ""}">${redes()}${publicacion()}</div>${banda("encuentranos", "contacto.html", "Encuéntranos", "en tu provincia")}</div></div>
+      <div class="caja${post ? " con-insta" : ""}">${redes()}${publicacion()}</div></div>
       <div class="rejilla">${r.slice(0, 5).map(n => card(n)).join("")}<div class="lista">${r.slice(5, 10).map(mini).join("")}</div></div>`;
     cargaInstagram();
   }
