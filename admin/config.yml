@@ -57,7 +57,7 @@ collections:
           - { label: Antifascismo y antirracismo, value: antifascismo }
           - { label: Obreros y estudiantes, value: obreros }
           - { label: Internacional, value: internacional }
-      - { name: imagen, label: Foto o cartel, widget: image, required: false, hint: "Sin foto se dibuja un cartel con el color de la sección." }
+      - { name: imagen, label: Foto o cartel, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
       - { name: destacada, label: Destacar en la portada, widget: boolean, default: false, required: false, hint: "Si hay varias destacadas, sale la más reciente." }
       - { name: cronica, label: Mostrar en Crónicas y fotos, widget: boolean, default: false, required: false }
       - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto bajo el titular, con negritas y enlaces. En las tarjetas se ven 3 o 4 líneas. Vacía, se usa el principio del texto." }
@@ -73,15 +73,46 @@ collections:
         preview_path: derechos.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: image, required: false, hint: "Opcional. Apaisada, por ejemplo 1200 × 800 px." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
+          - { name: imagen, label: Foto de cabecera, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+      - name: afiliate
+        label: Afíliate
+        file: _paginas/afiliate.md
+        preview_path: afiliate.html
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: imagen, label: Foto de cabecera, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+      - name: contacto
+        label: Contacta con nosotros
+        file: _paginas/contacto.md
+        preview_path: contacto.html
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: imagen, label: Foto de cabecera, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+      - name: organiza
+        label: Organízate en tu centro
+        file: _paginas/organiza.md
+        preview_path: organiza.html
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: imagen, label: Foto de cabecera, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+      - name: newsletter
+        label: Newsletter
+        file: _paginas/newsletter.md
+        preview_path: newsletter.html
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: imagen, label: Foto de cabecera, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
       - name: privacidad
         label: Política de privacidad
         file: _paginas/privacidad.md
         preview_path: privacidad.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: image, required: false, hint: "Opcional. Apaisada, por ejemplo 1200 × 800 px." }
           - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
       - name: cookies
         label: Política de cookies
@@ -89,7 +120,6 @@ collections:
         preview_path: cookies.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: image, required: false, hint: "Opcional. Apaisada, por ejemplo 1200 × 800 px." }
           - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
 
 singletons:
