@@ -8,7 +8,9 @@ Sección de Castilla y León del Sindicato de Estudiantes. Correo: [coordinacion
 
 ## Qué datos recogemos
 
-Esta web no tiene formularios de datos personales ni herramientas de análisis. La afiliación y la newsletter se gestionan en la web estatal, que tiene su propia política.
+El formulario de afiliación pide nombre, apellidos, teléfono, correo, provincia, localidad, código postal y, si quieres, tu centro de estudios. Usamos esos datos para tramitar tu solicitud y, si marcas la casilla, para enviarte la newsletter. El formulario funciona con servicios de Google, que reciben los datos que envías y tu dirección IP. Tienes más información en la [política de privacidad de la afiliación](https://www.sindicatodeestudiantescyl.net/comunidad/politica-de-privacidad).
+
+Esta web no usa herramientas de análisis.
 
 Si nos escribes por correo, usaremos tus datos solo para responderte.
 
