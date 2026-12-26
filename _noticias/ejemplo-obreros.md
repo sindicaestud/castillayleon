@@ -1,0 +1,9 @@
+---
+title: "Ejemplo: apoyo a una huelga de trabajadores"
+date: 2026-12-22
+categoria: obreros
+imagen: ""
+cronica: false
+destacada: false
+---
+Texto de ejemplo para esta sección.
