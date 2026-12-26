@@ -47,6 +47,7 @@ collections:
     fields:
       - { name: title, label: Titular, widget: string }
       - { name: date, label: Fecha, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
+      - { name: autor, label: Autor, widget: string, default: "Sindicato de Estudiantes · Castilla y León", hint: "Sale junto a la fecha, bajo el titular. Si firman varias organizaciones, sepáralas con ·" }
       - name: categoria
         label: Sección
         widget: select
@@ -60,7 +61,7 @@ collections:
       - { name: imagen, label: Foto o cartel, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
       - { name: destacada, label: Destacar en la portada, widget: boolean, default: false, required: false, hint: "Si hay varias destacadas, sale la más reciente." }
       - { name: cronica, label: Mostrar en Crónicas y fotos, widget: boolean, default: false, required: false }
-      - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto bajo el titular, con negritas y enlaces. En las tarjetas se ven 3 o 4 líneas. Vacía, se usa el principio del texto." }
+      - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto de las tarjetas, con negritas y enlaces: se ven 3 o 4 líneas. No sale dentro de la noticia. Vacía, se usa el principio del texto." }
       - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list] }
 
   - name: paginas
