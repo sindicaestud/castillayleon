@@ -13,7 +13,12 @@ window.CONFIG = {
     "whatsapp": "",
     "telegram": ""
   },
-  "imagenes": {},
+  "imagenes": {
+    "instagram": {
+      "src": "img/botones/instagram-1798248639021.webp",
+      "texto": false
+    }
+  },
   "provincias": {
     "Ávila": "",
     "Burgos": "",
