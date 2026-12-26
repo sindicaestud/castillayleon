@@ -61,8 +61,8 @@ collections:
       - { name: imagen, label: Foto o cartel, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
       - { name: destacada, label: Destacar en la portada, widget: boolean, default: false, required: false, hint: "Si hay varias destacadas, sale la más reciente." }
       - { name: cronica, label: Mostrar en Crónicas y fotos, widget: boolean, default: false, required: false }
-      - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto de las tarjetas, con negritas y enlaces: se ven 3 o 4 líneas. No sale dentro de la noticia. Vacía, se usa el principio del texto." }
-      - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto] }
+      - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto de las tarjetas, con negritas y enlaces: se ven entre 3 y 7 líneas. No sale dentro de la noticia. Vacía, se usa el principio del texto." }
+      - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
 
   - name: paginas
     label: Páginas
@@ -75,7 +75,7 @@ collections:
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
       - name: afiliate
         label: Afíliate
         file: _paginas/afiliate.md
@@ -83,7 +83,8 @@ collections:
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+          - { name: body, label: Texto encima del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
+          - { name: debajo, label: Texto debajo del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
       - name: contacto
         label: Contacta con nosotros
         file: _paginas/contacto.md
@@ -91,7 +92,7 @@ collections:
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
       - name: organiza
         label: Organízate en tu centro
         file: _paginas/organiza.md
@@ -99,7 +100,7 @@ collections:
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
       - name: newsletter
         label: Newsletter
         file: _paginas/newsletter.md
@@ -107,21 +108,21 @@ collections:
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
       - name: privacidad
         label: Política de privacidad
         file: _paginas/privacidad.md
         preview_path: privacidad.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto] }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
       - name: cookies
         label: Política de cookies
         file: _paginas/cookies.md
         preview_path: cookies.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto] }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
 
 singletons:
   - name: general
