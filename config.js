@@ -5,7 +5,7 @@ window.CONFIG = {
   "email": "",
   "webEstatal": "https://www.sindicatodeestudiantes.net/",
   "redes": {
-    "instagram": "",
+    "instagram": "https://www.instagram.com/sindicaestudian/",
     "tiktok": "",
     "x": "",
     "facebook": "",
@@ -15,7 +15,7 @@ window.CONFIG = {
   },
   "imagenes": {
     "instagram": {
-      "src": "img/botones/instagram-1798248639021.webp",
+      "src": "img/botones/instagram-1798248671532.webp",
       "texto": false
     }
   },
