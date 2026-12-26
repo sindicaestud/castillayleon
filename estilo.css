@@ -137,3 +137,15 @@ footer li{border-bottom:1px solid #fff6;padding:10px 6px}
 .vacia{height:110px;margin:0;display:grid;place-items:center;text-align:center;background:#eee;color:#555;font-size:14px}
 .ficha .boton{margin:14px 8px 0 0}
 #panel>.titulo{margin-top:44px}
+
+/* Logo redondo de la cabecera */
+.logo{grid-row:1/3;position:absolute;left:8px;top:5px;z-index:2;width:162px;height:162px;border-radius:50%}
+.logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.logo~.arriba,.logo~nav{grid-column:2}
+.arriba .lugar{color:#fff;font:900 21px/1.1 Lato,Arial,sans-serif;text-transform:uppercase}
+[data-boton=logo] img{width:110px;border-radius:50%;object-fit:cover}
+@media(max-width:900px){
+  .logo{display:block;position:static;width:112px;height:112px;margin:0 auto 10px;padding-top:0}
+  .logo~.arriba{padding-top:0}
+  header .w:has(.logo){padding-top:10px}
+}

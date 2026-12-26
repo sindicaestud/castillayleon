@@ -72,8 +72,10 @@
   document.body.insertAdjacentHTML("afterbegin",
     (C.borrador ? `<div class="aviso">Web en preparación: faltan datos por completar</div>` : "") +
     `<header><div class="w">
-      <a class="marca" href="index.html"><b>${esc(C.nombre)}</b><span>${esc(C.subtitulo)}</span></a>
-      <div class="arriba"><a href="${esc(C.webEstatal)}">Ir a la web estatal</a>
+      ${imagen("logo")
+        ? `<a class="logo" href="index.html"><img src="${esc(imagen("logo").src)}" alt="${esc(C.nombre + ". " + C.subtitulo)}"></a>`
+        : `<a class="marca" href="index.html"><b>${esc(C.nombre)}</b><span>${esc(C.subtitulo)}</span></a>`}
+      <div class="arriba">${imagen("logo") ? `<b class="lugar">${esc(C.nombre)}</b>` : ""}<a href="${esc(C.webEstatal)}">Ir a la web estatal</a>
         <button class="menu" aria-expanded="false">Menú</button>
         <form class="buscar" action="noticias.html"><input name="q" type="search" aria-label="Buscar noticias" placeholder="Buscar..."><button>Ir</button></form></div>
       <nav aria-label="Principal">${item("inicio", "index.html", "INICIO")}
@@ -82,6 +84,7 @@
         ${item("derechos", "derechos.html", "CONOCE", "TUS DERECHOS")}
         ${item("cronicas", "cronicas.html", "CRÓNICAS Y FOTOS", "DE LAS MOVILIZACIONES")}</nav>
     </div></header>`);
+  if (imagen("logo")) document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: imagen("logo").src }));
   $(".menu").onclick = e => e.target.setAttribute("aria-expanded", $("nav").classList.toggle("abierto"));
   document.body.insertAdjacentHTML("beforeend", `<footer><div class="w">
       <div><strong>${esc(C.nombre)}</strong><p>${esc(C.subtitulo)}</p>
@@ -127,5 +130,5 @@
   });
   document.querySelectorAll("[data-estatal]").forEach(e => { e.href = C.webEstatal; });
   window.CATEGORIAS = CAT;
-  window.BOTONES = { instagram: "Instagram", tiktok: "TikTok", x: "X", facebook: "Facebook", youtube: "YouTube", whatsapp: "WhatsApp", telegram: "Telegram", afiliate: "Afíliate", newsletter: "Newsletter", encuentranos: "Encuéntranos" };
+  window.BOTONES = { logo: "Logo de la cabecera", instagram: "Instagram", tiktok: "TikTok", x: "X", facebook: "Facebook", youtube: "YouTube", whatsapp: "WhatsApp", telegram: "Telegram", afiliate: "Afíliate", newsletter: "Newsletter", encuentranos: "Encuéntranos" };
 })();

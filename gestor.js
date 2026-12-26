@@ -67,14 +67,16 @@
   const vistas = {};
   function pintaBotones() {
     g("botones").replaceChildren(...Object.entries(BOT).map(([k, nombre]) => {
-      const im = (cfg.imagenes || {})[k], red = k in cfg.redes;
+      const im = (cfg.imagenes || {})[k], red = k in cfg.redes, logo = k === "logo";
       const caja = crea("section", { className: "ficha" }, crea("h3", { textContent: nombre }));
       caja.dataset.boton = k;
-      caja.append(im ? crea("img", { src: vistas[k] || im.src, alt: "Imagen actual" }) : crea("p", { className: "vacia", textContent: "Sin imagen: se ve el botón de color" }));
+      caja.append(im ? crea("img", { src: vistas[k] || im.src, alt: "Imagen actual" }) : crea("p", { className: "vacia", textContent: logo ? "Sin logo: se ve el recuadro con el nombre" : "Sin imagen: se ve el botón de color" }));
       const file = crea("input", { type: "file", accept: "image/jpeg,image/png,image/webp" });
       const modo = crea("select", {}, new Option("La imagen ya lleva el texto", "no"), new Option("Poner el texto encima", "si"));
       modo.value = im && im.texto ? "si" : "no";
-      caja.append(crea("label", {}, im ? "Cambiar imagen" : "Subir imagen", file), crea("label", {}, "Texto", modo));
+      caja.append(crea("label", {}, im ? "Cambiar imagen" : "Subir imagen", file));
+      if (logo) caja.append(crea("p", { textContent: "Se ve redondo. Usa una imagen cuadrada, mejor de 500 × 500 px o más; si no lo es, se recorta por el centro." }));
+      else caja.append(crea("label", {}, "Texto", modo));
       let enlace;
       if (red) { enlace = crea("input", { type: "url", placeholder: "https://", value: cfg.redes[k] }); caja.append(crea("label", {}, "Enlace", enlace)); }
       const bGuarda = crea("button", { className: "boton", textContent: "Guardar" });
