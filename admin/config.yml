@@ -78,13 +78,15 @@ singletons:
     icon: smart_button
     file: _data/botones.json
     fields:
+      - { name: publicacion, label: Publicación de Instagram de la portada, widget: text, required: false, hint: "Pega el enlace de la publicación o el código de «Insertar». Vacío, no sale ninguna." }
+      - { name: publicacion_permiso, label: Pedir permiso antes de cargar Instagram, widget: boolean, default: false, required: false, hint: "Muestra un botón y solo carga Instagram, con sus cookies, cuando la persona lo pulsa." }
       - name: instagram
         label: Instagram
         widget: object
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 1000 × 130 px. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: tiktok
         label: TikTok
@@ -92,7 +94,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 1000 × 130 px. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: x
         label: X
@@ -100,7 +102,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 1000 × 130 px. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: facebook
         label: Facebook
@@ -108,7 +110,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 1000 × 130 px. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: youtube
         label: YouTube
@@ -116,7 +118,15 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 1000 × 130 px. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+      - name: flickr
+        label: Flickr
+        widget: object
+        collapsed: true
+        fields:
+          - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: whatsapp
         label: WhatsApp
@@ -124,7 +134,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 1000 × 130 px. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: telegram
         label: Telegram
@@ -132,28 +142,28 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 1000 × 130 px. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: afiliate
         label: Afíliate
         widget: object
         collapsed: true
         fields:
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 1000 × 130 px. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: newsletter
         label: Newsletter
         widget: object
         collapsed: true
         fields:
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 1000 × 130 px. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: encuentranos
         label: Encuéntranos
         widget: object
         collapsed: true
         fields:
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 1000 × 130 px. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
   - name: provincias
     label: Contacto por provincias
