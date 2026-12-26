@@ -63,6 +63,35 @@ collections:
       - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto bajo el titular, con negritas y enlaces. En las tarjetas se ven 3 o 4 líneas. Vacía, se usa el principio del texto." }
       - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list] }
 
+  - name: paginas
+    label: Páginas
+    icon: article
+    files:
+      - name: derechos
+        label: Conoce tus derechos
+        file: _paginas/derechos.md
+        preview_path: derechos.html
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: imagen, label: Foto de cabecera, widget: image, required: false, hint: "Opcional. Apaisada, por ejemplo 1200 × 800 px." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
+      - name: privacidad
+        label: Política de privacidad
+        file: _paginas/privacidad.md
+        preview_path: privacidad.html
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: imagen, label: Foto de cabecera, widget: image, required: false, hint: "Opcional. Apaisada, por ejemplo 1200 × 800 px." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
+      - name: cookies
+        label: Política de cookies
+        file: _paginas/cookies.md
+        preview_path: cookies.html
+        fields:
+          - { name: title, label: Título, widget: string }
+          - { name: imagen, label: Foto de cabecera, widget: image, required: false, hint: "Opcional. Apaisada, por ejemplo 1200 × 800 px." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
+
 singletons:
   - name: general
     label: Logo y datos generales
@@ -71,8 +100,6 @@ singletons:
     fields:
       - { name: logo, label: Logo de la cabecera, widget: image, required: false, hint: "Se ve redondo. Mejor cuadrado, de 500 × 500 px o más." }
       - { name: email, label: Correo de contacto, widget: string, required: false }
-      - { name: responsable, label: Responsable de la web y dirección, widget: string, required: false, hint: "Sale en la política de privacidad." }
-      - { name: conservacion, label: Cuánto tiempo guardáis los correos, widget: string, required: false, hint: "Sale en la política de privacidad. Ejemplo: Guardamos los correos un máximo de seis meses." }
       - { name: borrador, label: Web en preparación, widget: boolean, default: false, required: false, hint: "Muestra el aviso amarillo y los huecos que faltan. Apágalo al terminar." }
   - name: botones
     label: Botones y redes
