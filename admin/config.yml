@@ -58,11 +58,11 @@ collections:
           - { label: Antifascismo y antirracismo, value: antifascismo }
           - { label: Obreros y estudiantes, value: obreros }
           - { label: Internacional, value: internacional }
-      - { name: imagen, label: Foto o cartel, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+      - { name: imagen, label: Foto o cartel, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
       - { name: destacada, label: Destacar en la portada, widget: boolean, default: false, required: false, hint: "Si hay varias destacadas, sale la más reciente." }
       - { name: cronica, label: Mostrar en Crónicas y fotos, widget: boolean, default: false, required: false }
       - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto de las tarjetas, con negritas y enlaces: se ven 3 o 4 líneas. No sale dentro de la noticia. Vacía, se usa el principio del texto." }
-      - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list] }
+      - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto] }
 
   - name: paginas
     label: Páginas
@@ -74,54 +74,54 @@ collections:
         preview_path: derechos.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+          - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
       - name: afiliate
         label: Afíliate
         file: _paginas/afiliate.md
         preview_path: afiliate.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+          - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
       - name: contacto
         label: Contacta con nosotros
         file: _paginas/contacto.md
         preview_path: contacto.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+          - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
       - name: organiza
         label: Organízate en tu centro
         file: _paginas/organiza.md
         preview_path: organiza.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+          - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
       - name: newsletter
         label: Newsletter
         file: _paginas/newsletter.md
         preview_path: newsletter.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: image, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
+          - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto], hint: "Un enlace en negrita, solo en su línea, se ve como un botón." }
       - name: privacidad
         label: Política de privacidad
         file: _paginas/privacidad.md
         preview_path: privacidad.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto] }
       - name: cookies
         label: Política de cookies
         file: _paginas/cookies.md
         preview_path: cookies.html
         fields:
           - { name: title, label: Título, widget: string }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }
+          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto] }
 
 singletons:
   - name: general
@@ -129,7 +129,7 @@ singletons:
     icon: settings
     file: _data/general.json
     fields:
-      - { name: logo, label: Logo de la cabecera, widget: image, required: false, hint: "Se ve redondo. Mejor cuadrado, de 500 × 500 px o más." }
+      - { name: logo, label: Logo de la cabecera, widget: imgbb, required: false, hint: "Se ve redondo. Mejor cuadrado, de 500 × 500 px o más." }
       - { name: email, label: Correo de contacto, widget: string, required: false }
       - { name: borrador, label: Web en preparación, widget: boolean, default: false, required: false, hint: "Muestra el aviso amarillo y los huecos que faltan. Apágalo al terminar." }
   - name: botones
@@ -145,7 +145,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: tiktok
         label: TikTok
@@ -153,7 +153,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: x
         label: X
@@ -161,7 +161,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: facebook
         label: Facebook
@@ -169,7 +169,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: youtube
         label: YouTube
@@ -177,7 +177,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: flickr
         label: Flickr
@@ -185,7 +185,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: whatsapp
         label: WhatsApp
@@ -193,7 +193,7 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: telegram
         label: Telegram
@@ -201,21 +201,21 @@ singletons:
         collapsed: true
         fields:
           - { name: enlace, label: Enlace, widget: string, required: false, hint: "Completo, empezando por https://", pattern: ["^(https?://.+)?$", "Tiene que empezar por https://"] }
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: afiliate
         label: Afíliate
         widget: object
         collapsed: true
         fields:
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
       - name: newsletter
         label: Newsletter
         widget: object
         collapsed: true
         fields:
-          - { name: imagen, label: Imagen del botón, widget: image, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
           - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
   - name: provincias
     label: Contacto por provincias
