@@ -1,0 +1,40 @@
+{
+  "lista": [
+    {
+      "nombre": "Ávila",
+      "contacto": ""
+    },
+    {
+      "nombre": "Burgos",
+      "contacto": ""
+    },
+    {
+      "nombre": "León",
+      "contacto": ""
+    },
+    {
+      "nombre": "Palencia",
+      "contacto": ""
+    },
+    {
+      "nombre": "Salamanca",
+      "contacto": ""
+    },
+    {
+      "nombre": "Segovia",
+      "contacto": ""
+    },
+    {
+      "nombre": "Soria",
+      "contacto": ""
+    },
+    {
+      "nombre": "Valladolid",
+      "contacto": ""
+    },
+    {
+      "nombre": "Zamora",
+      "contacto": ""
+    }
+  ]
+}

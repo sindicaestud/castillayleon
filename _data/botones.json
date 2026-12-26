@@ -1,0 +1,49 @@
+{
+  "instagram": {
+    "enlace": "https://www.instagram.com/sindicaestudian/",
+    "imagen": "/castillayleon/img/botones/instagram-1798248671532.webp",
+    "texto_encima": false
+  },
+  "tiktok": {
+    "enlace": "",
+    "imagen": "",
+    "texto_encima": false
+  },
+  "x": {
+    "enlace": "",
+    "imagen": "",
+    "texto_encima": false
+  },
+  "facebook": {
+    "enlace": "",
+    "imagen": "",
+    "texto_encima": false
+  },
+  "youtube": {
+    "enlace": "",
+    "imagen": "",
+    "texto_encima": false
+  },
+  "whatsapp": {
+    "enlace": "",
+    "imagen": "",
+    "texto_encima": false
+  },
+  "telegram": {
+    "enlace": "",
+    "imagen": "",
+    "texto_encima": false
+  },
+  "afiliate": {
+    "imagen": "",
+    "texto_encima": false
+  },
+  "newsletter": {
+    "imagen": "",
+    "texto_encima": false
+  },
+  "encuentranos": {
+    "imagen": "",
+    "texto_encima": false
+  }
+}
