@@ -7,5 +7,14 @@
 {% if pag.imagen and pag.imagen != "" %}<img class="foto" src="{{ pag.imagen | escape }}" alt="">{% endif %}
 <h1 class="centro">{{ pag.title | escape }}</h1>
 {{ pag.content | markdownify }}
+<iframe id="formulario" src='formulario-afiliacion.html?v={{ site.time | date: "%s" }}' title="Formulario de afiliación" style="display:block;width:100%;height:900px;border:0;margin:24px 0"></iframe>
+<script>
+// Ajusta el alto del marco al formulario y muestra el aviso final al enviarlo.
+document.getElementById("formulario").onload = e => {
+  const f = e.target, b = f.contentDocument.body; let alto = 0;
+  new ResizeObserver(() => { const h = b.offsetHeight; f.style.height = h + "px"; if (h < alto - 150) f.scrollIntoView({ block: "center" }); alto = h; }).observe(b);
+};
+</script>
+{{ pag.debajo | markdownify }}
 </article><aside id="lateral"></aside></main>
 <script src='config.js?v={{ site.time | date: "%s" }}'></script><script src='noticias.js?v={{ site.time | date: "%s" }}'></script><script src='app.js?v={{ site.time | date: "%s" }}'></script></body></html>
