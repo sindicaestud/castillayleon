@@ -25,7 +25,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const segura = u => /^https?:\/\//i.test(u) ? u : "#";
   const cat = n => CAT[n.categoria] || CAT.movimiento;
-  const fecha = f => new Date(f + "T12:00").toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" });
+  const fecha = f => new Date(f + "T12:00").toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" }).replace(/ de /g, " ");
   const plano = t => new DOMParser().parseFromString(t || "", "text/html").body.textContent;
   const hueco = t => C.borrador ? `<span class="hueco">${t}</span>` : "";
 
@@ -155,7 +155,7 @@
     const n = N.find(x => x.url === art.dataset.url);
     if (n) {
       art.insertAdjacentHTML("afterbegin", foto(n));
-      art.querySelector("h1").insertAdjacentHTML("afterend", `<p><small>${fecha(n.fecha)} · ${esc(cat(n)[0])}</small></p>`);
+      art.querySelector("h1").insertAdjacentHTML("afterend", `<p class="firma"><span>${fecha(n.fecha)}</span> | ${esc(art.dataset.autor || "Sindicato de Estudiantes · Castilla y León")}</p>`);
     }
   }
   // En las páginas, un enlace en negrita solo en su línea se ve como botón.

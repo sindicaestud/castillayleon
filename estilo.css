@@ -1,6 +1,6 @@
 @font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(fonts/roboto-400.woff2) format("woff2")}
 @font-face{font-family:Roboto;font-weight:700;font-display:swap;src:url(fonts/roboto-700.woff2) format("woff2")}
-@font-face{font-family:Lato;font-weight:900;font-display:swap;src:url(fonts/lato-900.woff2) format("woff2")}
+@font-face{font-family:Lato;font-weight:900;font-display:swap;src:url(fonts/lato-black.woff2) format("woff2")}
 :root{--rojo:#be1622;--oscuro:#8c0811;--gris:#d9d9d9;--fondo:#ededed;--tinta:#212529}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.55 Roboto,Arial,sans-serif}
@@ -38,7 +38,7 @@ main{padding:26px 0 56px;min-height:55vh}
 .portada{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:36px}
 .rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
 .titulo{background:#d9dadc;color:#4a4a4a;text-align:right;font:900 38px/1.2 Lato,Arial,sans-serif;text-transform:uppercase;margin:0 0 26px;padding:9px 14px}
-h1.centro{font:900 33px/1.25 Lato,Arial,sans-serif;color:var(--rojo);text-align:center;margin:24px 0 36px}
+h1.centro{font:900 35px/1.2 Lato,Arial,sans-serif;color:var(--rojo);text-align:center;margin:18px 0 32px}
 .texto h2{font-size:18px;margin:36px 0 10px}
 
 /* Tarjetas */
@@ -56,9 +56,12 @@ h1.centro{font:900 33px/1.25 Lato,Arial,sans-serif;color:var(--rojo);text-align:
 .entradilla ul,.entradilla ol{padding-left:1.2em}
 .entradilla :last-child{margin-bottom:0}
 /* Enlaces del contenido: siempre rojos */
-.entradilla a,.texto a:not(.boton),.intro a{color:var(--rojo);text-decoration:none}
+.entradilla a,.texto a:not(.boton),.firma a{color:var(--rojo);text-decoration:none}
 .entradilla a:hover,.texto a:not(.boton):hover,.entradilla a:focus-visible{text-decoration:underline}
-.intro{font-size:18.5px;line-height:1.4}
+.firma{font:900 16.2px/1.35 Lato,Arial,sans-serif;text-align:center;margin:0 0 46px}
+.firma span{color:#737373}
+#articulo{font-size:17.6px;line-height:1.5}
+@media(max-width:600px){h1.centro{font-size:27px;margin-bottom:22px}.firma{margin-bottom:30px}}
 .entradilla{line-height:1.35;margin:0 24px 20px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pie{margin-top:auto;background:var(--gris);text-align:center;font-size:12.5px;padding:4px 8px;color:#555}
 .pie b{color:#000;border-left:2px solid #000;margin-left:6px;padding-left:7px}
@@ -79,7 +82,12 @@ h1.centro{font:900 33px/1.25 Lato,Arial,sans-serif;color:var(--rojo);text-align:
 }
 .lista{display:flex;flex-direction:column;gap:9px}
 .mini{display:grid;grid-template-columns:125px 1fr;background:#fff;border:1px solid #ccc;min-height:84px;text-decoration:none;color:#444;font:900 14px/1.25 Lato,Arial,sans-serif}
-.mini .foto{height:100%;aspect-ratio:auto;padding:8px}
+.mini .foto{height:100%;aspect-ratio:auto;min-height:0}
+.mini .cartel{padding:8px}
+.mini img.foto{position:absolute;inset:0}
+.mini{position:relative}
+.mini img.foto{width:125px}
+.mini img.foto+span{grid-column:2}
 .mini .cartel b{font-size:13px}
 .mini>span:last-child{padding:10px 14px}
 .mini:hover>span:last-child{text-decoration:underline}
