@@ -1,6 +1,6 @@
 ---
 title: "Conoce tus derechos"
-imagen: ""
+imagen: "/castillayleon/img/subidas/conoce-tus-derechos.webp"
 ---
 Un resumen para saber qué puedes exigir en tu instituto. Es orientativo: ante un problema concreto, escríbenos y lo miramos contigo.
 
