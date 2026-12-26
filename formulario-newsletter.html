@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suscripción Newsletter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #ededed;
+            padding: 10px;
+        }
+        
+        .form-container {
+            background-color: #ededed;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -8px 12px;
+        }
+        
+        .form-group {
+            flex: 1 0 300px;
+            padding: 0 8px;
+            margin-bottom: 12px;
+        }
+        
+        .form-group.full-width {
+            flex: 1 0 100%;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #d32f2f;
+        }
+        
+        .optional-hint {
+            display: block;
+            font-size: 0.75rem;
+            color: #777;
+            font-weight: normal;
+            margin-top: 2px;
+            font-style: italic;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #d32f2f;
+            box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2);
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 5px;
+        }
+        
+        .checkbox-container input {
+            width: auto;
+            margin-right: 8px;
+            margin-top: 3px;
+        }
+        
+        .checkbox-container label {
+            font-weight: normal;
+            line-height: 1.4;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+        
+        .checkbox-container a {
+            color: #d32f2f;
+            text-decoration: none;
+        }
+        
+        .checkbox-container a:hover {
+            text-decoration: underline;
+        }
+        
+        .submit-btn {
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 8px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #b71c1c;
+        }
+        
+        .submit-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .message {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+            font-size: 0.9rem;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .success-message {
+            text-align: center;
+            padding: 30px 20px;
+            font-family: 'Lato', sans-serif;
+        }
+        .success-message h2 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            font-weight: 900;
+            font-family: 'Lato', sans-serif;
+        }
+        .success-message .divider {
+            width: 60px;
+            height: 3px;
+            background: #d32f2f;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+        }
+        .success-message .email-message {
+            background-color: #ffffff;
+            color: #333333;
+            padding: 16px 20px;
+            border-radius: 4px;
+            font-size: 1rem;
+            border: 2px solid #d32f2f;
+            font-weight: 500;
+            font-family: 'Lato', sans-serif;
+        }
+        .success-message .email-message strong {
+            color: #d32f2f;
+            font-weight: 900;
+            font-family: 'Lato', sans-serif;
+        }
+        .success-message .email-message .email-link {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: #d32f2f;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-family: 'Lato', sans-serif;
+            border: 2px solid #b71c1c;
+        }
+        .success-message .email-message .email-link:hover {
+            background-color: #b71c1c;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 15px 12px;
+            }
+            
+            .form-group {
+                flex: 1 0 100%;
+            }
+            
+            input, select, textarea {
+                padding: 9px 11px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 12px 10px;
+            }
+            
+            body {
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div id="message" class="message"></div>
+
+        <div id="successMessage" class="success-message hidden">
+            <h2>¡Formulario enviado correctamente!</h2>
+            <div class="divider"></div>
+            <div class="email-message">
+                Te hemos enviado un mail de confirmación<br>
+                <strong>Te recomendamos mirar la bandeja de SPAM</strong> por si se ha colado allí
+                <br><br>
+                <a href="#" id="openEmailLink" class="email-link">Abrir correo</a>
+            </div>
+        </div>
+
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+        <form id="newsletterForm"
+              method="POST"
+              action="https://script.google.com/macros/s/AKfycbyjJuu0sMeufzn9AIkO1mAdx8bo2KrMg6zxoYmmwKTBWdBloFBQSV_wpGC-aSp_cJyCmg/exec"
+              target="hidden_iframe">
+            <input type="hidden" name="newsletter" value="si">
+            <input type="hidden" name="origen" value="Formulario Web Newsletter">
+            <input type="hidden" name="fecha" id="fechaInput" value="">
+
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label for="nombre" class="required">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label for="provincia">Provincia <span class="optional-hint">(Así podremos enviarte información de tu territorio)</span></label>
+                    <select id="provincia" name="provincia">
+                        <option value="">Selecciona tu provincia...</option>
+                        <option value="Ávila">Ávila</option>
+                        <option value="Burgos">Burgos</option>
+                        <option value="León">León</option>
+                        <option value="Palencia">Palencia</option>
+                        <option value="Salamanca">Salamanca</option>
+                        <option value="Segovia">Segovia</option>
+                        <option value="Soria">Soria</option>
+                        <option value="Valladolid">Valladolid</option>
+                        <option value="Zamora">Zamora</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label for="email" class="required">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="privacidad" name="privacidad" value="Aceptada" required>
+                        <label for="privacidad">
+                            He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a> *
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="submitBtn">Suscribirme</button>
+        </form>
+    </div>
+
+    <script>
+        function capitalizarPalabras(texto) {
+            return (texto || '').trim().toLowerCase()
+                .split(/\s+/)
+                .filter(Boolean)
+                .map(p => p.charAt(0).toUpperCase() + p.slice(1))
+                .join(' ');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('newsletterForm');
+            const messageDiv = document.getElementById('message');
+            const submitBtn = document.getElementById('submitBtn');
+            const provinciaSelect = document.getElementById('provincia');
+            const nombreInput = document.getElementById('nombre');
+            const emailInput = document.getElementById('email');
+            const fechaInput = document.getElementById('fechaInput');
+            const iframe = document.getElementById('hidden_iframe');
+            const successMessage = document.getElementById('successMessage');
+            const openEmailLink = document.getElementById('openEmailLink');
+
+            let enviadoPendiente = false;
+            let ultimoEmail = '';
+
+            nombreInput.addEventListener('blur', function() {
+                if (this.value.trim()) {
+                    this.value = capitalizarPalabras(this.value);
+                }
+            });
+
+            form.addEventListener('submit', function(e) {
+                messageDiv.style.display = 'none';
+
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    showMessage('❌ Completa los campos obligatorios (nombre, email y política de privacidad).', 'error');
+                    return;
+                }
+
+                const nombre = capitalizarPalabras(nombreInput.value);
+                nombreInput.value = nombre;
+                emailInput.value = emailInput.value.trim();
+                fechaInput.value = new Date().toLocaleString('es-ES');
+                ultimoEmail = emailInput.value;
+
+                if (!provinciaSelect.value) {
+                    const tempOption = document.createElement('option');
+                    tempOption.value = 'No especificada';
+                    tempOption.textContent = 'No especificada';
+                    tempOption.selected = true;
+                    tempOption.dataset.temp = '1';
+                    provinciaSelect.appendChild(tempOption);
+                }
+
+                enviadoPendiente = true;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Enviando...';
+            });
+
+            iframe.addEventListener('load', function() {
+                if (!enviadoPendiente) return;
+                enviadoPendiente = false;
+
+                const tempOpts = provinciaSelect.querySelectorAll('option[data-temp="1"]');
+                tempOpts.forEach(opt => opt.remove());
+
+                form.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                openEmailLink.href = `mailto:${ultimoEmail}`;
+                form.reset();
+                provinciaSelect.selectedIndex = 0;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Suscribirme';
+            });
+
+            function showMessage(text, type) {
+                messageDiv.textContent = text;
+                messageDiv.className = 'message ' + type;
+                messageDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
