@@ -48,7 +48,10 @@ h1.centro{font:900 33px/1.25 Lato,Arial,sans-serif;color:var(--rojo);text-align:
 .cartel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#0000 0 38px,#0002 38px 76px)}
 .cartel b{position:relative;font:900 clamp(20px,2.4vw,30px)/1.05 Lato,Arial,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
 .card h2{font-size:22px;line-height:1.2;color:#555;text-align:center;margin:22px 22px 14px}
-.card:hover h2{color:var(--rojo)}
+.ver{display:block;text-decoration:none}
+.card h2 a{color:inherit;text-decoration:none}
+.card h2 a:hover,.card h2 a:focus-visible{color:var(--rojo);text-decoration:underline}
+.card p{cursor:text;user-select:text}
 .card p{line-height:1.35;margin:0 24px 20px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .pie{margin-top:auto;background:var(--gris);text-align:center;font-size:12.5px;padding:4px 8px;color:#555}
 .pie b{color:#000;border-left:2px solid #000;margin-left:6px;padding-left:7px}
@@ -57,8 +60,8 @@ h1.centro{font:900 33px/1.25 Lato,Arial,sans-serif;color:var(--rojo);text-align:
 .tapa{position:relative;flex:1 0 auto}
 .tapa .foto{object-position:top}
 .tapa .cartel{justify-content:flex-start}
-.card .tapa h2{position:absolute;left:5%;right:5%;bottom:26px;margin:0;padding:10px 20px;background:#fffffff0;color:var(--rojo);font-size:25px;line-height:1.22}
-.card.grande:hover h2{color:var(--oscuro)}
+.card .tapa h2{position:absolute;left:5%;right:5%;bottom:26px;margin:0;padding:12px 14px;background:#fffffff0;color:var(--rojo);font-size:24px;line-height:1.13}
+.card.grande h2 a:hover,.card.grande h2 a:focus-visible{color:var(--oscuro)}
 .card.grande p{margin:18px 18px 14px;-webkit-line-clamp:3;flex:none}
 /* La caja de redes marca la altura y la columna de la noticia se ajusta a ella */
 @media(min-width:1081px){

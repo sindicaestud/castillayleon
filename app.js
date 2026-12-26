@@ -33,10 +33,12 @@
     ? `<img class="foto" loading="lazy" alt="" src="${esc(n.imagen)}">`
     : `<span class="foto cartel" style="--c:${cat(n)[1]}"><b>${rotulo === false ? "" : esc(cat(n)[0])}</b></span>`;
   const url = n => esc(n.url);
-  const card = (n, extra) => `<a class="card ${extra || ""}" href="${url(n)}">${foto(n)}<h2>${esc(n.titulo)}</h2>
-    <p>${esc(plano(n.texto))}</p><div class="pie">${fecha(n.fecha)}<b>${esc(cat(n)[0])}</b></div></a>`;
-  const destacada = n => `<a class="card grande" href="${url(n)}"><div class="tapa">${foto(n)}<h2>${esc(n.titulo)}</h2></div>
-    <p>${esc(plano(n.texto))}</p><div class="pie">${fecha(n.fecha)}<b>${esc(cat(n)[0])}</b></div></a>`;
+  // Solo la imagen y el titular son enlace, para poder seleccionar el texto.
+  const enlaceFoto = n => `<a class="ver" href="${url(n)}" tabindex="-1" aria-hidden="true">${foto(n)}</a>`;
+  const titular = n => `<h2><a href="${url(n)}">${esc(n.titulo)}</a></h2>`;
+  const resto = n => `<p>${esc(plano(n.texto))}</p><div class="pie">${fecha(n.fecha)}<b>${esc(cat(n)[0])}</b></div>`;
+  const card = n => `<article class="card">${enlaceFoto(n)}${titular(n)}${resto(n)}</article>`;
+  const destacada = n => `<article class="card grande"><div class="tapa">${enlaceFoto(n)}${titular(n)}</div>${resto(n)}</article>`;
   const mini = n => `<a class="mini" href="${url(n)}">${foto(n, false)}<span>${esc(n.titulo)}</span></a>`;
   // Botón con imagen subida desde el gestor, o el de color si no hay imagen.
   const imagen = k => {
