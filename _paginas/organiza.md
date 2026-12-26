@@ -10,4 +10,4 @@ Con un grupo organizado en el instituto o la facultad es más fácil convocar as
 2. Escríbenos y te ayudamos a preparar la primera reunión: [coordinacion@sindicatodeestudiantescyl.net](mailto:coordinacion@sindicatodeestudiantescyl.net).
 3. Descarga la guía de legalización de Castilla y León en la web estatal y sigue sus pasos.
 
-**[Buscar la guía en la web estatal](https://www.sindicatodeestudiantes.net/)**
+<p class="centrado"><a class="boton" href="https://www.sindicatodeestudiantes.net/">Buscar la guía en la web estatal</a></p>
