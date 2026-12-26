@@ -1,21 +1,11 @@
 ---
 ---
-<!DOCTYPE html>
+{% for p in site.paginas %}{% if p.path contains "_paginas/derechos." %}{% assign pag = p %}{% endif %}{% endfor %}<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conoce tus derechos | Castilla y León</title><link rel="stylesheet" href='estilo.css?v={{ site.time | date: "%s" }}'></head>
+<title>{{ pag.title | escape }} | Castilla y León</title><link rel="stylesheet" href='estilo.css?v={{ site.time | date: "%s" }}'></head>
 <body data-page="derechos"><main class="w dos"><article class="texto">
-<h1 class="centro">Conoce tus derechos</h1>
-<p>Un resumen para saber qué puedes exigir en tu instituto. Es orientativo: ante un problema concreto, escríbenos y lo miramos contigo.</p>
-<h2>Reunirse y hacer asambleas</h2>
-<p>La Ley Orgánica 8/1985, reguladora del Derecho a la Educación, garantiza en su artículo 8 el derecho de reunión del alumnado en los centros. Se ejerce según la ley y teniendo en cuenta el desarrollo normal de las clases.</p>
-<h2>Hacer huelga</h2>
-<p>El mismo artículo 8 prevé que, a partir de 3.º de la ESO, no ir a clase por una decisión colectiva no sea falta de conducta ni se sancione. Para ello, la decisión debe salir del ejercicio del derecho de reunión y comunicarse antes a la dirección. Se aplica en los términos que fije la administración educativa.</p>
-<h2>Expresarse e informar</h2>
-<p>La Constitución protege la libertad de expresión (artículo 20) y el derecho de reunión (artículo 21). En los centros se ejercen respetando los derechos del resto de la comunidad educativa.</p>
-<h2>Formar una asociación</h2>
-<p>El alumnado puede asociarse. Aquí te contamos <a href="organiza.html">cómo empezar en tu centro</a>.</p>
-<h2>Si no los respetan</h2>
-<p>Pide la respuesta por escrito, apunta la fecha y quién te la dio, y escríbenos: <span data-email></span>.</p>
-<p><a data-estatal href="#">La guía completa está en la web estatal</a>.</p>
+{% if pag.imagen and pag.imagen != "" %}<img class="foto" src="{{ pag.imagen | escape }}" alt="">{% endif %}
+<h1 class="centro">{{ pag.title | escape }}</h1>
+{{ pag.content | markdownify }}
 </article><aside id="lateral"></aside></main>
 <script src='config.js?v={{ site.time | date: "%s" }}'></script><script src='noticias.js?v={{ site.time | date: "%s" }}'></script><script src='app.js?v={{ site.time | date: "%s" }}'></script></body></html>
