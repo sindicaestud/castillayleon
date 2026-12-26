@@ -2,7 +2,7 @@
 title: El día de la investidura del Gobierno PP-Vox, salimos a las calles. ¡Organicemos la resistencia antifascista!
 date: 2026-12-26
 categoria: movimiento
-imagen: /castillayleon/img/subidas/261215_36.webp
+imagen: https://i.ibb.co/0Vcc81gz/261215-36.webp
 destacada: true
 cronica: false
 entradilla: Tras la victoria electoral de la reacción el pasado 29 de noviembre hay que organizar la resistencia antifascista en las calles. Proponemos realizar concentraciones.

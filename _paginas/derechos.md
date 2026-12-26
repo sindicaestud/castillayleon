@@ -1,6 +1,6 @@
 ---
 title: Conoce tus derechos
-imagen: /castillayleon/img/subidas/conoce-tus-derechos.webp
+imagen: https://i.ibb.co/fzZrQfcg/conoce-tus-derechos.webp
 ---
 
 **El Tribunal Supremo avala el derecho a huelga de los estudiantes a partir de 3º de la ESO sin permiso paterno** ([Descárgate aquí la sentencia)](https://www.sindicatodeestudiantes.net/images/pdf/derechos/setenciaTS.pdf)
