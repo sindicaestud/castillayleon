@@ -16,6 +16,7 @@
     x: ["Síguenos", "en X", "X", "#41525e"],
     facebook: ["Danos like", "en Facebook", "f", "#0f6ab4"],
     youtube: ["Suscríbete", "al canal de YouTube", "YT", "#d41b14"],
+    flickr: ["Todas las fotos", "en nuestro Flickr", "FL", "#d40c63"],
     whatsapp: ["Escríbenos", "por WhatsApp", "WA", "#1d7f46"],
     telegram: ["Suscríbete", "a nuestro Telegram", "TG", "#0077b0"]
   };
@@ -45,6 +46,21 @@
   const banda = (k, href, t, s) => imagen(k)
     ? `<a class="foto-boton" href="${href}">${conImagen(k, t)}</a>`
     : `<a class="banda" href="${href}"><b>${t}</b>${s}</a>`;
+  // Admite el enlace de la publicación o el código de inserción entero; solo se usa la dirección.
+  const post = ((B.publicacion || "").match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/) || []).slice(1).join("/");
+  const publicacion = () => post ? `<div class="insta" id="insta"></div>` : "";
+  function cargaInstagram() {
+    const caja = $("#insta"), dir = "https://www.instagram.com/" + post + "/";
+    if (!caja) return;
+    const pon = () => {
+      caja.innerHTML = `<blockquote class="instagram-media" data-instgrm-permalink="${dir}" data-instgrm-version="14"><a href="${dir}">Ver esta publicación en Instagram</a></blockquote>`;
+      if (window.instgrm) return window.instgrm.Embeds.process();
+      document.body.append(Object.assign(document.createElement("script"), { src: "https://www.instagram.com/embed.js", async: true }));
+    };
+    if (!B.publicacion_permiso) return pon();
+    caja.innerHTML = `<div class="permiso"><p>Al ver esta publicación, Instagram puede instalar cookies. <a href="cookies.html">Más información</a></p><button class="boton">Ver la publicación</button><a href="${dir}">Abrir en Instagram</a></div>`;
+    caja.querySelector("button").onclick = pon;
+  }
   const redes = () => `<div class="redes">` + Object.entries(REDES).map(([k, r]) => {
     if (imagen(k) && (enlace(k) || C.borrador)) {
       const h = conImagen(k, r[0] + " " + r[1]);
@@ -103,8 +119,9 @@
     z.innerHTML = `<div class="portada"><div>${d ? card(d, "grande") : ""}
         ${banda("afiliate", "afiliate.html", "Afíliate y apoya", "la lucha en Castilla y León")}
         ${banda("newsletter", "newsletter.html", "Newsletter", "Recibe todas las novedades")}</div>
-      <div class="caja">${redes()}${banda("encuentranos", "contacto.html", "Encuéntranos", "en tu provincia")}</div></div>
+      <div class="derecha"><div class="caja${post ? " con-insta" : ""}">${redes()}${publicacion()}</div>${banda("encuentranos", "contacto.html", "Encuéntranos", "en tu provincia")}</div></div>
       <div class="rejilla">${r.slice(0, 5).map(n => card(n)).join("")}<div class="lista">${r.slice(5, 10).map(mini).join("")}</div></div>`;
+    cargaInstagram();
   }
   if (pagina === "noticias" && z) {
     const c = CAT[P.get("cat")] ? P.get("cat") : "", q = (P.get("q") || "").trim();

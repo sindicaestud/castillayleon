@@ -65,8 +65,18 @@ h1.centro{font:900 33px/1.25 Lato,Arial,sans-serif;color:var(--rojo);text-align:
 .red{display:flex;align-items:center;gap:14px;min-height:46px;color:#fff;background:var(--c);text-decoration:none;font-size:15px}
 .red i{width:48px;align-self:stretch;display:grid;place-items:center;background:#fff3;font:900 15px Lato,Arial,sans-serif}
 .red.falta{opacity:.55}
-.caja{background:var(--gris);padding:16px;display:flex;flex-direction:column}
-.caja .redes{flex:1;margin-bottom:8px}
+.caja{background:var(--gris);padding:12px}
+.derecha{display:flex;flex-direction:column}
+.derecha .caja{flex:1}
+.derecha>.foto-boton{margin-top:12px}
+.caja .redes{margin:0}
+.caja.con-insta{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,1.95fr);gap:20px;align-content:start}
+.caja.con-insta .redes{align-content:space-between}
+#lateral .redes{grid-template-columns:1fr 1fr}
+.insta{background:#fff;border-radius:3px;min-height:520px;display:grid}
+.insta .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:none!important}
+.insta blockquote.instagram-media{display:grid;place-items:center;border:0}
+.permiso{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
 .banda{display:block;background:var(--rojo);color:#fff;text-decoration:none;text-align:center;padding:13px;margin-top:12px;font-size:16px}
 .banda b{display:block;font:900 27px/1.1 Lato,Arial,sans-serif;text-transform:uppercase}
 .banda:hover,.boton:hover{background:var(--oscuro)}
@@ -149,3 +159,5 @@ footer li{border-bottom:1px solid #fff6;padding:10px 6px}
   .logo~.arriba{padding-top:0}
   header .w:has(.logo){padding-top:10px}
 }
+@media(max-width:1080px){.caja.con-insta{grid-template-columns:minmax(0,1fr)}.caja .redes{grid-template-columns:1fr 1fr}}
+.foto-boton:hover img{filter:brightness(1.08)}
