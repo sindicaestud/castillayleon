@@ -64,4 +64,19 @@
     toBlock: p => `![${(p.alt || "").replace(/[[\]]/g, "")}](${p.imagen || ""})`,
     toPreview: p => p.imagen ? h("img", { src: p.imagen, alt: p.alt || "", style: { maxWidth: "100%" } }) : ""
   });
+
+  // Botón rojo centrado. Se inserta a mano; un enlace normal se queda como texto en rojo.
+  const cod = t => (t || "").trim().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const des = t => (t || "").replace(/&quot;/g, '"').replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+  CMS.registerEditorComponent({
+    id: "boton", label: "Botón", icon: "smart_button", trigger: "button",
+    fields: [
+      { name: "texto", label: "Texto del botón", widget: "string" },
+      { name: "enlace", label: "Enlace", widget: "string", hint: "Completo, empezando por https://. También vale una página de esta web, como contacto.html, o mailto:correo", pattern: ["^(https?://|mailto:|tel:|[a-z0-9_-]+\\.html).*$", "Tiene que empezar por https://, mailto: o tel:, o ser una página de esta web"] }
+    ],
+    pattern: /^<p class="centrado"><a class="boton" href="(?<enlace>[^"]*)">(?<texto>[^<]*)<\/a><\/p>$/m,
+    fromBlock: m => ({ enlace: des(m.groups.enlace), texto: des(m.groups.texto) }),
+    toBlock: p => `<p class="centrado"><a class="boton" href="${cod(p.enlace)}">${cod(p.texto)}</a></p>`,
+    toPreview: p => h("p", { style: { textAlign: "center" } }, h("span", { style: { display: "inline-block", background: "#be1622", color: "#fff", borderRadius: 4, padding: "12px 22px", fontWeight: 700 } }, p.texto || "Botón"))
+  });
 })();
