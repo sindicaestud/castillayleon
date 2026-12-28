@@ -31,4 +31,3 @@ Ahora toca redoblar la lucha que veníamos dando, contra el genocidio sionista e
 **¡Todos a las calles el día de la investidura!**
 
 **¡Levantemos un muro antifascista!**
-

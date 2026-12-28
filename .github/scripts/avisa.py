@@ -69,6 +69,18 @@ lista = list(dict.fromkeys(["", "articulos/", *(f"articulos/{s}/" for s in SECCI
 urls = [RAIZ + urllib.parse.quote(u) for u in lista]
 print("\n".join(urls))
 
+# Comprueba, como lo haría X, que la portada y los artículos avisados enseñan la imagen grande.
+for u in [RAIZ, *(RAIZ + urllib.parse.quote(n) for n in nuevas)]:
+    robot = {"User-Agent": "Twitterbot/1.0", "Cache-Control": "no-cache"}
+    estado, html = pide(f"{u}?t={int(time.time())}", cabeceras=robot)
+    html = html.decode(errors="replace")
+    foto = re.search(r'name="twitter:image" content="([^"]+)"', html)
+    grande = "summary_large_image" in html
+    e, img = pide(foto[1].replace("&amp;", "&"), cabeceras=robot) if foto else (0, b"")
+    print("Tarjeta:", u, estado, "grande" if grande else "NO GRANDE", foto and foto[1], e, len(img) // 1024, "KB")
+    if estado == 200 and not (grande and e == 200):
+        print(f"::warning::La vista previa de {u} no está bien.")
+
 datos = json.dumps({"host": HOST, "key": CLAVE, "keyLocation": f"{RAIZ}{CLAVE}.txt", "urlList": urls}).encode()
 for intento in range(4):
     estado, r = pide("https://api.indexnow.org/indexnow", datos, {"Content-Type": "application/json; charset=utf-8"})
