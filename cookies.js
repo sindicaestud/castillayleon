@@ -8,10 +8,15 @@ window.COOKIES = (() => {
   };
   let elegido = null, cargada = false;
   const oyentes = [], $ = (s, d = document) => d.querySelector(s);
-  try {
-    const g = JSON.parse(localStorage.getItem(CLAVE));
-    if (g && Date.now() - g.fecha < DURA && Object.keys(TIPOS).every(t => typeof g[t] === "boolean")) elegido = g;
-  } catch (e) { }
+  // Lo elegido se guarda en una cookie propia, que vale igual con http y con https, y en localStorage de repuesto
+  const lee = f => { try { const g = JSON.parse(f()); return g && Date.now() - g.fecha < DURA ? g : null; } catch (e) { return null; } };
+  elegido = lee(() => decodeURIComponent((document.cookie.match(new RegExp("(?:^|; )" + CLAVE + "=([^;]*)")) || [])[1])) || lee(() => localStorage.getItem(CLAVE));
+  const apunta = () => {
+    const v = JSON.stringify(elegido);
+    try { localStorage.setItem(CLAVE, v); } catch (e) { }
+    document.cookie = `${CLAVE}=${encodeURIComponent(v)};max-age=${DURA / 1000};path=/;samesite=lax`;
+  };
+  const contestado = () => !!elegido && Object.keys(TIPOS).every(t => typeof elegido[t] === "boolean");
   const tiene = t => !!(elegido && elegido[t]);
 
   function analytics() {
@@ -35,7 +40,7 @@ window.COOKIES = (() => {
   function guarda(valores) {
     const antes = elegido;
     elegido = { ...Object.fromEntries(Object.keys(TIPOS).map(t => [t, !!valores[t]])), fecha: Date.now() };
-    try { localStorage.setItem(CLAVE, JSON.stringify(elegido)); } catch (e) { }
+    apunta();
     const aviso = $("#cookies"), panel = $("#cookies-panel");
     if (aviso) aviso.remove();
     if (panel) { panel.close(); panel.remove(); }
@@ -45,6 +50,8 @@ window.COOKIES = (() => {
     analytics();
     oyentes.forEach(f => f());
   }
+  // «Aceptar y ver» de una publicación: vale para todas las redes y se recuerda, sin decidir por la persona el resto del aviso
+  function acepta(t) { elegido = { ...elegido, [t]: true, fecha: Date.now() }; apunta(); oyentes.forEach(f => f()); }
   const todas = si => guarda(Object.fromEntries(Object.keys(TIPOS).map(t => [t, si])));
 
   function abre() {
@@ -70,7 +77,7 @@ window.COOKIES = (() => {
     $("#cookies").addEventListener("click", e => { const c = e.target.dataset.c; if (c === "panel") abre(); else if (c) todas(c === "si"); });
   }
   document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href$="#cookies-panel"]'); if (a) { e.preventDefault(); abre(); } });
-  addEventListener("DOMContentLoaded", () => { if (!elegido) pregunta(); if (location.hash === "#cookies-panel") abre(); });
+  addEventListener("DOMContentLoaded", () => { if (!contestado()) pregunta(); if (location.hash === "#cookies-panel") abre(); });
   if (elegido) { if (conGA && !tiene("analitica")) window["ga-disable-" + GA] = true; analytics(); }
-  return { tiene, abre, alCambiar: f => oyentes.push(f) };
+  return { tiene, abre, acepta, alCambiar: f => oyentes.push(f) };
 })();

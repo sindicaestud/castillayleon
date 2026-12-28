@@ -82,8 +82,8 @@
     };
     if (COOKIES.tiene("redes")) return pon();
     COOKIES.alCambiar(() => COOKIES.tiene("redes") && pon());
-    caja.innerHTML = `<div class="permiso"><p>Al ver esta publicación, Instagram puede instalar cookies. <a href="cookies.html">Más información</a></p><button class="boton">Ver la publicación</button><a href="${dir}">Abrir en Instagram</a></div>`;
-    caja.querySelector("button").onclick = pon;
+    caja.innerHTML = `<div class="permiso"><p>Para ver aquí las publicaciones hay que aceptar las cookies de redes sociales. <a href="cookies.html">Más información</a></p><button class="boton">Aceptar y ver</button><a href="${dir}">Abrir en Instagram</a></div>`;
+    caja.querySelector("button").onclick = () => COOKIES.acepta("redes");
   }
   // Publicaciones de redes dentro de los artículos y las páginas. Sin permiso de cookies se ve un aviso con el enlace.
   const guion = {};
@@ -115,8 +115,8 @@
         c.classList.add(clase);
         if (COOKIES.tiene("redes")) return pon();
         COOKIES.alCambiar(() => COOKIES.tiene("redes") && pon());
-        c.innerHTML = `<div class="permiso"><p>Al ver esta publicación, ${red} puede instalar cookies. <a href="cookies.html">Más información</a></p><button class="boton">Ver la publicación</button><a href="${esc(dir)}">Abrir en ${red}</a></div>`;
-        c.querySelector("button").onclick = pon;
+        c.innerHTML = `<div class="permiso"><p>Para ver aquí las publicaciones hay que aceptar las cookies de redes sociales. <a href="cookies.html">Más información</a></p><button class="boton">Aceptar y ver</button><a href="${esc(dir)}">Abrir en ${red}</a></div>`;
+        c.querySelector("button").onclick = () => COOKIES.acepta("redes");
         return;
       }
     });
