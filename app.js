@@ -105,12 +105,20 @@
     x: [512, "M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"],
     tiktok: [448, "M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"],
     youtube: [576, "M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"],
-    lupa: [512, "M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"]
+    lupa: [512, "M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"],
+    flickr: [448, "M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM144.5 319c-35.1 0-63.5-28.4-63.5-63.5s28.4-63.5 63.5-63.5 63.5 28.4 63.5 63.5-28.4 63.5-63.5 63.5zm159 0c-35.1 0-63.5-28.4-63.5-63.5s28.4-63.5 63.5-63.5 63.5 28.4 63.5 63.5-28.4 63.5-63.5 63.5z"],
+    whatsapp: [448, "M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"],
+    telegram: [496, "M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"],
+    barras: [448, "M32 92h384v38H32zM32 237h384v38H32zM32 382h384v38H32z"]
   };
   const icono = k => `<svg viewBox="0 0 ${ICONOS[k][0]} 512" aria-hidden="true"><path d="${ICONOS[k][1]}"/></svg>`;
-  const iconos = Object.keys(ICONOS).filter(k => REDES[k] && enlace(k)).map(k => `<a href="${esc(segura(enlace(k)))}" aria-label="${REDES[k].slice(0, 2).join(" ")}">${icono(k)}</a>`).join("");
+  const circulos = lista => lista.filter(k => enlace(k)).map(k => `<a href="${esc(segura(enlace(k)))}" aria-label="${REDES[k].slice(0, 2).join(" ")}">${icono(k)}</a>`).join("");
+  const cinco = ["instagram", "facebook", "x", "tiktok", "youtube"];
+  const iconos = circulos(cinco);
+  // Solo en el móvil: todas las redes en círculos.
+  const redondos = `<div class="redondos">${circulos([...cinco, "flickr", "whatsapp", "telegram"])}</div>`;
   // La primera palabra de cada sección va en negrita y el resto debajo, en gris.
-  const subNoticias = Object.entries(CAT).map(([k, v]) => { const [t, ...s] = v[0].split(" "); return opcion(seccion(k), t, s.join(" ")); }).join("");
+  const subNoticias = `<a class="solo-movil" href="articulos/">Todas<small>las noticias</small></a>` + Object.entries(CAT).map(([k, v]) => { const [t, ...s] = v[0].split(" "); return opcion(seccion(k), t, s.join(" ")); }).join("");
   const subAfiliate = opcion("afiliate.html", "Afíliate", "al sindicato") + opcion("organiza.html", "Legaliza", "el sindicato en tu IES") + opcion("contacto.html", "Contacta", "con nosotros");
   document.body.insertAdjacentHTML("afterbegin",
     (C.borrador ? `<div class="aviso">Web en preparación: faltan datos por completar</div>` : "") +
@@ -119,7 +127,7 @@
         ? `<a class="logo" href="index.html"><img src="${esc(imagen("logo").src)}" alt="${esc(C.nombre + ". " + C.subtitulo)}"></a>`
         : `<a class="marca" href="index.html"><b>${esc(C.nombre)}</b><span>${esc(C.subtitulo)}</span></a>`}
       <div class="arriba"><div class="lugar">${imagen("logo") ? `<b>${esc(C.nombre)}</b>` : ""}<a href="${esc(C.webEstatal)}">Ir a la web estatal</a></div>
-        <button class="menu" aria-expanded="false">Menú</button>
+        <button class="menu" aria-expanded="false" aria-label="Menú">${icono("barras")}</button>
         <form class="buscar" action="articulos/"><input name="q" type="search" aria-label="Buscar noticias" placeholder="Buscar..."><button aria-label="Buscar">${icono("lupa")}</button></form>
         <div class="iconos">${iconos}</div></div>
       <nav aria-label="Principal">${item("inicio", "index.html", "INICIO")}
@@ -129,14 +137,26 @@
         ${item("cronicas", "cronicas.html", "CRÓNICAS Y FOTOS", "DE LAS MOVILIZACIONES")}</nav>
     </div></header>`);
   if (imagen("logo")) document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: imagen("logo").src }));
-  $(".menu").onclick = e => e.target.setAttribute("aria-expanded", $("nav").classList.toggle("abierto"));
+  $(".menu").onclick = e => e.currentTarget.setAttribute("aria-expanded", $("nav").classList.toggle("abierto"));
+  // En el móvil, tocar un apartado con submenú lo despliega.
+  const movil = matchMedia("(max-width:900px)");
+  document.querySelectorAll("nav .sub").forEach(sub => {
+    const a = sub.previousElementSibling;
+    a.addEventListener("click", e => {
+      if (!movil.matches) return;
+      e.preventDefault();
+      const ya = sub.parentNode.classList.contains("desplegado");
+      document.querySelectorAll("nav .desplegado").forEach(d => { d.classList.remove("desplegado"); d.firstElementChild.setAttribute("aria-expanded", false); });
+      sub.parentNode.classList.toggle("desplegado", !ya); a.setAttribute("aria-expanded", !ya);
+    });
+  });
   document.body.insertAdjacentHTML("beforeend", `<footer><div class="w">
       <div><strong>${esc(C.nombre)}</strong><p>${esc(C.subtitulo)}</p>
         <p>${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : C.borrador ? "Falta el correo" : ""}</p>
         <p><a href="privacidad.html">Política de privacidad</a> | <a href="cookies.html">Política de cookies</a></p></div>
       <ul><li><a href="afiliate.html">Afíliate</a></li><li><a href="contacto.html">Contacta con nosotros</a></li><li><a href="organiza.html">Organízate en tu centro</a></li><li><a href="newsletter.html">Newsletter</a></li><li><a href="derechos.html">Conoce tus derechos</a></li></ul>
       <ul><li><a href="cronicas.html">Crónicas y fotos</a></li>${Object.entries(CAT).map(([k, v]) => `<li><a href="${seccion(k)}">${v[0]}</a></li>`).join("")}</ul>
-    </div><div class="fin">Web de la sección de Castilla y León. La web estatal es <a href="${esc(C.webEstatal)}">sindicatodeestudiantes.net</a></div></footer>`);
+    </div><div class="fin">Web de la sección de Castilla y León. La web estatal es <a href="${esc(C.webEstatal)}">sindicatodeestudiantes.net</a>${redondos}</div></footer>`);
 
   // Contenido de cada página
   const z = $("#contenido");
@@ -145,10 +165,11 @@
     const r = N.filter(n => n !== d);
     z.innerHTML = `<h1 class="oculto">Sindicato de Estudiantes de Castilla y León</h1><div class="portada${post ? " igualada" : ""}"><div class="principal">${d ? destacada(d) : ""}
         ${banda("afiliate", "afiliate.html", "Afíliate y apoya", "la lucha en Castilla y León")}
-        ${banda("newsletter", "newsletter.html", "Newsletter", "Recibe todas las novedades")}</div>
+        ${banda("newsletter", "newsletter.html", "Newsletter", "Recibe todas las novedades")}${redondos}</div>
       <div class="caja${post ? " con-insta" : ""}">${redes()}${publicacion()}</div></div>
       <div class="rejilla">${r.slice(0, 5).map(n => card(n)).join("")}<div class="lista">${r.slice(5, 10).map(mini).join("")}</div></div>`;
-    cargaInstagram();
+    // La publicación de Instagram no se muestra en el móvil, así que tampoco se carga.
+    if (movil.matches) movil.addEventListener("change", cargaInstagram, { once: true }); else cargaInstagram();
   }
   if (pagina === "noticias" && z) {
     const c = document.body.dataset.seccion || "", q = (P.get("q") || "").trim();
@@ -167,7 +188,7 @@
     if (n) location.replace(n.url);
   }
   const lat = $("#lateral");
-  if (lat) lat.innerHTML = redes() + `<div class="lista">${N.slice(0, 6).map(mini).join("")}</div>`;
+  if (lat) lat.innerHTML = redondos + redes() + `<div class="lista">${N.slice(0, 6).map(mini).join("")}</div>`;
   const prov = $("#provincias");
   if (prov) prov.innerHTML = (K.provincias || []).map(p => [p.nombre, p.contacto]).filter(([, v]) => v || C.borrador)
     .map(([k, v]) => `<details><summary>${esc(k)}</summary><div>${v ? esc(v) : hueco("Falta el contacto de esta provincia")}</div></details>`).join("");
