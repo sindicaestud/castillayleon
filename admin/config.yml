@@ -36,7 +36,7 @@ collections:
     slug:
       template: "{{title}}"
       editable: [create]
-      hint: "Final de la dirección del artículo. Se rellena sola con el titular, sin tildes ni eñes. Si es muy larga, puedes acortarla antes de publicar: pulsa el lápiz, escribe la nueva y confirma con la marca ✓."
+      hint: "Final de la dirección del artículo. Se rellena sola con el titular, sin tildes ni eñes. Si es muy larga, puedes acortarla antes de publicar: pulsa el lápiz, escríbela con guiones en vez de espacios y sin tildes, como huelga-educacion-leon, y confirma con la marca ✓."
     # Cada artículo se guarda en la carpeta de su sección, igual que en su dirección
     path: "{{category}}/{{slug}}"
     preview_path: "castillayleon/articulos/{{category}}/{{slug}}/"
