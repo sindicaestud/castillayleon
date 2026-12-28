@@ -168,7 +168,7 @@
   });
   const mapa = lista => lista.map(([href, t]) => `<li><a href="${href}">${t}</a></li>`).join("");
   document.body.insertAdjacentHTML("beforeend", `<footer><div class="w">
-      <div>${G.logo_pie ? `<img class="logo-pie" src="${esc(G.logo_pie)}" alt="${esc(C.nombre + ". " + C.subtitulo)}">` : `<div class="logo-pie"><strong>${esc(C.nombre)}</strong>${esc(C.subtitulo)}</div>`}
+      <div>${G.logo_pie ? `<img class="logo-pie" src="${esc(G.logo_pie)}" alt="Sindicato de Estudiantes"><div class="lugar-pie">${esc(C.nombre)}</div>` : `<div class="logo-pie"><strong>${esc(C.nombre)}</strong>${esc(C.subtitulo)}</div>`}
         ${C.email ? `<p><span>Email:</span> <a class="correo" href="mailto:${esc(C.email)}">${esc(C.email)}</a></p>` : C.borrador ? "<p>Falta el correo</p>" : ""}
         <p><a href="https://ikaslesindikatua.net/">Euskara</a> | <a href="https://sindicatdestudiants.net/">Català</a></p>
         <p><a href="${esc(C.webEstatal)}">Web estatal</a></p>

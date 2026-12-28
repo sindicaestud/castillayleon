@@ -1,15 +1,15 @@
-# Avisa a los buscadores al publicar un artículo y, además, una vez al día.
-name: Avisar a los buscadores
+# Al publicar: crea la imagen para compartir en redes y avisa a los buscadores. El aviso se repite una vez al día.
+name: Tarjetas y buscadores
 on:
   push:
     branches: [main]
-    paths: ["_noticias/**", "_paginas/**"]
+    paths: ["_noticias/**", "_paginas/**", "_data/general.json", ".github/scripts/tarjetas.py"]
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: read
+  contents: write
+  pages: write
 concurrency: avisa-buscadores
 jobs:
   avisar:
@@ -17,8 +17,21 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - run: python3 .github/scripts/avisa.py
+        with: { ref: main, fetch-depth: 0 }
+      - name: Imágenes para compartir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q --break-system-packages pillow
+          python3 .github/scripts/tarjetas.py
+          git add tarjetas _data/tarjetas.json
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Imágenes para compartir en redes"
+            git push -q || { git pull -q --rebase && git push -q; }
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null
+          fi
+      - name: Avisar a los buscadores
+        run: python3 .github/scripts/avisa.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
           ANTES: ${{ github.event.before }}
