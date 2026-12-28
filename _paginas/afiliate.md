@@ -2,7 +2,7 @@
 title: ¡Afíliate al Sindicato de Estudiantes!
 imagen: https://i.ibb.co/hRJVxYLj/261121-1.webp
 debajo: |-
-  **Puedes unirte al Sindicato de Estudiantes y pagar tu cuota anual de 20€ o contribuir a nuestra lucha haciendo aportaciones en el siguiente número de CC: REVOLUT ES77 0182 0975 52 0201447054 o Bizzum: 605950727**
+  **Puedes unirte al Sindicato de Estudiantes y pagar tu cuota anual de 20€ o contribuir a nuestra lucha haciendo aportaciones en el siguiente número de CC: REVOLUT ES30 1583 0001 1290 0305 0175 o Bizzum: 662065942**
 
   **[Lee aquí nuestro programa completo](https://sindicatodeestudiantes.net/images/2026/diciembre/docSE_XXIIcongresoDEF_dic26.pdf)**
 
