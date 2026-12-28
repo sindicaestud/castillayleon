@@ -5,7 +5,7 @@ lang: es
 timezone: Europe/Madrid
 future: true
 markdown: kramdown
-exclude: [README.md, pasarela, noticia.html]
+exclude: [README.md, pasarela]
 collections:
   paginas:
     output: false
