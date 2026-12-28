@@ -1,10 +1,10 @@
 // Aviso de cookies y Google Analytics. Nada de terceros con cookies se carga hasta que la persona lo acepta.
 window.COOKIES = (() => {
-  const CLAVE = "cookies-cyl", DURA = 365 * 864e5; // Se vuelve a preguntar al año
+  const CLAVE = "cookies-cyl-2", DURA = 365 * 864e5; // Se vuelve a preguntar al año
   const GA = (((window.CONFIG || {}).general || {}).analytics || "").trim().toUpperCase(), conGA = /^G-[A-Z0-9]{4,}$/.test(GA);
   const TIPOS = {
     ...(conGA ? { analitica: ["Analíticas", "Google Analytics nos dice cuántas personas visitan la web y qué páginas leen."] } : {}),
-    redes: ["Redes sociales", "Permiten ver la publicación de Instagram de la portada. Las pone Meta."]
+    redes: ["Redes sociales", "Permiten ver dentro de la web publicaciones de Instagram, X, YouTube y TikTok. Las pone cada red."]
   };
   let elegido = null, cargada = false;
   const oyentes = [], $ = (s, d = document) => d.querySelector(s);
@@ -65,7 +65,7 @@ window.COOKIES = (() => {
     p.showModal();
   }
   function pregunta() {
-    document.body.insertAdjacentHTML("beforeend", `<section id="cookies" aria-label="Aviso de cookies"><div class="w"><p><b>Usamos cookies</b>${conGA ? "Las de Google Analytics nos sirven para saber cuánta gente visita la web, y las de Instagram para enseñar su publicación en la portada." : "Las de Instagram sirven para enseñar su publicación en la portada."} Solo se instalan si las aceptas. <a href="cookies.html">Política de cookies</a></p>
+    document.body.insertAdjacentHTML("beforeend", `<section id="cookies" aria-label="Aviso de cookies"><div class="w"><p><b>Usamos cookies</b>${conGA ? "Las de Google Analytics nos sirven para saber cuánta gente visita la web, y las de Instagram, X, YouTube y TikTok para enseñar sus publicaciones." : "Las de Instagram, X, YouTube y TikTok sirven para enseñar sus publicaciones."} Solo se instalan si las aceptas. <a href="cookies.html">Política de cookies</a></p>
       <div class="cookies-botones"><button type="button" data-c="si">Aceptar</button><button type="button" data-c="no">Denegar</button><button type="button" data-c="panel">Gestionar preferencias</button></div></div></section>`);
     $("#cookies").addEventListener("click", e => { const c = e.target.dataset.c; if (c === "panel") abre(); else if (c) todas(c === "si"); });
   }

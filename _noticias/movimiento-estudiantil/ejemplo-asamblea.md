@@ -7,4 +7,5 @@ cronica: false
 destacada: false
 published: true
 ---
-Texto de ejemplo para esta sección.
+
+<p>Texto de ejemplo para esta sección.</p>

@@ -42,7 +42,7 @@
   function rico(html) {
     const limpia = nodo => [...nodo.childNodes].map(h => {
       if (h.nodeType === 3) return esc(h.data);
-      if (h.nodeType !== 1 || /^(SCRIPT|STYLE|IFRAME|IMG|FIGURE)$/.test(h.tagName)) return "";
+      if (h.nodeType !== 1 || /^(SCRIPT|STYLE|IFRAME|IMG|FIGURE|ASIDE)$/.test(h.tagName)) return "";
       const d = limpia(h), t = h.tagName.toLowerCase();
       if (t === "a") return /^(https?:|mailto:|tel:|\/)/i.test(h.getAttribute("href") || "") ? `<a href="${esc(h.getAttribute("href"))}">${d}</a>` : d;
       if (/^h[1-6]$/.test(t)) return `<p><strong>${d}</strong></p>`;
@@ -84,6 +84,42 @@
     COOKIES.alCambiar(() => COOKIES.tiene("redes") && pon());
     caja.innerHTML = `<div class="permiso"><p>Al ver esta publicación, Instagram puede instalar cookies. <a href="cookies.html">Más información</a></p><button class="boton">Ver la publicación</button><a href="${dir}">Abrir en Instagram</a></div>`;
     caja.querySelector("button").onclick = pon;
+  }
+  // Publicaciones de redes dentro de los artículos y las páginas. Sin permiso de cookies se ve un aviso con el enlace.
+  const guion = {};
+  const carga = src => guion[src] || (guion[src] = new Promise((ok, mal) => document.body.append(Object.assign(document.createElement("script"), { src, async: true, onload: ok, onerror: mal }))));
+  function publicaciones() {
+    const marco = (src, titulo) => `<iframe src="${src}" title="${titulo}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    const TIPO = [
+      ["Instagram", "ig", /instagram\.com\/(p|reel|tv)\/([\w-]+)/, (c, m) => {
+        const d = `https://www.instagram.com/${m[1]}/${m[2]}/`;
+        c.innerHTML = `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${d}" data-instgrm-version="14"><a href="${d}">Ver la publicación en Instagram</a></blockquote>`;
+        return window.instgrm ? window.instgrm.Embeds.process() : carga("https://www.instagram.com/embed.js").then(() => window.instgrm && window.instgrm.Embeds.process());
+      }],
+      ["X", "equis", /x\.com\/\w+\/status\/(\d+)/, (c, m, enlace) => carga("https://platform.twitter.com/widgets.js").then(() => new Promise(ok => window.twttr.ready(ok))).then(t => {
+        c.innerHTML = "";
+        return t.widgets.createTweet(m[1], c, { lang: "es", dnt: true });
+      }).then(e => { if (!e) c.innerHTML = enlace; })],
+      ["YouTube", "vertical", /youtube\.com\/shorts\/([\w-]{11})/, (c, m) => { c.innerHTML = marco("https://www.youtube-nocookie.com/embed/" + m[1], "Vídeo de YouTube"); }],
+      ["YouTube", "video", /youtube\.com\/watch\?v=([\w-]{11})/, (c, m) => { c.innerHTML = marco("https://www.youtube-nocookie.com/embed/" + m[1], "Vídeo de YouTube"); }],
+      ["TikTok", "vertical", /tiktok\.com\/@[\w.-]+\/(?:video|photo)\/(\d+)/, (c, m) => { c.innerHTML = marco("https://www.tiktok.com/player/v1/" + m[1], "Vídeo de TikTok"); }]
+    ];
+    document.querySelectorAll(".publi").forEach(c => {
+      const a = c.querySelector("a"), dir = a ? a.href : "";
+      for (const [red, clase, re, inserta] of TIPO) {
+        const m = dir.match(re);
+        if (!m) continue;
+        const enlace = `<a href="${esc(dir)}">Ver la publicación en ${red}</a>`;
+        let puesta = false;
+        const pon = () => { if (puesta) return; puesta = true; Promise.resolve(inserta(c, m, enlace)).catch(() => { c.innerHTML = enlace; }); };
+        c.classList.add(clase);
+        if (COOKIES.tiene("redes")) return pon();
+        COOKIES.alCambiar(() => COOKIES.tiene("redes") && pon());
+        c.innerHTML = `<div class="permiso"><p>Al ver esta publicación, ${red} puede instalar cookies. <a href="cookies.html">Más información</a></p><button class="boton">Ver la publicación</button><a href="${esc(dir)}">Abrir en ${red}</a></div>`;
+        c.querySelector("button").onclick = pon;
+        return;
+      }
+    });
   }
   const redes = () => `<div class="redes">` + Object.entries(REDES).map(([k, r]) => {
     if (imagen(k) && (enlace(k) || C.borrador)) {
@@ -270,6 +306,7 @@
   const prov = $("#provincias");
   if (prov) prov.innerHTML = (K.provincias || []).map(p => [p.nombre, p.contacto]).filter(([, v]) => v || C.borrador)
     .map(([k, v]) => `<details><summary>${esc(k)}</summary><div>${v ? esc(v) : hueco("Falta el contacto de esta provincia")}</div></details>`).join("");
+  publicaciones();
   document.querySelectorAll("[data-email]").forEach(e => {
     e.innerHTML = C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : hueco("falta el correo");
   });

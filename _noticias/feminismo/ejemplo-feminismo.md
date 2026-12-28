@@ -7,4 +7,5 @@ cronica: false
 destacada: false
 published: true
 ---
-Texto de ejemplo. Si no pones foto, la web dibuja un cartel con el color de la sección.
+
+<p>Texto de ejemplo. Si no pones foto, la web dibuja un cartel con el color de la sección.</p>

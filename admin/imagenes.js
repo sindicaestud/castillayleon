@@ -57,16 +57,19 @@
   const Vista = p => p.value ? h("img", { src: p.value, alt: "", style: { maxWidth: "100%" } }) : null;
   CMS.registerFieldType("imgbb", Control, Vista);
 
+  const cod = t => (t || "").trim().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   CMS.registerEditorComponent({
     id: "foto", label: "Foto", icon: "image", trigger: "button",
     fields: [{ name: "imagen", label: "Foto", widget: "imgbb" }, { name: "alt", label: "Descripción de la foto", widget: "string", required: false }],
     pattern: /^!\[(?<alt>[^\]]*)\]\((?<imagen>[^)\s]+)\)$/m,
     toBlock: p => `![${(p.alt || "").replace(/[[\]]/g, "")}](${p.imagen || ""})`,
+    htmlSelector: "figure.foto-texto",
+    fromBlockHTML: e => { const i = e.querySelector("img"); return i ? { imagen: i.getAttribute("src") || "", alt: i.getAttribute("alt") || "" } : undefined; },
+    toBlockHTML: p => `<figure class="foto-texto"><img src="${cod(p.imagen)}" alt="${cod(p.alt)}" loading="lazy"></figure>`,
     toPreview: p => p.imagen ? h("img", { src: p.imagen, alt: p.alt || "", style: { maxWidth: "100%" } }) : ""
   });
 
   // Botón rojo centrado. Se inserta a mano; un enlace normal se queda como texto en rojo.
-  const cod = t => (t || "").trim().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const des = t => (t || "").replace(/&quot;/g, '"').replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
   CMS.registerEditorComponent({
     id: "boton", label: "Botón", icon: "smart_button", trigger: "button",
@@ -77,6 +80,9 @@
     pattern: /^<p class="centrado"><a class="boton" href="(?<enlace>[^"]*)">(?<texto>[^<]*)<\/a><\/p>$/m,
     fromBlock: m => ({ enlace: des(m.groups.enlace), texto: des(m.groups.texto) }),
     toBlock: p => `<p class="centrado"><a class="boton" href="${cod(p.enlace)}">${cod(p.texto)}</a></p>`,
+    htmlSelector: "p.centrado",
+    fromBlockHTML: e => { const a = e.querySelector("a.boton"); return a ? { enlace: a.getAttribute("href") || "", texto: a.textContent } : undefined; },
+    toBlockHTML: p => `<p class="centrado"><a class="boton" href="${cod(p.enlace)}">${cod(p.texto)}</a></p>`,
     toPreview: p => h("p", { style: { textAlign: "center" } }, h("span", { style: { display: "inline-block", background: "#be1622", color: "#fff", borderRadius: 4, padding: "12px 22px", fontWeight: 700 } }, p.texto || "Botón"))
   });
 })();

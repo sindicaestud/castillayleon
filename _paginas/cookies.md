@@ -8,7 +8,7 @@ Las cookies son pequeños archivos que una web guarda en tu dispositivo. Aquí s
 
 ## Necesarias
 
-Guardamos en tu navegador lo que eliges en el aviso, con el nombre cookies-cyl, para no preguntarte cada vez. Dura un año y no se envía a nadie.
+Guardamos en tu navegador lo que eliges en el aviso, con el nombre cookies-cyl-2, para no preguntarte cada vez. Dura un año y no se envía a nadie.
 
 ## Analíticas
 
@@ -21,10 +21,10 @@ No las usamos para publicidad. Google puede tratar estos datos fuera de la Unió
 
 ## Redes sociales
 
-Si las aceptas, en la portada se carga una publicación de Instagram, un servicio de Meta. Instagram recibe datos como tu dirección IP y puede instalar sus propias cookies, con la duración que decide Meta. Consulta la [política de cookies de Instagram](https://privacycenter.instagram.com/policies/cookies/).
+Si las aceptas, la web puede mostrar publicaciones de Instagram (Meta), X, YouTube (Google) y TikTok en la portada y dentro de los artículos. Esas redes reciben datos como tu dirección IP y pueden instalar sus propias cookies, con la duración que decide cada una. Consulta sus políticas: [Instagram](https://privacycenter.instagram.com/policies/cookies/), [X](https://help.x.com/es/rules-and-policies/x-cookies), [YouTube](https://policies.google.com/technologies/cookies?hl=es) y [TikTok](https://www.tiktok.com/legal/page/global/cookie-policy/es).
 
 ## Cómo retirar el permiso
 
-Entra en **Configurar cookies**, al final de cualquier página, desmarca lo que no quieras y guarda. Borramos las cookies de Google Analytics en ese momento. Las de Instagram son de su propia web y se borran en los ajustes de tu navegador.
+Entra en **Configurar cookies**, al final de cualquier página, desmarca lo que no quieras y guarda. Borramos las cookies de Google Analytics en ese momento. Las de Instagram, X, YouTube y TikTok son de sus propias webs y se borran en los ajustes de tu navegador.
 
 Las webs y redes sociales que enlazamos tienen sus propias políticas, que se aplican cuando entras en ellas.
