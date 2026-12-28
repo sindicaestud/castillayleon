@@ -12,7 +12,7 @@ El formulario de afiliación pide nombre, apellidos, teléfono, correo, provinci
 
 El formulario de la newsletter pide nombre, correo y, si quieres, tu provincia. Usamos esos datos para enviarte la newsletter.
 
-Los dos formularios funcionan con servicios de Google, que reciben los datos que envías y tu dirección IP. Tienes más información en la [política de privacidad de la afiliación](https://www.sindicatodeestudiantescyl.net/comunidad/politica-de-privacidad).
+Los dos formularios funcionan con servicios de Google, que reciben los datos que envías y tu dirección IP.
 
 Si aceptas las cookies analíticas, Google Analytics, un servicio de Google, recoge datos de tu visita: las páginas que ves, el tipo de dispositivo y tu ubicación aproximada. Los usamos solo para saber cuánta gente visita la web y qué le interesa. Google puede tratar esos datos fuera de la Unión Europea. Si no las aceptas, no se carga. Puedes cambiar de idea cuando quieras en [Configurar cookies](#cookies-panel).
 

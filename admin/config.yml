@@ -6,7 +6,7 @@ backend:
 
 app_title: Panel de Castilla y León
 logo: { src: "https://i.ibb.co/Hp2ncN8X/logose.webp" }
-site_url: https://sindicaestud.github.io/castillayleon
+site_url: https://www.sindicatodeestudiantescyl.net
 theme:
   colors:
     accent: "#be1622"
@@ -14,7 +14,7 @@ theme:
   border_radius: 4
 
 media_folder: img/subidas
-public_folder: /castillayleon/img/subidas
+public_folder: /img/subidas
 media_libraries:
   default:
     config:
@@ -48,7 +48,7 @@ collection_groups:
           hint: "Final de la dirección del artículo. Se rellena sola con el titular, sin tildes ni eñes. Si es muy larga, puedes acortarla antes de publicar: pulsa el lápiz, escríbela con guiones en vez de espacios y sin tildes, como huelga-educacion-leon, y confirma con la marca ✓."
         # Cada artículo se guarda en la carpeta de su sección, igual que en su dirección
         path: "{{category}}/{{slug}}"
-        preview_path: "castillayleon/articulos/{{category}}/{{slug}}/"
+        preview_path: "articulos/{{category}}/{{slug}}/"
         summary: "{{title}}"
         thumbnail: imagen
         table_columns:
@@ -110,7 +110,7 @@ collection_groups:
             label: Afíliate
             icon: person_add
             file: _paginas/afiliate.md
-            preview_path: castillayleon/afiliate.html
+            preview_path: afiliate.html
             fields:
               - { name: title, label: Título, widget: string }
               - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
@@ -120,7 +120,7 @@ collection_groups:
             label: Conoce tus derechos
             icon: gavel
             file: _paginas/derechos.md
-            preview_path: castillayleon/derechos.html
+            preview_path: derechos.html
             fields:
               - { name: title, label: Título, widget: string }
               - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
@@ -129,7 +129,7 @@ collection_groups:
             label: Organízate en tu centro
             icon: groups
             file: _paginas/organiza.md
-            preview_path: castillayleon/organiza.html
+            preview_path: organiza.html
             fields:
               - { name: title, label: Título, widget: string }
               - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
@@ -138,7 +138,7 @@ collection_groups:
             label: Contacta con nosotros
             icon: mail
             file: _paginas/contacto.md
-            preview_path: castillayleon/contacto.html
+            preview_path: contacto.html
             fields:
               - { name: title, label: Título, widget: string }
               - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
@@ -147,7 +147,7 @@ collection_groups:
             label: Newsletter
             icon: campaign
             file: _paginas/newsletter.md
-            preview_path: castillayleon/newsletter.html
+            preview_path: newsletter.html
             fields:
               - { name: title, label: Título, widget: string }
               - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
@@ -157,7 +157,7 @@ collection_groups:
             label: Política de privacidad
             icon: shield
             file: _paginas/privacidad.md
-            preview_path: castillayleon/privacidad.html
+            preview_path: privacidad.html
             fields:
               - { name: title, label: Título, widget: string }
               - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
@@ -165,7 +165,7 @@ collection_groups:
             label: Política de cookies
             icon: cookie
             file: _paginas/cookies.md
-            preview_path: castillayleon/cookies.html
+            preview_path: cookies.html
             fields:
               - { name: title, label: Título, widget: string }
               - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }

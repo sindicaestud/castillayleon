@@ -253,7 +253,15 @@
     const nuevos = { "ejemplo-convocatoria": "investidura-gobierno-pp-vox-salimos-a-las-calles" };
     let fin = location.pathname.replace(/\/+$/, "").split("/").pop(); fin = nuevos[fin] || fin;
     const n = fin && N.find(x => x.url.endsWith("/" + fin + "/"));
+    // Direcciones de la web antigua del mismo dominio (Google Sites)
+    const vieja = sinTildes(decodeURIComponent(location.pathname)).replace(/^\/+|\/+$/g, "");
+    const fijas = { inicio: "./", "contacta/afiliate": "afiliate.html", "contacta/legaliza": "organiza.html", "contacta/contacta": "contacto.html", contacta: "contacto.html", "conoce-tus-derechos": "derechos.html", newsletter: "newsletter.html", "comunidad/politica-de-privacidad": "privacidad.html", "comunidad/politica-de-cookies": "cookies.html" };
+    const tema = (vieja.match(/^curso-[\d-]+\/articulos(?:\/([^/]+))?/) || [])[1];
+    const listas = { "feminismo-revolucionario": "feminismo", "antifascismo-y-antirracismo": "antifascismo" };
     if (n) location.replace(n.url);
+    else if (fijas[vieja]) location.replace(fijas[vieja]);
+    else if (/^curso-[\d-]+$/.test(vieja) || /^curso-[\d-]+\/articulos$/.test(vieja)) location.replace("articulos/");
+    else if (tema && vieja.split("/").length === 3) location.replace(CAT[listas[tema] || tema] ? seccion(listas[tema] || tema) : "articulos/");
   }
   const lat = $("#lateral");
   if (lat) lat.innerHTML = redondos + redes() + `<div class="lista">${N.slice(0, 6).map(mini).join("")}</div>`;

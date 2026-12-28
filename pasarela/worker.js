@@ -1,7 +1,7 @@
 // Pasarela de imágenes: panel -> Cloudflare -> imgBB.
 // La clave de imgBB NO va aquí: es el secreto IMGBB_KEY del Worker.
 const REPO = "sindicaestud/castillayleon";
-const ORIGENES = ["https://sindicaestud.github.io"];
+const ORIGENES = ["https://www.sindicatodeestudiantescyl.net", "https://sindicaestud.github.io"];
 const TIPOS = /^image\/(webp|jpeg|png|gif|avif)$/;
 const MAX = 20 * 1024 * 1024;
 

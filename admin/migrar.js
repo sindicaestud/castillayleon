@@ -1,5 +1,5 @@
 (function () {
-  const REPO = "https://api.github.com/repos/sindicaestud/castillayleon", BASE = "/castillayleon/";
+  const REPO = "https://api.github.com/repos/sindicaestud/castillayleon", BASE = "/";
   const di = t => { const l = document.createElement("li"); l.textContent = t; document.getElementById("pasos").append(l); };
   async function api(ruta, metodo, datos) {
     const r = await fetch(REPO + ruta, { method: metodo || "GET", cache: "no-store", headers: { Authorization: "Bearer " + IMAGENES.token(), Accept: "application/vnd.github+json" }, body: datos && JSON.stringify(datos) });

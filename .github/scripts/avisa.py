@@ -1,8 +1,8 @@
 """Avisa de las páginas nuevas o cambiadas por IndexNow (Bing y otros) y WebSub (lectores del feed)."""
 import glob, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
-HOST = "sindicaestud.github.io"
-RAIZ = f"https://{HOST}/castillayleon/"
+HOST = "www.sindicatodeestudiantescyl.net"
+RAIZ = f"https://{HOST}/"
 SECCIONES = [s["id"] for s in json.load(open("_data/secciones.json", encoding="utf-8"))]
 # La clave de IndexNow es pública: demuestra que la web es nuestra porque está publicada en ella.
 CLAVE = next(os.path.basename(f)[:-4] for f in glob.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}\.txt", f))

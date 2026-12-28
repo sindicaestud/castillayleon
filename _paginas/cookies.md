@@ -14,8 +14,8 @@ Guardamos en tu navegador lo que eliges en el aviso, con el nombre cookies-cyl, 
 
 Si las aceptas, y siempre que tengamos activado Google Analytics, un servicio de Google, se instalan estas cookies para saber cuánta gente visita la web y qué páginas lee:
 
-- **_ga**: distingue a unas personas de otras sin saber quiénes son. Dura 13 meses.
-- **_ga_** seguida de un código: mantiene los datos de la visita. Dura 13 meses.
+- **\_ga**: distingue a unas personas de otras sin saber quiénes son. Dura 13 meses.
+- Otra que empieza por **\_ga\_** y sigue con un código: mantiene los datos de la visita. Dura 13 meses.
 
 No las usamos para publicidad. Google puede tratar estos datos fuera de la Unión Europea. Más información en la [política de privacidad de Google](https://policies.google.com/privacy?hl=es).
 

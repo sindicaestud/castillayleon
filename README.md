@@ -1,7 +1,7 @@
 # Web de la sección de Castilla y León
 
-- **Web:** https://sindicaestud.github.io/castillayleon/
-- **Panel (Sveltia CMS):** https://sindicaestud.github.io/castillayleon/admin/
+- **Web:** https://www.sindicatodeestudiantescyl.net/
+- **Panel (Sveltia CMS):** https://www.sindicatodeestudiantescyl.net/admin/
 
 Para entrar en el panel: **Iniciar sesión con un token de acceso**. El token se crea en GitHub (Settings > Developer settings > Fine-grained tokens), solo para este repositorio y con **Contents: Read and write**. El navegador lo recuerda: cierra sesión en ordenadores compartidos. Si se filtra, bórralo en GitHub.
 
