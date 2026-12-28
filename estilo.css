@@ -136,16 +136,29 @@ details div{padding:0 34px 20px;white-space:pre-line}
 .paginas a.on{background:#777;color:#fff}
 
 /* Pie */
-footer{background:var(--rojo);color:#fff}
+footer{background:var(--rojo);color:#fff;font:13px/20px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 footer a{color:#fff;text-decoration:none}
 footer a:hover{text-decoration:underline}
-footer .w{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:50px;padding:34px 0 44px}
-footer .w>div:first-child{text-align:center;font-size:14.5px}
-footer strong{display:block;font:900 36px/1.05 Lato,Arial,sans-serif;text-transform:uppercase}
-footer ul{list-style:none;padding:0;margin:0;font-size:14px;text-transform:uppercase}
-footer li{border-bottom:1px solid #fff6;padding:10px 6px}
-.fin{background:var(--oscuro);padding:20px 16px;text-align:center;font-size:14.5px}
-.fin a{text-decoration:underline}
+footer>.w{display:grid;grid-template-columns:360px 380px 1fr;align-items:start;padding:21px 0 35px}
+footer>.w>div{text-align:center;text-transform:uppercase}
+.logo-pie{display:block;height:86px;margin:0 auto 28px}
+img.logo-pie{width:auto;max-width:263px;object-fit:contain}
+div.logo-pie{text-transform:none;padding-top:8px;font-size:14px}
+footer strong{display:block;font:900 32px/38px Lato,Arial,sans-serif;text-transform:uppercase}
+footer p{margin:0 0 20px}
+footer p:last-child{margin:0}
+footer p span{color:#ffffff9e}
+.correo{text-transform:none}
+footer ul{list-style:none;padding:0;margin:0 0 0 50px;text-transform:uppercase;width:fit-content}
+footer li{display:flex;align-items:center;min-height:45px;padding:0 11px 0 5px;border-bottom:1px solid #ffffff59}
+footer li::before{content:">";width:14px;flex:none;position:relative;top:-4px}
+footer li.cabeza{min-height:24px;padding:0;border:0;font-weight:700}
+footer li.cabeza::before{display:none}
+.fin{background:var(--oscuro)}
+.fin .w{display:flex;align-items:center;justify-content:space-between;min-height:81px;font-size:16px}
+.fin .redondos{gap:5px}
+.fin .redondos a{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--rojo);display:grid;place-items:center}
+@media(max-width:1150px){footer>.w{grid-template-columns:32% 32% 1fr}footer ul{margin-left:20px}}
 
 /* Editor */
 .form label{display:block;font-weight:700;margin:16px 0 5px}
@@ -155,7 +168,7 @@ footer li{border-bottom:1px solid #fff6;padding:10px 6px}
 .fila span{flex:1}
 
 @media(max-width:900px){
-  .dos,.portada,footer .w{grid-template-columns:minmax(0,1fr)}
+  .dos,.portada,footer>.w{grid-template-columns:minmax(0,1fr)}
   .rejilla{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){.rejilla{grid-template-columns:minmax(0,1fr)}summary{padding:16px 18px}details div{padding:0 18px 16px}}
@@ -194,6 +207,8 @@ footer li{border-bottom:1px solid #fff6;padding:10px 6px}
 /* Móvil: misma disposición que la web estatal. Nada de aquí afecta al ordenador. */
 .redondos,.solo-movil{display:none}
 .redondos svg{height:20px;max-width:22px;fill:currentColor}
+.fin .redondos{display:flex}
+.fin .redondos svg{height:17px;max-width:19px}
 @media(max-width:900px){
   .w{width:calc(100% - 16px)}
   main{padding:20px 0 25px}
@@ -252,18 +267,12 @@ footer li{border-bottom:1px solid #fff6;padding:10px 6px}
   #lateral .redondos{margin:0 0 30px}
   #lateral .lista{gap:4px}
   /* Pie */
-  footer .w{width:100%;gap:0;padding:20px 0;justify-items:center}
-  footer .w>div:first-child{padding:0 16px}
-  footer .w p{margin:0 0 16px}
-  footer .w>div p:nth-of-type(3){text-transform:uppercase}
-  footer strong{margin-bottom:12px}
-  footer ul{min-width:255px;max-width:calc(100% - 40px)}
+  footer>.w{width:100%;padding:20px 0;justify-items:center}
+  footer>.w>div{padding:0 16px 20px}
+  footer ul{margin:0;min-width:255px;max-width:calc(100% - 40px)}
   footer ul:nth-of-type(2){min-width:min(345px,100% - 40px)}
-  footer li{padding:11px 5px 12px}
-  footer li::before{content:">";margin-right:8px}
-  .fin{padding:28px 16px}
-  .fin .redondos{margin:10px 0 0}
+  .fin .w{flex-direction:column;justify-content:center;gap:10px;min-height:113px;text-align:center}
+  .fin .redondos{margin:0}
   .fin .redondos a{width:30px;height:30px;background:#fff;color:var(--rojo)}
-  .fin .redondos svg{height:17px;max-width:19px}
 }
 @media(max-width:600px){.rejilla{grid-template-columns:minmax(0,1fr)}}

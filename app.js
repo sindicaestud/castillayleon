@@ -1,7 +1,17 @@
 (function () {
   const K = window.CONFIG, G = K.general || {}, B = K.botones || {};
   const C = { nombre: K.nombre, subtitulo: K.subtitulo, webEstatal: K.webEstatal, borrador: !!G.borrador, email: G.email || "" };
-  const enlace = k => (B[k] && B[k].enlace) || "";
+  // Redes sociales: un solo dato por red (panel, Redes sociales) para toda la web. Vale el usuario o el enlace entero.
+  const PERFIL = {
+    instagram: u => `https://www.instagram.com/${u}/`, tiktok: u => "https://www.tiktok.com/@" + u, x: u => "https://x.com/" + u,
+    facebook: u => "https://www.facebook.com/" + u, youtube: u => "https://www.youtube.com/@" + u, flickr: u => `https://www.flickr.com/photos/${u}/`,
+    telegram: u => "https://t.me/" + u,
+    whatsapp: u => { const n = u.replace(/\D/g, "").replace(/^00/, ""); return `https://wa.me/${n.length === 9 ? "34" + n : n}?text=` + encodeURIComponent("Quiero información o afiliarme al Sindicato de Estudiantes"); }
+  };
+  const enlace = k => {
+    const v = String((K.redes || {})[k] || "").trim();
+    return !v || /^https?:\/\//i.test(v) ? v : v.includes("/") ? "https://" + v : PERFIL[k](k === "whatsapp" ? v : encodeURIComponent(v.replace(/^@/, "")));
+  };
   const N = [...window.NOTICIAS].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const CAT = Object.fromEntries((K.secciones || []).map(s => [s.id, [s.nombre, s.color]]));
   const seccion = k => "articulos/" + k + "/";
@@ -156,13 +166,16 @@
       sub.parentNode.classList.toggle("desplegado", !ya); a.setAttribute("aria-expanded", !ya);
     });
   });
+  const mapa = lista => lista.map(([href, t]) => `<li><a href="${href}">${t}</a></li>`).join("");
   document.body.insertAdjacentHTML("beforeend", `<footer><div class="w">
-      <div><strong>${esc(C.nombre)}</strong><p>${esc(C.subtitulo)}</p>
-        <p>${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : C.borrador ? "Falta el correo" : ""}</p>
+      <div>${G.logo_pie ? `<img class="logo-pie" src="${esc(G.logo_pie)}" alt="${esc(C.nombre + ". " + C.subtitulo)}">` : `<div class="logo-pie"><strong>${esc(C.nombre)}</strong>${esc(C.subtitulo)}</div>`}
+        ${C.email ? `<p><span>Email:</span> <a class="correo" href="mailto:${esc(C.email)}">${esc(C.email)}</a></p>` : C.borrador ? "<p>Falta el correo</p>" : ""}
+        <p><a href="https://ikaslesindikatua.net/">Euskara</a> | <a href="https://sindicatdestudiants.net/">Català</a></p>
+        <p><a href="${esc(C.webEstatal)}">Web estatal</a></p>
         <p><a href="privacidad.html">Política de privacidad</a> | <a href="cookies.html">Política de cookies</a></p></div>
-      <ul><li><a href="afiliate.html">Afíliate</a></li><li><a href="contacto.html">Contacta con nosotros</a></li><li><a href="organiza.html">Organízate en tu centro</a></li><li><a href="newsletter.html">Newsletter</a></li><li><a href="derechos.html">Conoce tus derechos</a></li></ul>
-      <ul><li><a href="cronicas.html">Crónicas y fotos</a></li>${Object.entries(CAT).map(([k, v]) => `<li><a href="${seccion(k)}">${v[0]}</a></li>`).join("")}</ul>
-    </div><div class="fin">Web de la sección de Castilla y León. La web estatal es <a href="${esc(C.webEstatal)}">sindicatodeestudiantes.net</a>${redondos}</div></footer>`);
+      <ul><li class="cabeza">Mapa web</li>${mapa([["afiliate.html", "Afíliate"], ["contacto.html", "Contacta con nosotros"], ["organiza.html", "Legaliza el Sindicato en tu IES"], ["newsletter.html", "Suscríbete a la newsletter"], ["derechos.html", "Conoce tus derechos"]])}</ul>
+      <ul>${mapa([["cronicas.html", "Crónicas y fotos de las manifestaciones"], ...Object.entries(CAT).map(([k, v]) => [seccion(k), k === "obreros-y-estudiantes" ? "Obreros y estudiantes unidos y adelante" : v[0]])])}</ul>
+    </div><div class="fin"><div class="w"><span>© Sindicato de Estudiantes · ${esc(C.nombre)} ${new Date().getFullYear()}</span>${redondos}</div></div></footer>`);
 
   // Contenido de cada página
   const z = $("#contenido");

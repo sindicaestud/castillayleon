@@ -2,42 +2,34 @@
   "publicacion": "https://www.instagram.com/p/DgiB_GziBhN/",
   "publicacion_permiso": false,
   "instagram": {
-    "enlace": "https://www.instagram.com/sindicaestudian/",
     "imagen": "https://i.ibb.co/FZDphGN/boton-instagram.webp",
     "texto_encima": false
   },
   "tiktok": {
-    "enlace": "https://www.tiktok.com/@sindicaestudian",
     "imagen": "https://i.ibb.co/JWzrwFKv/boton-tiktok.webp",
     "texto_encima": false
   },
   "x": {
-    "enlace": "https://twitter.com/SindicaEstudian",
     "imagen": "https://i.ibb.co/23vL7rqT/boton-x.webp",
     "texto_encima": false
   },
   "facebook": {
-    "enlace": "https://www.facebook.com/Sindicato.de.Estudiantes",
     "imagen": "https://i.ibb.co/GvdftzxD/boton-facebook.webp",
     "texto_encima": false
   },
   "youtube": {
-    "enlace": "https://www.youtube.com/channel/UC8AznISQLP71rhXiDi1n38Q",
     "imagen": "https://i.ibb.co/S45QKHtS/boton-youtube.webp",
     "texto_encima": false
   },
   "flickr": {
-    "enlace": "https://www.flickr.com/photos/191752888@N05/albums",
     "imagen": "https://i.ibb.co/qVy9DYM/boton-flickr.webp",
     "texto_encima": false
   },
   "whatsapp": {
-    "enlace": "https://api.whatsapp.com/send?phone=34613222144&text=Quiero%20informaci%C3%B3n%20o%20afiliarme%20al%20Sindicato%20de%20Estudiantes",
     "imagen": "https://i.ibb.co/QjxZhQ8V/boton-whatsapp.webp",
     "texto_encima": false
   },
   "telegram": {
-    "enlace": "https://t.me/sindicaestudian",
     "imagen": "https://i.ibb.co/mrSZSyv9/boton-telegram.webp",
     "texto_encima": false
   },
