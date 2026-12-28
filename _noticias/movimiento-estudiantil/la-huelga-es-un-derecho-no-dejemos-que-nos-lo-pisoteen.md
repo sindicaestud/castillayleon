@@ -1,0 +1,13 @@
+---
+title: "La huelga es un derecho ¡No dejemos que nos lo pisoteen!"
+category: movimiento-estudiantil
+imagen: /img/articulos/la-huelga-es-un-derecho-no-dejemos-que-nos-lo-pisoteen.webp
+published: true
+date: 2026-11-19
+autor: "Sindicato de Estudiantes"
+destacada: false
+cronica: false
+entradilla: ""
+---
+
+<p>Quedan pocas horas para la huelga estudiantil europea del 20 de noviembre. El 20N será una jornada de lucha y movilizaciones en más de 25 países contra el fascismo, el militarismo y las guerras imperialistas.</p><p>Desde el Sindicato de Estudiantes queremos denunciar públicamente que las direcciones de varios institutos, de forma consciente y pasándose por el forro los derechos de los estudiantes, han decidido prohibir la huelga. Directores y directoras que alegremente piensan que pueden decidir por nosotras y nosotros y que para boicotear una movilización justa y legítima deciden tomar medidas antidemocráticas e ilegales que van en contra de nuestros derechos más básicos.</p><p><strong>Las excusas son variadas:</strong></p><p>No es un “motivo educativo”. Como si la defensa de la educación pública y exigir que se deje de destinar dinero a armas no fuese precisamente una reivindicación educativa.</p><p>Pero hay más: “Es que no se pueden convocar huelgas los viernes” “No habéis seguido el procedimiento” “No tenéis derecho a huelga”. Estas, realmente, son formas de decir lo mismo: que les dan igual los derechos de los estudiantes y que se creen con la autoridad de prohibir que los ejerzamos.</p><p><strong>Pues a todos esos les queremos mandar varios mensajes:</strong></p><p>En primer lugar, no aceptamos ninguna medida que limite de cualquier manera el derecho de huelga. El derecho de huelga viene reconocido en la ley educativa por lo tanto todas las direcciones que están boicoteando la huelga están actuando de forma antidemocrática e ilegal.</p><p>En segundo lugar, llamamos a todos los estudiantes a ejercer su derecho a huelga y a protestar contra estas decisiones que buscan amordazarnos. No aceptamos que ninguna autoridad, sea director, inspector o quien sea decida sobre algo que tan solo podemos decidir nosotros. Como la experiencia demuestra, la única manera de defender nuestro derecho a huelga es HACIENDO HUELGA.</p><p>En tercer lugar, animamos a todos los estudiantes que estén teniendo problemas con sus direcciones a contactarnos para organizar una respuesta contundente en defensa de los derechos de la juventud. Denunciaremos cualquier situación que perjudique o sancione hacer huelga.</p><p><strong>Este 20N todas y todos a la huelga contra el fascismo, el militarismo y por un futuro digno para la juventud. Todxs a las movilizaciones a las 12h.</strong></p>
