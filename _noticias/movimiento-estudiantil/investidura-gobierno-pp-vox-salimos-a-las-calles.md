@@ -1,7 +1,7 @@
 ---
 title: El día de la investidura del Gobierno PP-Vox, salimos a las calles. ¡Organicemos la resistencia antifascista!
 date: 2026-12-26
-categoria: movimiento
+category: movimiento-estudiantil
 imagen: https://i.ibb.co/0Vcc81gz/261215-36.webp
 destacada: true
 cronica: false

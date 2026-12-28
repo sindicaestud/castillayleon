@@ -1,0 +1,7 @@
+{% if page.seccion %}{% assign s = site.data.secciones | where: "id", page.seccion | first %}{% endif %}{% assign raiz = site.url | append: site.baseurl %}{% assign nombre = s.nombre | default: "Artículos" %}{% assign desc = s.descripcion | default: "Todos los artículos, convocatorias y crónicas del Sindicato de Estudiantes en Castilla y León." %}<!DOCTYPE html>
+<html lang="es"><head>{% include cabeza.html titulo=nombre desc=desc ruta=page.url base=true %}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":{{ nombre | jsonify }},"description":{{ desc | jsonify }},"url":"{{ raiz }}{{ page.url }}","inLanguage":"es"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"{{ raiz }}/"},{"@type":"ListItem","position":2,"name":"Artículos","item":"{{ raiz }}/articulos/"}{% if s %},{"@type":"ListItem","position":3,"name":{{ s.nombre | jsonify }},"item":"{{ raiz }}{{ page.url }}"}{% endif %}]}]}</script></head>
+<body data-page="noticias" data-seccion="{{ page.seccion }}"><main class="w" id="contenido"><h1 class="titulo">{{ nombre }}</h1>
+{% include lista.html seccion=page.seccion %}</main>
+{% include guiones.html %}</body></html>

@@ -1,9 +1,9 @@
 ---
 ---
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Castilla y León | Sección del Sindicato de Estudiantes</title>
-<meta name="description" content="Noticias, convocatorias y contacto de la sección de Castilla y León.">
-<link rel="stylesheet" href='estilo.css?v={{ site.time | date: "%s" }}'></head>
-<body data-page="inicio"><main class="w" id="contenido"></main>
-<script src='config.js?v={{ site.time | date: "%s" }}'></script><script src='noticias.js?v={{ site.time | date: "%s" }}'></script><script src='app.js?v={{ site.time | date: "%s" }}'></script></body></html>
+<html lang="es"><head>{% assign raiz = site.url | append: site.baseurl %}{% include cabeza.html portada=true titulo="Castilla y León | Sección del Sindicato de Estudiantes" desc="Web del Sindicato de Estudiantes en Castilla y León: noticias, convocatorias, tus derechos en el instituto y cómo afiliarte." ruta="/" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Sindicato de Estudiantes · Castilla y León","url":"{{ raiz }}/","inLanguage":"es"},
+{"@type":"Organization","name":"Sindicato de Estudiantes · Castilla y León","url":"{{ raiz }}/","logo":{{ site.data.general.logo | jsonify }},"email":{{ site.data.general.email | jsonify }},"areaServed":"Castilla y León","parentOrganization":{"@type":"Organization","name":"Sindicato de Estudiantes","url":"https://www.sindicatodeestudiantes.net/"}}]}</script></head>
+<body data-page="inicio"><main class="w" id="contenido"><h1 class="oculto">Sindicato de Estudiantes de Castilla y León</h1>
+{% include lista.html %}</main>
+{% include guiones.html %}</body></html>

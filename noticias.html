@@ -1,7 +1,12 @@
 ---
 ---
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noticias | Castilla y León</title><link rel="stylesheet" href='estilo.css?v={{ site.time | date: "%s" }}'></head>
-<body data-page="noticias"><main class="w" id="contenido"></main>
-<script src='config.js?v={{ site.time | date: "%s" }}'></script><script src='noticias.js?v={{ site.time | date: "%s" }}'></script><script src='app.js?v={{ site.time | date: "%s" }}'></script></body></html>
+<html lang="es"><head><meta charset="utf-8"><title>Artículos | Castilla y León</title>
+<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/articulos/">
+<script>
+// Dirección antigua: lleva a la sección o a la búsqueda nueva.
+var p = new URLSearchParams(location.search), c = p.get("cat") || "", q = p.get("q");
+c = { movimiento: "movimiento-estudiantil", obreros: "obreros-y-estudiantes" }[c] || c;
+location.replace("articulos/" + (/^[a-z-]+$/.test(c) ? c + "/" : "") + (q ? "?q=" + encodeURIComponent(q) : ""));
+</script><noscript><meta http-equiv="refresh" content="0;url=articulos/"></noscript></head>
+<body><a href="articulos/">Ir a los artículos</a></body></html>

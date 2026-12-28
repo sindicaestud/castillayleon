@@ -3,13 +3,8 @@
   const C = { nombre: K.nombre, subtitulo: K.subtitulo, webEstatal: K.webEstatal, borrador: !!G.borrador, email: G.email || "" };
   const enlace = k => (B[k] && B[k].enlace) || "";
   const N = [...window.NOTICIAS].sort((a, b) => b.fecha.localeCompare(a.fecha));
-  const CAT = {
-    movimiento: ["Movimiento estudiantil", "#be1622"],
-    feminismo: ["Feminismo revolucionario", "#6f2c91"],
-    antifascismo: ["Antifascismo y antirracismo", "#262626"],
-    obreros: ["Obreros y estudiantes", "#a33a00"],
-    internacional: ["Internacional", "#14593a"]
-  };
+  const CAT = Object.fromEntries((K.secciones || []).map(s => [s.id, [s.nombre, s.color]]));
+  const seccion = k => "articulos/" + k + "/";
   const REDES = {
     instagram: ["Síguenos", "en Instagram", "IG", "#b52a76"],
     tiktok: ["Síguenos", "en TikTok", "TT", "#1c1c1c"],
@@ -24,7 +19,7 @@
   const P = new URLSearchParams(location.search);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const segura = u => /^https?:\/\//i.test(u) ? u : "#";
-  const cat = n => CAT[n.categoria] || CAT.movimiento;
+  const cat = n => CAT[n.categoria] || Object.values(CAT)[0];
   const fecha = f => new Date(f + "T12:00").toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" }).replace(/ de /g, " ");
   const plano = t => new DOMParser().parseFromString(t || "", "text/html").body.textContent;
   const hueco = t => C.borrador ? `<span class="hueco">${t}</span>` : "";
@@ -50,7 +45,7 @@
   // Solo la imagen y el titular son enlace, para poder seleccionar el texto.
   const enlaceFoto = n => `<a class="ver" href="${url(n)}" tabindex="-1" aria-hidden="true">${foto(n)}</a>`;
   const titular = n => `<h2><a href="${url(n)}">${esc(n.titulo)}</a></h2>`;
-  const resto = n => `<div class="entradilla">${rico(n.entradilla)}</div><div class="pie">${fecha(n.fecha)}<b>${esc(cat(n)[0])}</b></div>`;
+  const resto = n => `<div class="entradilla">${rico(n.entradilla)}</div><div class="pie">${fecha(n.fecha)}<b><a href="${seccion(n.categoria)}">${esc(cat(n)[0])}</a></b></div>`;
   const card = n => `<article class="card">${enlaceFoto(n)}${titular(n)}${resto(n)}</article>`;
   const destacada = n => `<article class="card grande"><div class="tapa">${enlaceFoto(n)}${titular(n)}</div>${resto(n)}</article>`;
   const mini = n => `<a class="mini" href="${url(n)}">${foto(n, false)}<span>${esc(n.titulo)}</span></a>`;
@@ -115,7 +110,7 @@
   const icono = k => `<svg viewBox="0 0 ${ICONOS[k][0]} 512" aria-hidden="true"><path d="${ICONOS[k][1]}"/></svg>`;
   const iconos = Object.keys(ICONOS).filter(k => REDES[k] && enlace(k)).map(k => `<a href="${esc(segura(enlace(k)))}" aria-label="${REDES[k].slice(0, 2).join(" ")}">${icono(k)}</a>`).join("");
   // La primera palabra de cada sección va en negrita y el resto debajo, en gris.
-  const subNoticias = Object.entries(CAT).map(([k, v]) => { const [t, ...s] = v[0].split(" "); return opcion("noticias.html?cat=" + k, t, s.join(" ")); }).join("");
+  const subNoticias = Object.entries(CAT).map(([k, v]) => { const [t, ...s] = v[0].split(" "); return opcion(seccion(k), t, s.join(" ")); }).join("");
   const subAfiliate = opcion("afiliate.html", "Afíliate", "al sindicato") + opcion("organiza.html", "Legaliza", "el sindicato en tu IES") + opcion("contacto.html", "Contacta", "con nosotros");
   document.body.insertAdjacentHTML("afterbegin",
     (C.borrador ? `<div class="aviso">Web en preparación: faltan datos por completar</div>` : "") +
@@ -125,11 +120,11 @@
         : `<a class="marca" href="index.html"><b>${esc(C.nombre)}</b><span>${esc(C.subtitulo)}</span></a>`}
       <div class="arriba"><div class="lugar">${imagen("logo") ? `<b>${esc(C.nombre)}</b>` : ""}<a href="${esc(C.webEstatal)}">Ir a la web estatal</a></div>
         <button class="menu" aria-expanded="false">Menú</button>
-        <form class="buscar" action="noticias.html"><input name="q" type="search" aria-label="Buscar noticias" placeholder="Buscar..."><button aria-label="Buscar">${icono("lupa")}</button></form>
+        <form class="buscar" action="articulos/"><input name="q" type="search" aria-label="Buscar noticias" placeholder="Buscar..."><button aria-label="Buscar">${icono("lupa")}</button></form>
         <div class="iconos">${iconos}</div></div>
       <nav aria-label="Principal">${item("inicio", "index.html", "INICIO")}
         ${item("afiliate", "afiliate.html", "AFÍLIATE", "CONTACTA CON NOSOTROS", subAfiliate)}
-        ${item("noticias", "noticias.html", "NOTICIAS", "", subNoticias)}
+        ${item("noticias", "articulos/", "NOTICIAS", "", subNoticias)}
         ${item("derechos", "derechos.html", "CONOCE", "TUS DERECHOS")}
         ${item("cronicas", "cronicas.html", "CRÓNICAS Y FOTOS", "DE LAS MOVILIZACIONES")}</nav>
     </div></header>`);
@@ -140,7 +135,7 @@
         <p>${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : C.borrador ? "Falta el correo" : ""}</p>
         <p><a href="privacidad.html">Política de privacidad</a> | <a href="cookies.html">Política de cookies</a></p></div>
       <ul><li><a href="afiliate.html">Afíliate</a></li><li><a href="contacto.html">Contacta con nosotros</a></li><li><a href="organiza.html">Organízate en tu centro</a></li><li><a href="newsletter.html">Newsletter</a></li><li><a href="derechos.html">Conoce tus derechos</a></li></ul>
-      <ul><li><a href="cronicas.html">Crónicas y fotos</a></li>${Object.entries(CAT).map(([k, v]) => `<li><a href="noticias.html?cat=${k}">${v[0]}</a></li>`).join("")}</ul>
+      <ul><li><a href="cronicas.html">Crónicas y fotos</a></li>${Object.entries(CAT).map(([k, v]) => `<li><a href="${seccion(k)}">${v[0]}</a></li>`).join("")}</ul>
     </div><div class="fin">Web de la sección de Castilla y León. La web estatal es <a href="${esc(C.webEstatal)}">sindicatodeestudiantes.net</a></div></footer>`);
 
   // Contenido de cada página
@@ -148,7 +143,7 @@
   if (pagina === "inicio") {
     const d = N.find(n => n.destacada) || N[0];
     const r = N.filter(n => n !== d);
-    z.innerHTML = `<div class="portada${post ? " igualada" : ""}"><div class="principal">${d ? destacada(d) : ""}
+    z.innerHTML = `<h1 class="oculto">Sindicato de Estudiantes de Castilla y León</h1><div class="portada${post ? " igualada" : ""}"><div class="principal">${d ? destacada(d) : ""}
         ${banda("afiliate", "afiliate.html", "Afíliate y apoya", "la lucha en Castilla y León")}
         ${banda("newsletter", "newsletter.html", "Newsletter", "Recibe todas las novedades")}</div>
       <div class="caja${post ? " con-insta" : ""}">${redes()}${publicacion()}</div></div>
@@ -156,21 +151,20 @@
     cargaInstagram();
   }
   if (pagina === "noticias" && z) {
-    const c = CAT[P.get("cat")] ? P.get("cat") : "", q = (P.get("q") || "").trim();
+    const c = document.body.dataset.seccion || "", q = (P.get("q") || "").trim();
     const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const l = N.filter(n => (!c || n.categoria === c) && (!q || norm(n.titulo + " " + plano(n.texto)).includes(norm(q))));
-    const t = q ? "Resultados: " + q : c ? CAT[c][0] : "Noticias";
-    document.title = t + " | " + C.nombre;
-    z.innerHTML = `<h1 class="titulo">${esc(t)}</h1>` + rejilla(l, "?" + (c ? `cat=${c}&` : "") + (q ? `q=${encodeURIComponent(q)}&` : ""));
+    const t = q ? "Resultados: " + q : c ? CAT[c][0] : "Artículos";
+    if (q) document.title = t + " | " + C.nombre;
+    z.innerHTML = `<h1 class="titulo">${esc(t)}</h1>` + rejilla(l, (c ? seccion(c) : "articulos/") + "?" + (q ? `q=${encodeURIComponent(q)}&` : ""));
   }
   if (pagina === "cronicas") z.innerHTML = `<h1 class="titulo">Crónicas y fotos</h1>` + rejilla(N.filter(n => n.cronica), "?");
-  const art = $("#articulo");
-  if (art) {
-    const n = N.find(x => x.url === art.dataset.url);
-    if (n) {
-      art.insertAdjacentHTML("afterbegin", foto(n));
-      art.querySelector("h1").insertAdjacentHTML("afterend", `<p class="firma"><span>${fecha(n.fecha)}</span> | ${esc(art.dataset.autor || "Sindicato de Estudiantes · Castilla y León")}</p>`);
-    }
+  // Direcciones antiguas o de un artículo que ha cambiado de sección: lleva a la actual.
+  if (pagina === "404") {
+    const nuevos = { "ejemplo-convocatoria": "investidura-gobierno-pp-vox-salimos-a-las-calles" };
+    let fin = location.pathname.replace(/\/+$/, "").split("/").pop(); fin = nuevos[fin] || fin;
+    const n = fin && N.find(x => x.url.endsWith("/" + fin + "/"));
+    if (n) location.replace(n.url);
   }
   const lat = $("#lateral");
   if (lat) lat.innerHTML = redes() + `<div class="lista">${N.slice(0, 6).map(mini).join("")}</div>`;

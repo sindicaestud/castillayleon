@@ -1,0 +1,7 @@
+[
+  { "id": "movimiento-estudiantil", "nombre": "Movimiento estudiantil", "color": "#be1622", "descripcion": "Huelgas, asambleas y convocatorias del movimiento estudiantil en Castilla y León." },
+  { "id": "feminismo", "nombre": "Feminismo revolucionario", "color": "#6f2c91", "descripcion": "Artículos y convocatorias de feminismo revolucionario en los centros de estudio de Castilla y León." },
+  { "id": "antifascismo", "nombre": "Antifascismo y antirracismo", "color": "#262626", "descripcion": "Artículos y convocatorias contra el fascismo y el racismo en Castilla y León." },
+  { "id": "obreros-y-estudiantes", "nombre": "Obreros y estudiantes", "color": "#a33a00", "descripcion": "Apoyo estudiantil a las huelgas y luchas de la clase trabajadora en Castilla y León." },
+  { "id": "internacional", "nombre": "Internacional", "color": "#14593a", "descripcion": "Luchas estudiantiles y obreras de todo el mundo, vistas desde Castilla y León." }
+]

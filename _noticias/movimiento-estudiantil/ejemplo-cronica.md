@@ -1,7 +1,7 @@
 ---
 title: "Ejemplo: crónica de una manifestación"
 date: 2026-12-25
-categoria: movimiento
+category: movimiento-estudiantil
 imagen: ""
 cronica: true
 destacada: false

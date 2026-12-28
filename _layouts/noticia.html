@@ -1,14 +1,13 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<base href="{{ site.baseurl }}/">
-<title>{{ page.title | escape }} | Castilla y León</title>
-{% assign resumen = page.entradilla | default: content | markdownify | strip_html | normalize_whitespace | truncate: 180 %}<meta name="description" content="{{ resumen | escape_once }}">
-<meta property="og:type" content="article"><meta property="og:title" content="{{ page.title | escape }}">
-<meta property="og:description" content="{{ resumen | escape_once }}"><meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
-{% if page.imagen and page.imagen != "" %}<meta property="og:image" content="{% unless page.imagen contains '://' %}{{ site.url }}{% endunless %}{{ page.imagen | escape }}">{% endif %}
-<link rel="stylesheet" href='estilo.css?v={{ site.time | date: "%s" }}'></head>
-<body data-page="noticias"><main class="w dos"><article class="texto" id="articulo" data-url="{{ page.url | remove_first: '/' }}" data-autor="{{ page.autor | escape }}">
+{% assign s = site.data.secciones | where: "id", page.category | first %}{% unless s %}{% assign s = site.data.secciones | first %}{% endunless %}{% assign raiz = site.url | append: site.baseurl %}{% assign autor = page.autor | default: "Sindicato de Estudiantes · Castilla y León" %}{% assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}{% assign mes = page.date | date: "%-m" | minus: 1 %}{% assign desc = page.entradilla %}{% if desc == nil or desc == "" %}{% assign desc = content %}{% endif %}{% assign inicio = page.title | slice: 0, 7 %}{% if inicio == "Ejemplo" %}{% assign oculta = true %}{% else %}{% assign oculta = false %}{% endif %}<!DOCTYPE html>
+<html lang="es"><head>{% include cabeza.html titulo=page.title desc=desc imagen=page.imagen ruta=page.url tipo="article" oculta=oculta base=true %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}"><meta property="article:section" content="{{ s.nombre }}">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":{{ page.title | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}",{% if page.imagen and page.imagen != "" %}"image":[{{ page.imagen | jsonify }}],{% endif %}"articleSection":{{ s.nombre | jsonify }},"inLanguage":"es","mainEntityOfPage":"{{ raiz }}{{ page.url }}","author":{"@type":"Organization","name":{{ autor | jsonify }}},"publisher":{"@type":"Organization","name":"Sindicato de Estudiantes · Castilla y León","url":"{{ raiz }}/","logo":{"@type":"ImageObject","url":{{ site.data.general.logo | jsonify }}}}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"{{ raiz }}/"},{"@type":"ListItem","position":2,"name":"Artículos","item":"{{ raiz }}/articulos/"},{"@type":"ListItem","position":3,"name":{{ s.nombre | jsonify }},"item":"{{ raiz }}/articulos/{{ s.id }}/"},{"@type":"ListItem","position":4,"name":{{ page.title | jsonify }}}]}]}</script></head>
+<body data-page="noticias"><main class="w dos"><article class="texto" id="articulo">
+{% if page.imagen and page.imagen != "" %}<img class="foto" src="{{ page.imagen | escape }}" alt="">{% else %}<span class="foto cartel" style="--c:{{ s.color }}"><b>{{ s.nombre }}</b></span>{% endif %}
 <h1 class="centro">{{ page.title | escape }}</h1>
+<p class="firma"><span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%d" }} {{ meses[mes] }} {{ page.date | date: "%Y" }}</time></span> | {{ autor | escape }}</p>
 {{ content }}
+<nav class="migas" aria-label="Estás en"><a href="./">Inicio</a> › <a href="articulos/">Artículos</a> › <a href="articulos/{{ s.id }}/">{{ s.nombre }}</a></nav>
 </article><aside id="lateral"></aside></main>
-<script src='config.js?v={{ site.time | date: "%s" }}'></script><script src='noticias.js?v={{ site.time | date: "%s" }}'></script><script src='app.js?v={{ site.time | date: "%s" }}'></script></body></html>
+{% include guiones.html %}</body></html>

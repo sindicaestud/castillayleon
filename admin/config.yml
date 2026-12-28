@@ -34,13 +34,15 @@ collections:
     folder: _noticias
     create: true
     slug: "{{title}}"
-    preview_path: "noticias/{{slug}}/"
+    # Cada artículo se guarda en la carpeta de su sección, igual que en su dirección
+    path: "{{category}}/{{slug}}"
+    preview_path: "castillayleon/articulos/{{category}}/{{slug}}/"
     summary: "{{title}}"
     sortable_fields:
       fields: [date, title]
       default: { field: date, direction: descending }
     view_groups:
-      - { label: Sección, field: categoria }
+      - { label: Sección, field: category }
     view_filters:
       - { label: Destacadas, field: destacada, pattern: true }
       - { label: Crónicas, field: cronica, pattern: true }
@@ -48,15 +50,16 @@ collections:
       - { name: title, label: Titular, widget: string }
       - { name: date, label: Fecha, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
       - { name: autor, label: Autor, widget: string, default: "Sindicato de Estudiantes · Castilla y León", hint: "Sale junto a la fecha, bajo el titular. Si firman varias organizaciones, sepáralas con ·" }
-      - name: categoria
+      - name: category
         label: Sección
         widget: select
-        default: movimiento
+        default: movimiento-estudiantil
+        hint: "Forma parte de la dirección del artículo: elígela antes de publicar."
         options:
-          - { label: Movimiento estudiantil, value: movimiento }
+          - { label: Movimiento estudiantil, value: movimiento-estudiantil }
           - { label: Feminismo revolucionario, value: feminismo }
           - { label: Antifascismo y antirracismo, value: antifascismo }
-          - { label: Obreros y estudiantes, value: obreros }
+          - { label: Obreros y estudiantes, value: obreros-y-estudiantes }
           - { label: Internacional, value: internacional }
       - { name: imagen, label: Foto o cartel, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
       - { name: destacada, label: Destacar en la portada, widget: boolean, default: false, required: false, hint: "Si hay varias destacadas, sale la más reciente." }
@@ -71,7 +74,7 @@ collections:
       - name: derechos
         label: Conoce tus derechos
         file: _paginas/derechos.md
-        preview_path: derechos.html
+        preview_path: castillayleon/derechos.html
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
@@ -79,7 +82,7 @@ collections:
       - name: afiliate
         label: Afíliate
         file: _paginas/afiliate.md
-        preview_path: afiliate.html
+        preview_path: castillayleon/afiliate.html
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
@@ -88,7 +91,7 @@ collections:
       - name: contacto
         label: Contacta con nosotros
         file: _paginas/contacto.md
-        preview_path: contacto.html
+        preview_path: castillayleon/contacto.html
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
@@ -96,7 +99,7 @@ collections:
       - name: organiza
         label: Organízate en tu centro
         file: _paginas/organiza.md
-        preview_path: organiza.html
+        preview_path: castillayleon/organiza.html
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
@@ -104,7 +107,7 @@ collections:
       - name: newsletter
         label: Newsletter
         file: _paginas/newsletter.md
-        preview_path: newsletter.html
+        preview_path: castillayleon/newsletter.html
         fields:
           - { name: title, label: Título, widget: string }
           - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
@@ -113,14 +116,14 @@ collections:
       - name: privacidad
         label: Política de privacidad
         file: _paginas/privacidad.md
-        preview_path: privacidad.html
+        preview_path: castillayleon/privacidad.html
         fields:
           - { name: title, label: Título, widget: string }
           - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
       - name: cookies
         label: Política de cookies
         file: _paginas/cookies.md
-        preview_path: cookies.html
+        preview_path: castillayleon/cookies.html
         fields:
           - { name: title, label: Título, widget: string }
           - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
@@ -133,6 +136,7 @@ singletons:
     fields:
       - { name: logo, label: Logo de la cabecera, widget: imgbb, required: false, hint: "Se ve redondo. Mejor cuadrado, de 500 × 500 px o más." }
       - { name: email, label: Correo de contacto, widget: string, required: false }
+      - { name: google, label: Código de Google Search Console, widget: string, required: false, hint: "Solo el código que da Google en «Etiqueta HTML», sin el resto de la etiqueta." }
       - { name: borrador, label: Web en preparación, widget: boolean, default: false, required: false, hint: "Muestra el aviso amarillo y los huecos que faltan. Apágalo al terminar." }
   - name: botones
     label: Botones y redes

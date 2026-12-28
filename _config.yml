@@ -5,13 +5,13 @@ lang: es
 timezone: Europe/Madrid
 future: true
 markdown: kramdown
-exclude: [README.md, pasarela]
+exclude: [README.md, pasarela, noticia.html]
 collections:
   paginas:
     output: false
   noticias:
     output: true
-    permalink: /noticias/:name/
+    permalink: /articulos/:categories/:name/
 defaults:
   - scope: { path: "", type: noticias }
     values: { layout: noticia }

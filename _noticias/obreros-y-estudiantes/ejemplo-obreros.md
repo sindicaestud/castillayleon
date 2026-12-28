@@ -1,7 +1,7 @@
 ---
 title: "Ejemplo: apoyo a una huelga de trabajadores"
 date: 2026-12-22
-categoria: obreros
+category: obreros-y-estudiantes
 imagen: ""
 cronica: false
 destacada: false

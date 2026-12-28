@@ -1,7 +1,7 @@
 ---
 title: "Ejemplo: noticia de feminismo"
 date: 2026-12-24
-categoria: feminismo
+category: feminismo
 imagen: ""
 cronica: false
 destacada: false
