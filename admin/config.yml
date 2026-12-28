@@ -20,11 +20,11 @@ media_libraries:
       transformations:
         raster_image: { format: webp, quality: 85, width: 1600, height: 1600 }
 
-# Direcciones siempre sin tildes ni eñes
+# Direcciones siempre en minúsculas, sin tildes, eñes ni signos, y con las palabras enteras
 slug:
   encoding: ascii
   clean_accents: true
-  maxlength: 70
+  transliterate_locale: es
 
 collections:
   - name: noticias
@@ -33,7 +33,10 @@ collections:
     icon: newspaper
     folder: _noticias
     create: true
-    slug: "{{title}}"
+    slug:
+      template: "{{title}}"
+      editable: [create]
+      hint: "Final de la dirección del artículo. Se rellena sola con el titular, sin tildes ni eñes. Si es muy larga, puedes acortarla antes de publicar: pulsa el lápiz, escribe la nueva y confirma con la marca ✓."
     # Cada artículo se guarda en la carpeta de su sección, igual que en su dirección
     path: "{{category}}/{{slug}}"
     preview_path: "castillayleon/articulos/{{category}}/{{slug}}/"

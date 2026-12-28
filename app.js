@@ -17,6 +17,7 @@
   };
   const $ = s => document.querySelector(s);
   const P = new URLSearchParams(location.search);
+  const sinTildes = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const segura = u => /^https?:\/\//i.test(u) ? u : "#";
   const cat = n => CAT[n.categoria] || Object.values(CAT)[0];
@@ -137,6 +138,11 @@
         ${item("cronicas", "cronicas.html", "CRÓNICAS Y FOTOS", "DE LAS MOVILIZACIONES")}</nav>
     </div></header>`);
   if (imagen("logo")) document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: imagen("logo").src }));
+  // La búsqueda también va sin tildes en la dirección; los resultados son los mismos.
+  $(".buscar").addEventListener("submit", e => {
+    const q = e.target.q; e.preventDefault();
+    location.href = "articulos/?q=" + encodeURIComponent(sinTildes(q.value.trim())).replace(/%20/g, "+");
+  });
   $(".menu").onclick = e => e.currentTarget.setAttribute("aria-expanded", $("nav").classList.toggle("abierto"));
   // En el móvil, tocar un apartado con submenú lo despliega.
   const movil = matchMedia("(max-width:900px)");
@@ -173,8 +179,7 @@
   }
   if (pagina === "noticias" && z) {
     const c = document.body.dataset.seccion || "", q = (P.get("q") || "").trim();
-    const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const l = N.filter(n => (!c || n.categoria === c) && (!q || norm(n.titulo + " " + plano(n.texto)).includes(norm(q))));
+    const l = N.filter(n => (!c || n.categoria === c) && (!q || sinTildes(n.titulo + " " + plano(n.texto)).includes(sinTildes(q))));
     const t = q ? "Resultados: " + q : c ? CAT[c][0] : "Artículos";
     if (q) document.title = t + " | " + C.nombre;
     z.innerHTML = `<h1 class="titulo">${esc(t)}</h1>` + rejilla(l, (c ? seccion(c) : "articulos/") + "?" + (q ? `q=${encodeURIComponent(q)}&` : ""));
