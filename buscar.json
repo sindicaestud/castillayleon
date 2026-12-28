@@ -1,5 +1,5 @@
 ---
 ---
-[{% for n in site.noticias %}{"url": {{ n.url | remove_first: "/" | jsonify }}, "autor": {{ n.autor | jsonify }}, "texto": {{ n.content | markdownify | strip_html | normalize_whitespace | jsonify }}},
-{% endfor %}{% for p in site.paginas %}{% assign archivo = p.path | split: "/" | last | replace: ".md", ".html" %}{% capture todo %}{{ p.content | markdownify }} {{ p.debajo | markdownify }}{% endcapture %}{"url": {{ archivo | jsonify }}, "pagina": true, "titulo": {{ p.title | jsonify }}, "imagen": {{ p.imagen | jsonify }}, "texto": {{ todo | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},
+[{% for n in site.noticias %}{"url": {{ n.url | remove_first: "/" | jsonify }}, "autor": {{ n.autor | jsonify }}, "texto": {{ n.content | markdownify | replace: "><", "> <" | strip_html | normalize_whitespace | jsonify }}},
+{% endfor %}{% for p in site.paginas %}{% assign archivo = p.path | split: "/" | last | replace: ".md", ".html" %}{% capture todo %}{{ p.content | markdownify }} {{ p.debajo | markdownify }}{% endcapture %}{"url": {{ archivo | jsonify }}, "pagina": true, "titulo": {{ p.title | jsonify }}, "imagen": {{ p.imagen | jsonify }}, "texto": {{ todo | replace: "><", "> <" | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},
 {% endunless %}{% endfor %}]

@@ -2,6 +2,6 @@
 title: "Newsletter"
 imagen: ""
 debajo: |-
-  Las novedades de Castilla y León también están en [Noticias](articulos/) y en nuestras redes.
+  <p>Las novedades de Castilla y León también están en <a href="articulos/">Noticias</a> y en nuestras redes.</p>
 ---
-Suscríbete a la newsletter y recibe nuestras novedades en tu correo.
+<p>Suscríbete a la newsletter y recibe nuestras novedades en tu correo.</p>
