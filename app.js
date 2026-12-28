@@ -32,7 +32,6 @@
   const segura = u => /^https?:\/\//i.test(u) ? u : "#";
   const cat = n => CAT[n.categoria] || Object.values(CAT)[0];
   const fecha = f => new Date(f + "T12:00").toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" }).replace(/ de /g, " ");
-  const plano = t => new DOMParser().parseFromString(t || "", "text/html").body.textContent;
   const hueco = t => C.borrador ? `<span class="hueco">${t}</span>` : "";
 
   const foto = (n, rotulo) => n.imagen
@@ -95,11 +94,11 @@
     return C.borrador ? `<div class="red falta" style="--c:${r[3]}">${dentro} (falta enlace)</span></div>` : "";
   }).join("") + `</div>`;
 
-  function rejilla(lista, enlace) {
+  function rejilla(lista, enlace, pinta = card) {
     if (!lista.length) return `<p>Todavía no hay nada publicado aquí.</p>`;
     const total = Math.ceil(lista.length / 9);
     const pag = Math.min(total, Math.max(1, parseInt(P.get("p"), 10) || 1));
-    let h = `<div class="rejilla">${lista.slice((pag - 1) * 9, pag * 9).map(n => card(n)).join("")}</div>`;
+    let h = `<div class="rejilla">${lista.slice((pag - 1) * 9, pag * 9).map(n => pinta(n)).join("")}</div>`;
     if (total > 1) h += `<div class="paginas">` + Array.from({ length: total }, (_, i) =>
       `<a class="${i + 1 === pag ? "on" : ""}" href="${enlace}p=${i + 1}">${i + 1}</a>`).join("") + `</div>`;
     return h;
@@ -150,8 +149,8 @@
   if (imagen("logo")) document.head.append(Object.assign(document.createElement("link"), { rel: "icon", href: imagen("logo").src }));
   // La búsqueda también va sin tildes en la dirección; los resultados son los mismos.
   $(".buscar").addEventListener("submit", e => {
-    const q = e.target.q; e.preventDefault();
-    location.href = "articulos/?q=" + encodeURIComponent(sinTildes(q.value.trim())).replace(/%20/g, "+");
+    const q = sinTildes(e.target.q.value.trim()); e.preventDefault();
+    if (q) location.href = "articulos/?q=" + encodeURIComponent(q).replace(/%20/g, "+"); else e.target.q.focus();
   });
   $(".menu").onclick = e => e.currentTarget.setAttribute("aria-expanded", $("nav").classList.toggle("abierto"));
   // En el móvil, tocar un apartado con submenú lo despliega.
@@ -192,10 +191,60 @@
   }
   if (pagina === "noticias" && z) {
     const c = document.body.dataset.seccion || "", q = (P.get("q") || "").trim();
-    const l = N.filter(n => (!c || n.categoria === c) && (!q || sinTildes(n.titulo + " " + plano(n.texto)).includes(sinTildes(q))));
-    const t = q ? "Resultados: " + q : c ? CAT[c][0] : "Artículos";
-    if (q) document.title = t + " | " + C.nombre;
-    z.innerHTML = `<h1 class="titulo">${esc(t)}</h1>` + rejilla(l, (c ? seccion(c) : "articulos/") + "?" + (q ? `q=${encodeURIComponent(q)}&` : ""));
+    if (q) buscaEn(q);
+    else z.innerHTML = `<h1 class="titulo">${esc(c ? CAT[c][0] : "Artículos")}</h1>` + rejilla(N.filter(n => !c || n.categoria === c), (c ? seccion(c) : "articulos/") + "?");
+  }
+  // Buscador: artículos y páginas enteros, con todas las palabras en cualquier orden, sin tildes y en singular o plural.
+  async function buscaEn(q) {
+    const rotulo = `<h1 class="titulo">Resultados: ${esc(q)}</h1>`;
+    document.title = "Resultados: " + q + " | " + C.nombre;
+    $(".buscar input").value = q;
+    z.innerHTML = rotulo + `<p class="cuenta" role="status">Buscando…</p>`;
+    const raiz = p => p.length > 5 && p.endsWith("es") ? p.slice(0, -2) : p.length > 3 && p.endsWith("s") ? p.slice(0, -1) : p;
+    const sueltas = sinTildes(q).split(/[^a-z0-9]+/).filter(Boolean);
+    const utiles = sueltas.filter(p => !/^(a|al|con|de|del|el|en|la|las|los|o|para|por|que|se|su|un|una|y)$/.test(p));
+    const palabras = [...new Set((utiles.length ? utiles : sueltas).map(raiz))];
+    let datos;
+    try {
+      const v = (document.querySelector('script[src*="app.js"]').src.split("?")[1] || "");
+      const r = await fetch("buscar.json?" + v);
+      if (!r.ok) throw 0;
+      datos = await r.json();
+    } catch (e) {
+      z.innerHTML = rotulo + `<p class="cuenta">No se ha podido buscar. Recarga la página para intentarlo de nuevo.</p>`;
+      return;
+    }
+    const porUrl = Object.fromEntries(N.map(n => [n.url, n]));
+    // Cada palabra tiene que empezar por lo buscado: «huelga» encuentra «huelgas», pero no «descuelga».
+    const donde = (t, p) => (" " + t).search(new RegExp("[^a-z0-9]" + p));
+    const lista = !palabras.length ? [] : datos.map(d => ({ ...d, ...porUrl[d.url] })).map(d => {
+      const titulo = sinTildes(d.titulo || ""), resto = sinTildes([d.texto, d.autor, d.pagina ? "" : cat(d)[0]].join(" "));
+      let puntos = 0;
+      for (const p of palabras) {
+        const t = donde(titulo, p) >= 0, x = donde(resto, p) >= 0;
+        if (!t && !x) return null;
+        puntos += t ? 10 : 1;
+      }
+      return { ...d, puntos };
+    }).filter(Boolean).sort((a, b) => b.puntos - a.puntos || (b.fecha || "").localeCompare(a.fecha || ""));
+    const trozo = d => {
+      const texto = (d.texto || "").normalize("NFC"), llano = sinTildes(texto);
+      const pos = palabras.map(p => donde(llano, p)).filter(i => i >= 0), i = pos.length ? Math.min(...pos) : 0;
+      const ini = i > 70 ? texto.indexOf(" ", i - 60) + 1 : 0, corte = texto.length > ini + 230 ? texto.slice(ini, ini + 230).replace(/\s+\S*$/, "") : texto.slice(ini);
+      const marca = new RegExp("(^|[^a-z0-9])((?:" + palabras.join("|") + ")[a-z0-9]*)", "g"), base = sinTildes(corte);
+      let h = "", ult = 0;
+      if (base.length === corte.length) for (const m of base.matchAll(marca)) {
+        const a = m.index + m[1].length, b = a + m[2].length;
+        h += esc(corte.slice(ult, a)) + `<mark>${esc(corte.slice(a, b))}</mark>`; ult = b;
+      }
+      return (ini ? "…" : "") + h + esc(corte.slice(ult)) + (ini + corte.length < texto.length ? "…" : "");
+    };
+    const pinta = d => `<article class="card">${d.pagina && !d.imagen
+      ? `<a class="ver" href="${url(d)}" tabindex="-1" aria-hidden="true"><span class="foto cartel" style="--c:#8c0811"><b>${esc(d.titulo)}</b></span></a>` : enlaceFoto(d)}${titular(d)}
+      <div class="entradilla"><p>${trozo(d)}</p></div><div class="pie">${d.pagina ? "<b>Página</b>" : `${fecha(d.fecha)}<b><a href="${seccion(d.categoria)}">${esc(cat(d)[0])}</a></b>`}</div></article>`;
+    z.innerHTML = rotulo + (lista.length
+      ? `<p class="cuenta" role="status">${lista.length === 1 ? "1 resultado" : lista.length + " resultados"}</p>` + rejilla(lista, "articulos/?q=" + encodeURIComponent(q) + "&", pinta)
+      : `<p class="cuenta" role="status">No hay nada con «${esc(q)}». Prueba con menos palabras o mira <a href="articulos/">todos los artículos</a>.</p>`);
   }
   if (pagina === "cronicas") z.innerHTML = `<h1 class="titulo">Crónicas y fotos</h1>` + rejilla(N.filter(n => n.cronica), "?");
   // Direcciones antiguas o de un artículo que ha cambiado de sección: lleva a la actual.
