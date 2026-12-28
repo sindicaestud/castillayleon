@@ -6,6 +6,7 @@ imagen: https://i.ibb.co/0Vcc81gz/261215-36.webp
 destacada: true
 cronica: false
 entradilla: Tras la victoria electoral de la reacción el pasado 29 de noviembre hay que organizar la resistencia antifascista en las calles. Proponemos realizar concentraciones.
+published: true
 ---
 
 Tras la victoria electoral de la reacción el pasado 29 de noviembre hay que organizar la resistencia antifascista en las calles. Por eso mismo, desde Izquierda Revolucionaria, Sindicato de Estudiantes y Libres y Combativas proponemos realizar concentraciones con motivo de la investidura del nuevo Gobierno del PP y Vox, el más reaccionario desde la caída de la dictadura franquista.

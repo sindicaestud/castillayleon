@@ -5,5 +5,6 @@ category: obreros-y-estudiantes
 imagen: ""
 cronica: false
 destacada: false
+published: true
 ---
 Texto de ejemplo para esta sección.

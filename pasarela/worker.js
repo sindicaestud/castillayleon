@@ -22,13 +22,16 @@ const responde = (datos, estado, origen) => new Response(JSON.stringify(datos), 
 
 // Solo puede subir quien tenga permiso de escritura en el repositorio de la web.
 async function puedeSubir(auth) {
-  if (!/^Bearer [\w-]{20,300}$/.test(auth || "")) return false;
-  const r = await fetch("https://api.github.com/repos/" + REPO, {
-    headers: { Authorization: auth, Accept: "application/vnd.github+json", "User-Agent": "pasarela-castillayleon" }
-  });
+  if (!/^Bearer [\w.-]{20,2000}$/.test(auth || "")) return false;
+  const cabeceras = { Authorization: auth, Accept: "application/vnd.github+json", "User-Agent": "pasarela-castillayleon" };
+  const r = await fetch("https://api.github.com/repos/" + REPO, { headers: cabeceras });
   if (!r.ok) return false;
   const p = (await r.json()).permissions;
-  return Boolean(p && p.push);
+  if (p && p.push) return true;
+  // Quien entra con correo y contraseña lleva un permiso de aplicación, que GitHub no detalla arriba.
+  // Se comprueba guardando un dato suelto, siempre el mismo, que no cambia nada en la web.
+  const b = await fetch("https://api.github.com/repos/" + REPO + "/git/blobs", { method: "POST", headers: cabeceras, body: JSON.stringify({ content: "permiso", encoding: "utf-8" }) });
+  return b.status === 201;
 }
 
 export default {

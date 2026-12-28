@@ -37,7 +37,12 @@ def cambios():
     for linea in git("diff", "--name-status", "--no-renames", antes, "HEAD").splitlines():
         estado, ruta = linea.split("\t")
         if ruta.startswith("_noticias/") and ruta.endswith(".md"):
-            texto = git("show", f"{antes}:{ruta}") if estado == "D" else open(ruta, encoding="utf-8").read()
+            previo = "" if estado == "A" else git("show", f"{antes}:{ruta}")
+            texto = previo if estado == "D" else open(ruta, encoding="utf-8").read()
+            # Un borrador solo se avisa si antes estaba publicado, para que los buscadores lo quiten
+            es_borrador = lambda t: bool(re.search(r"^published:\s*false\s*$", t, re.M))
+            if es_borrador(texto) and (not previo or es_borrador(previo)):
+                continue
             urls.append(articulo(ruta, texto))
         elif ruta.startswith("_paginas/") and estado != "D":
             urls.append(os.path.basename(ruta)[:-3] + ".html")

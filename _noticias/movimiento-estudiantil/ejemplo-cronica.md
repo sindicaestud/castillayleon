@@ -5,5 +5,6 @@ category: movimiento-estudiantil
 imagen: ""
 cronica: true
 destacada: false
+published: true
 ---
 Al marcar «crónica», la noticia aparece también en Crónicas y fotos.

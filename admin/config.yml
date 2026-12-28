@@ -5,10 +5,13 @@ backend:
   auth_methods: [token]
 
 app_title: Panel de Castilla y León
+logo: { src: "https://i.ibb.co/Hp2ncN8X/logose.webp" }
 site_url: https://sindicaestud.github.io/castillayleon
 theme:
   colors:
     accent: "#be1622"
+    background: "#1d2327"
+  border_radius: 4
 
 media_folder: img/subidas
 public_folder: /castillayleon/img/subidas
@@ -26,225 +29,283 @@ slug:
   clean_accents: true
   transliterate_locale: es
 
-collections:
-  - name: noticias
-    label: Noticias
-    label_singular: Noticia
-    icon: newspaper
-    folder: _noticias
-    create: true
-    slug:
-      template: "{{title}}"
-      editable: [create]
-      hint: "Final de la dirección del artículo. Se rellena sola con el titular, sin tildes ni eñes. Si es muy larga, puedes acortarla antes de publicar: pulsa el lápiz, escríbela con guiones en vez de espacios y sin tildes, como huelga-educacion-leon, y confirma con la marca ✓."
-    # Cada artículo se guarda en la carpeta de su sección, igual que en su dirección
-    path: "{{category}}/{{slug}}"
-    preview_path: "castillayleon/articulos/{{category}}/{{slug}}/"
-    summary: "{{title}}"
-    sortable_fields:
-      fields: [date, title]
-      default: { field: date, direction: descending }
-    view_groups:
-      - { label: Sección, field: category }
-    view_filters:
-      - { label: Destacadas, field: destacada, pattern: true }
-      - { label: Crónicas, field: cronica, pattern: true }
-    fields:
-      - { name: title, label: Titular, widget: string }
-      - { name: date, label: Fecha, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
-      - { name: autor, label: Autor, widget: string, default: "Sindicato de Estudiantes · Castilla y León", hint: "Sale junto a la fecha, bajo el titular. Si firman varias organizaciones, sepáralas con ·" }
-      - name: category
-        label: Sección
-        widget: select
-        default: movimiento-estudiantil
-        hint: "Forma parte de la dirección del artículo: elígela antes de publicar."
-        options:
-          - { label: Movimiento estudiantil, value: movimiento-estudiantil }
-          - { label: Feminismo revolucionario, value: feminismo }
-          - { label: Antifascismo y antirracismo, value: antifascismo }
-          - { label: Obreros y estudiantes, value: obreros-y-estudiantes }
-          - { label: Internacional, value: internacional }
-      - { name: imagen, label: Foto o cartel, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-      - { name: destacada, label: Destacar en la portada, widget: boolean, default: false, required: false, hint: "Si hay varias destacadas, sale la más reciente." }
-      - { name: cronica, label: Mostrar en Crónicas y fotos, widget: boolean, default: false, required: false }
-      - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto de las tarjetas, con negritas y enlaces: se ven entre 3 y 7 líneas. No sale dentro de la noticia. Vacía, se usa el principio del texto." }
-      - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
 
-  - name: paginas
-    label: Páginas
-    icon: article
-    files:
-      - name: derechos
-        label: Conoce tus derechos
-        file: _paginas/derechos.md
-        preview_path: castillayleon/derechos.html
+# Menú ordenado como el de WordPress: Entradas, Páginas, Apariencia y Ajustes.
+# El Escritorio está en panel.js.
+collection_groups:
+  - name: entradas
+    label: Contenido
+    collections:
+      - name: noticias
+        label: Noticias
+        label_singular: Noticia
+        icon: edit_note
+        folder: _noticias
+        create: true
+        slug:
+          template: "{{title}}"
+          editable: [create]
+          hint: "Final de la dirección del artículo. Se rellena sola con el titular, sin tildes ni eñes. Si es muy larga, puedes acortarla antes de publicar: pulsa el lápiz, escríbela con guiones en vez de espacios y sin tildes, como huelga-educacion-leon, y confirma con la marca ✓."
+        # Cada artículo se guarda en la carpeta de su sección, igual que en su dirección
+        path: "{{category}}/{{slug}}"
+        preview_path: "castillayleon/articulos/{{category}}/{{slug}}/"
+        summary: "{{title}}"
+        thumbnail: imagen
+        table_columns:
+          - title
+          - { field: category, label: Sección }
+          - autor
+          - date
+          - { field: published, label: Publicada }
+        pagination: true
+        search_fields: [title, autor, entradilla, body]
+        bulk_edit: { fields: [title, date, autor, published, destacada, cronica] }
+        sortable_fields:
+          fields: [date, title, autor]
+          default: { field: date, direction: descending }
+        view_groups:
+          - { label: Sección, field: category }
+          - { label: Mes, field: date, pattern: '\d{4}-\d{2}' }
+        view_filters:
+          - { label: Borradores, field: published, pattern: false }
+          - { label: Destacadas, field: destacada, pattern: true }
+          - { label: Crónicas, field: cronica, pattern: true }
+          - { label: Movimiento estudiantil, field: category, pattern: movimiento-estudiantil }
+          - { label: Feminismo, field: category, pattern: feminismo }
+          - { label: Antifascismo, field: category, pattern: antifascismo }
+          - { label: Obreros y estudiantes, field: category, pattern: obreros-y-estudiantes }
+          - { label: Internacional, field: category, pattern: internacional }
+        field_groups:
+          - name: contenido
+            label: Contenido
+            fields:
+              - { name: title, label: Titular, widget: string }
+              - name: category
+                label: Sección
+                widget: select
+                default: movimiento-estudiantil
+                hint: "Forma parte de la dirección del artículo: elígela antes de publicar."
+                options:
+                  - { label: Movimiento estudiantil, value: movimiento-estudiantil }
+                  - { label: Feminismo revolucionario, value: feminismo }
+                  - { label: Antifascismo y antirracismo, value: antifascismo }
+                  - { label: Obreros y estudiantes, value: obreros-y-estudiantes }
+                  - { label: Internacional, value: internacional }
+              - { name: imagen, label: Foto o cartel, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+              - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
+          - name: opciones
+            label: Publicación y extracto
+            fields:
+              - { name: published, label: Publicada, widget: boolean, default: true, required: false, hint: "Apágalo para guardarla como borrador: se queda en el panel y no sale en la web. Enciéndelo cuando quieras publicarla." }
+              - { name: date, label: Fecha, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
+              - { name: autor, label: Autor, widget: string, default: "Sindicato de Estudiantes · Castilla y León", hint: "Sale junto a la fecha, bajo el titular. Si firman varias organizaciones, sepáralas con ·" }
+              - { name: destacada, label: Destacar en la portada, widget: boolean, default: false, required: false, hint: "Si hay varias destacadas, sale la más reciente." }
+              - { name: cronica, label: Mostrar en Crónicas y fotos, widget: boolean, default: false, required: false }
+              - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto de las tarjetas, con negritas y enlaces: se ven entre 3 y 7 líneas. No sale dentro de la noticia. Vacía, se usa el principio del texto." }
+      - name: paginas
+        label: Páginas
+        icon: article
+        files:
+          - name: afiliate
+            label: Afíliate
+            icon: person_add
+            file: _paginas/afiliate.md
+            preview_path: castillayleon/afiliate.html
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+              - { name: body, label: Texto encima del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
+              - { name: debajo, label: Texto debajo del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
+          - name: derechos
+            label: Conoce tus derechos
+            icon: gavel
+            file: _paginas/derechos.md
+            preview_path: castillayleon/derechos.html
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+              - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
+          - name: organiza
+            label: Organízate en tu centro
+            icon: groups
+            file: _paginas/organiza.md
+            preview_path: castillayleon/organiza.html
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+              - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
+          - name: contacto
+            label: Contacta con nosotros
+            icon: mail
+            file: _paginas/contacto.md
+            preview_path: castillayleon/contacto.html
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+              - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
+          - name: newsletter
+            label: Newsletter
+            icon: campaign
+            file: _paginas/newsletter.md
+            preview_path: castillayleon/newsletter.html
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
+              - { name: body, label: Texto encima del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
+              - { name: debajo, label: Texto debajo del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
+          - name: privacidad
+            label: Política de privacidad
+            icon: shield
+            file: _paginas/privacidad.md
+            preview_path: castillayleon/privacidad.html
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
+          - name: cookies
+            label: Política de cookies
+            icon: cookie
+            file: _paginas/cookies.md
+            preview_path: castillayleon/cookies.html
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
+  - name: apariencia
+    label: Apariencia
+    singletons:
+      - name: botones
+        label: Portada y botones
+        icon: dashboard_customize
+        file: _data/botones.json
+        field_groups:
+          - name: portada
+            label: Instagram de la portada
+            fields:
+              - { name: publicacion, label: Publicación de Instagram de la portada, widget: text, required: false, hint: "Pega el enlace de la publicación o el código de «Insertar». Vacío, no sale ninguna." }
+              - { name: publicacion_permiso, label: Pedir permiso antes de cargar Instagram, widget: boolean, default: false, required: false, hint: "Muestra un botón y solo carga Instagram, con sus cookies, cuando la persona lo pulsa." }
+          - name: redes
+            label: Botones de redes
+            fields:
+              - name: instagram
+                label: Instagram
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+                  - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+              - name: tiktok
+                label: TikTok
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+                  - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+              - name: x
+                label: X
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+                  - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+              - name: facebook
+                label: Facebook
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+                  - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+              - name: youtube
+                label: YouTube
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+                  - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+              - name: flickr
+                label: Flickr
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+                  - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+              - name: whatsapp
+                label: WhatsApp
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+                  - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+              - name: telegram
+                label: Telegram
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+                  - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+          - name: banners
+            label: Banners de Afíliate y Newsletter
+            fields:
+              - name: afiliate
+                label: Afíliate
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+                  - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+              - name: newsletter
+                label: Newsletter
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
+                  - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
+      - name: redes
+        label: Redes sociales
+        icon: share
+        file: _data/redes.json
         fields:
-          - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
-      - name: afiliate
-        label: Afíliate
-        file: _paginas/afiliate.md
-        preview_path: castillayleon/afiliate.html
-        fields:
-          - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto encima del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
-          - { name: debajo, label: Texto debajo del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
-      - name: contacto
-        label: Contacta con nosotros
-        file: _paginas/contacto.md
-        preview_path: castillayleon/contacto.html
-        fields:
-          - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
-      - name: organiza
-        label: Organízate en tu centro
-        file: _paginas/organiza.md
-        preview_path: castillayleon/organiza.html
-        fields:
-          - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
-      - name: newsletter
-        label: Newsletter
-        file: _paginas/newsletter.md
-        preview_path: castillayleon/newsletter.html
-        fields:
-          - { name: title, label: Título, widget: string }
-          - { name: imagen, label: Foto de cabecera, widget: imgbb, required: true, hint: "Apaisada, de 900 × 600 px o de esa proporción (3:2, como 600 × 400). Si no, se recorta por el centro." }
-          - { name: body, label: Texto encima del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
-          - { name: debajo, label: Texto debajo del formulario, required: false, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton], hint: "Los enlaces salen en rojo. Para poner un botón, usa el icono Botón de la barra." }
-      - name: privacidad
-        label: Política de privacidad
-        file: _paginas/privacidad.md
-        preview_path: castillayleon/privacidad.html
-        fields:
-          - { name: title, label: Título, widget: string }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
-      - name: cookies
-        label: Política de cookies
-        file: _paginas/cookies.md
-        preview_path: castillayleon/cookies.html
-        fields:
-          - { name: title, label: Título, widget: string }
-          - { name: body, label: Texto, widget: richtext, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [foto, boton] }
-
-singletons:
-  - name: general
-    label: Logo y datos generales
-    icon: settings
-    file: _data/general.json
-    fields:
-      - { name: logo, label: Logo de la cabecera, widget: imgbb, required: false, hint: "Se ve redondo. Mejor cuadrado, de 500 × 500 px o más." }
-      - { name: logo_pie, label: Logo del pie de página, widget: imgbb, required: false, hint: "Mejor en blanco y con fondo transparente (PNG o WebP). Se ve con 86 px de alto: súbelo al doble o más. Sin logo sale «Castilla y León» en texto." }
-      - { name: email, label: Correo de contacto, widget: string, required: false }
-      - { name: google, label: Código de Google Search Console, widget: string, required: false, hint: "Solo el código que da Google en «Etiqueta HTML», sin el resto de la etiqueta." }
-      - { name: borrador, label: Web en preparación, widget: boolean, default: false, required: false, hint: "Muestra el aviso amarillo y los huecos que faltan. Apágalo al terminar." }
-  - name: redes
-    label: Redes sociales
-    icon: share
-    file: _data/redes.json
-    fields:
-      - { name: instagram, label: Instagram, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: @sindicaestudian. Lo que pongas en este apartado cambia en toda la web: cabecera, botones de la portada, artículos y pie. Vacío, esa red no sale." }
-      - { name: tiktok, label: TikTok, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: @sindicaestudian. Vacío, esa red no sale." }
-      - { name: x, label: X, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: @SindicaEstudian. Vacío, esa red no sale." }
-      - { name: facebook, label: Facebook, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: Sindicato.de.Estudiantes. Vacío, esa red no sale." }
-      - { name: youtube, label: YouTube, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: @usuario, o el enlace del canal. Vacío, esa red no sale." }
-      - { name: flickr, label: Flickr, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: el enlace de la cuenta. Vacío, esa red no sale." }
-      - { name: whatsapp, label: WhatsApp, widget: string, required: false, hint: "Número de teléfono o enlace completo. Por ejemplo: 613 222 144. Vacío, esa red no sale." }
-      - { name: telegram, label: Telegram, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: @sindicaestudian. Vacío, esa red no sale." }
-  - name: botones
-    label: Imágenes de botones y banners
-    icon: smart_button
-    file: _data/botones.json
-    fields:
-      - { name: publicacion, label: Publicación de Instagram de la portada, widget: text, required: false, hint: "Pega el enlace de la publicación o el código de «Insertar». Vacío, no sale ninguna." }
-      - { name: publicacion_permiso, label: Pedir permiso antes de cargar Instagram, widget: boolean, default: false, required: false, hint: "Muestra un botón y solo carga Instagram, con sus cookies, cuando la persona lo pulsa." }
-      - name: instagram
-        label: Instagram
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-      - name: tiktok
-        label: TikTok
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-      - name: x
-        label: X
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-      - name: facebook
-        label: Facebook
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-      - name: youtube
-        label: YouTube
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-      - name: flickr
-        label: Flickr
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-      - name: whatsapp
-        label: WhatsApp
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-      - name: telegram
-        label: Telegram
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-      - name: afiliate
-        label: Afíliate
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-      - name: newsletter
-        label: Newsletter
-        widget: object
-        collapsed: true
-        fields:
-          - { name: imagen, label: Imagen del botón, widget: imgbb, required: false, hint: "Apaisada, por ejemplo 900 × 330 px en las redes. Sin imagen se ve el botón de color." }
-          - { name: texto_encima, label: Poner el texto encima de la imagen, widget: boolean, default: false, required: false, hint: "Déjalo apagado si la imagen ya lleva el texto." }
-  - name: provincias
-    label: Contacto por provincias
-    icon: location_on
-    file: _data/provincias.json
-    fields:
-      - name: lista
+          - { name: instagram, label: Instagram, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: @sindicaestudian. Lo que pongas en este apartado cambia en toda la web: cabecera, botones de la portada, artículos y pie. Vacío, esa red no sale." }
+          - { name: tiktok, label: TikTok, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: @sindicaestudian. Vacío, esa red no sale." }
+          - { name: x, label: X, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: @SindicaEstudian. Vacío, esa red no sale." }
+          - { name: facebook, label: Facebook, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: Sindicato.de.Estudiantes. Vacío, esa red no sale." }
+          - { name: youtube, label: YouTube, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: @usuario, o el enlace del canal. Vacío, esa red no sale." }
+          - { name: flickr, label: Flickr, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: el enlace de la cuenta. Vacío, esa red no sale." }
+          - { name: whatsapp, label: WhatsApp, widget: string, required: false, hint: "Número de teléfono o enlace completo. Por ejemplo: 613 222 144. Vacío, esa red no sale." }
+          - { name: telegram, label: Telegram, widget: string, required: false, hint: "Usuario o enlace completo. Por ejemplo: @sindicaestudian. Vacío, esa red no sale." }
+  - name: ajustes
+    label: Ajustes
+    singletons:
+      - name: general
+        label: Ajustes generales
+        icon: settings
+        file: _data/general.json
+        field_groups:
+          - name: logos
+            label: Logos
+            fields:
+              - { name: logo, label: Logo de la cabecera, widget: imgbb, required: false, hint: "Se ve redondo. Mejor cuadrado, de 500 × 500 px o más." }
+              - { name: logo_pie, label: Logo del pie de página, widget: imgbb, required: false, hint: "Mejor en blanco y con fondo transparente (PNG o WebP). Se ve con 86 px de alto: súbelo al doble o más. Sin logo sale «Castilla y León» en texto." }
+          - name: contacto
+            label: Contacto y buscadores
+            fields:
+              - { name: email, label: Correo de contacto, widget: string, required: false }
+              - { name: google, label: Código de Google Search Console, widget: string, required: false, hint: "Solo el código que da Google en «Etiqueta HTML», sin el resto de la etiqueta." }
+          - name: estado
+            label: Mantenimiento
+            fields:
+              - { name: borrador, label: Web en preparación, widget: boolean, default: false, required: false, hint: "Muestra el aviso amarillo y los huecos que faltan. Apágalo al terminar." }
+      - name: provincias
         label: Provincias
-        widget: list
-        allow_add: false
-        allow_remove: false
-        allow_reorder: false
-        collapsed: true
-        summary: "{{nombre}}"
+        icon: location_on
+        file: _data/provincias.json
         fields:
-          - { name: nombre, label: Provincia, widget: string, readonly: true }
-          - { name: contacto, label: Contacto, widget: text, required: false }
+          - name: lista
+            label: Provincias
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{nombre}}"
+            fields:
+              - { name: nombre, label: Provincia, widget: string, readonly: true }
+              - { name: contacto, label: Contacto, widget: text, required: false }
