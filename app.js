@@ -103,6 +103,17 @@
   const pagina = document.body.dataset.page;
   const item = (id, href, t, s, sub) => `<div><a class="${pagina === id ? "on" : ""}" href="${href}">${t}${s ? `<small>${s}</small>` : ""}</a>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
   const opcion = (href, t, s) => `<a href="${href}">${t}${s ? `<small>${s}</small>` : ""}</a>`;
+  // Iconos de la cabecera: Font Awesome Free (fontawesome.com), licencia CC BY 4.0.
+  const ICONOS = {
+    instagram: [448, "M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"],
+    facebook: [320, "M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"],
+    x: [512, "M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"],
+    tiktok: [448, "M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"],
+    youtube: [576, "M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"],
+    lupa: [512, "M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"]
+  };
+  const icono = k => `<svg viewBox="0 0 ${ICONOS[k][0]} 512" aria-hidden="true"><path d="${ICONOS[k][1]}"/></svg>`;
+  const iconos = Object.keys(ICONOS).filter(k => REDES[k] && enlace(k)).map(k => `<a href="${esc(segura(enlace(k)))}" aria-label="${REDES[k].slice(0, 2).join(" ")}">${icono(k)}</a>`).join("");
   // La primera palabra de cada sección va en negrita y el resto debajo, en gris.
   const subNoticias = Object.entries(CAT).map(([k, v]) => { const [t, ...s] = v[0].split(" "); return opcion("noticias.html?cat=" + k, t, s.join(" ")); }).join("");
   const subAfiliate = opcion("afiliate.html", "Afíliate", "al sindicato") + opcion("organiza.html", "Legaliza", "el sindicato en tu IES") + opcion("contacto.html", "Contacta", "con nosotros");
@@ -112,9 +123,10 @@
       ${imagen("logo")
         ? `<a class="logo" href="index.html"><img src="${esc(imagen("logo").src)}" alt="${esc(C.nombre + ". " + C.subtitulo)}"></a>`
         : `<a class="marca" href="index.html"><b>${esc(C.nombre)}</b><span>${esc(C.subtitulo)}</span></a>`}
-      <div class="arriba">${imagen("logo") ? `<b class="lugar">${esc(C.nombre)}</b>` : ""}<a href="${esc(C.webEstatal)}">Ir a la web estatal</a>
+      <div class="arriba"><div class="lugar">${imagen("logo") ? `<b>${esc(C.nombre)}</b>` : ""}<a href="${esc(C.webEstatal)}">Ir a la web estatal</a></div>
         <button class="menu" aria-expanded="false">Menú</button>
-        <form class="buscar" action="noticias.html"><input name="q" type="search" aria-label="Buscar noticias" placeholder="Buscar..."><button>Ir</button></form></div>
+        <form class="buscar" action="noticias.html"><input name="q" type="search" aria-label="Buscar noticias" placeholder="Buscar..."><button aria-label="Buscar">${icono("lupa")}</button></form>
+        <div class="iconos">${iconos}</div></div>
       <nav aria-label="Principal">${item("inicio", "index.html", "INICIO")}
         ${item("afiliate", "afiliate.html", "AFÍLIATE", "CONTACTA CON NOSOTROS", subAfiliate)}
         ${item("noticias", "noticias.html", "NOTICIAS", "", subNoticias)}
