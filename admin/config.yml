@@ -181,7 +181,6 @@ collection_groups:
             label: Instagram de la portada
             fields:
               - { name: publicacion, label: Publicación de Instagram de la portada, widget: text, required: false, hint: "Pega el enlace de la publicación o el código de «Insertar». Vacío, no sale ninguna." }
-              - { name: publicacion_permiso, label: Pedir permiso antes de cargar Instagram, widget: boolean, default: false, required: false, hint: "Muestra un botón y solo carga Instagram, con sus cookies, cuando la persona lo pulsa." }
           - name: redes
             label: Botones de redes
             fields:
@@ -289,6 +288,7 @@ collection_groups:
             fields:
               - { name: email, label: Correo de contacto, widget: string, required: false }
               - { name: google, label: Código de Google Search Console, widget: string, required: false, hint: "Solo el código que da Google en «Etiqueta HTML», sin el resto de la etiqueta." }
+              - { name: analytics, label: ID de Google Analytics, widget: string, required: false, pattern: ['^\s*[Gg]-[A-Za-z0-9]{4,}\s*$', "Tiene que ser como G-ABC123XYZ"], hint: "Empieza por G-. Está en Google Analytics, en Administrar > Flujos de datos > tu web > ID de medición. Vacío, no se mide nada. Solo cuenta a quien acepta las cookies." }
           - name: estado
             label: Mantenimiento
             fields:

@@ -277,3 +277,19 @@ footer li.cabeza::before{display:none}
   .fin .redondos a{width:30px;height:30px;background:#fff;color:var(--rojo)}
 }
 @media(max-width:600px){.rejilla{grid-template-columns:minmax(0,1fr)}}
+/* Aviso de cookies */
+#cookies{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;color:#222;border-top:4px solid var(--rojo);box-shadow:0 -4px 18px #0003;padding:16px 0;max-height:80vh;overflow:auto}
+#cookies .w{display:flex;gap:16px 28px;align-items:center;justify-content:space-between}
+#cookies p{margin:0;font-size:15px;line-height:1.45;max-width:640px}
+#cookies p b{display:block;font-size:17px}
+.cookies-botones{display:flex;flex-wrap:wrap;gap:10px}
+.cookies-botones button{flex:1 1 auto;min-height:44px;background:var(--rojo);color:#fff;border:0;border-radius:4px;padding:10px 18px;font:700 15px Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.cookies-botones button:hover{background:#9d121c}
+#cookies-panel{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:6px;padding:22px;color:#222;background:#fff}
+#cookies-panel::backdrop{background:#0009}
+#cookies-panel h2{margin:0 0 10px;font-size:21px}
+#cookies-panel label{display:flex;gap:12px;padding:12px 0;border-top:1px solid #ddd;font-size:15px;line-height:1.4;cursor:pointer}
+#cookies-panel label b{display:block}
+#cookies-panel input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--rojo)}
+#cookies-panel p{margin:4px 0 16px;font-size:15px}
+@media(max-width:900px){#cookies .w{flex-direction:column;align-items:stretch;gap:12px}#cookies p{max-width:none}#cookies .cookies-botones [data-c=panel]{flex-basis:100%}}

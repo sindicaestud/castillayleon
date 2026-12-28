@@ -80,7 +80,8 @@
       if (window.instgrm) return window.instgrm.Embeds.process();
       document.body.append(Object.assign(document.createElement("script"), { src: "https://www.instagram.com/embed.js", async: true }));
     };
-    if (!B.publicacion_permiso) return pon();
+    if (COOKIES.tiene("redes")) return pon();
+    COOKIES.alCambiar(() => COOKIES.tiene("redes") && pon());
     caja.innerHTML = `<div class="permiso"><p>Al ver esta publicación, Instagram puede instalar cookies. <a href="cookies.html">Más información</a></p><button class="boton">Ver la publicación</button><a href="${dir}">Abrir en Instagram</a></div>`;
     caja.querySelector("button").onclick = pon;
   }
@@ -171,7 +172,7 @@
         ${C.email ? `<p><span>Email:</span> <a class="correo" href="mailto:${esc(C.email)}">${esc(C.email)}</a></p>` : C.borrador ? "<p>Falta el correo</p>" : ""}
         <p><a href="https://ikaslesindikatua.net/">Euskara</a> | <a href="https://sindicatdestudiants.net/">Català</a></p>
         <p><a href="${esc(C.webEstatal)}">Web estatal</a></p>
-        <p><a href="privacidad.html">Política de privacidad</a> | <a href="cookies.html">Política de cookies</a></p></div>
+        <p><a href="privacidad.html">Política de privacidad</a> | <a href="cookies.html">Política de cookies</a> | <a href="#cookies-panel">Configurar cookies</a></p></div>
       <ul><li class="cabeza">Mapa web</li>${mapa([["afiliate.html", "Afíliate"], ["contacto.html", "Contacta con nosotros"], ["organiza.html", "Legaliza el Sindicato en tu IES"], ["newsletter.html", "Suscríbete a la newsletter"], ["derechos.html", "Conoce tus derechos"]])}</ul>
       <ul>${mapa([["cronicas.html", "Crónicas y fotos de las manifestaciones"], ...Object.entries(CAT).map(([k, v]) => [seccion(k), k === "obreros-y-estudiantes" ? "Obreros y estudiantes unidos y adelante" : v[0]])])}</ul>
     </div><div class="fin"><div class="w"><span>© Sindicato de Estudiantes · ${esc(C.nombre)} ${new Date().getFullYear()}</span>${redondos}</div></div></footer>`);
