@@ -226,11 +226,8 @@ footer li{border-bottom:1px solid #fff6;padding:10px 6px}
   /* Portada */
   .portada{margin:0 -8px 11px;gap:0}
   .caja,.caja.con-insta,#lateral .redes{display:none}
-  .principal .foto-boton,.principal .banda{margin:0 8px 11px}
+  .principal .foto-boton,.principal .banda{display:none}
   .principal .card{flex:none}
-  .principal>[href="afiliate.html"]{order:-1;margin-bottom:20px}
-  .principal>[href="newsletter.html"]{order:2}
-  .principal .redondos{order:1}
   .card.grande{background:none;border:0;border-radius:0;overflow:visible}
   .card.grande .tapa h2{position:static;margin:0 16px;padding:11px 10px 0;background:#f6f6f6;border:solid var(--rojo);border-width:0 1px;font:900 26px/31px Lato,Arial,sans-serif}
   .card.grande .entradilla{display:block;margin:0 16px;padding:15px 10px 25px;background:#f6f6f6;border:solid var(--rojo);border-width:0 1px;font-size:16px;line-height:24px}
