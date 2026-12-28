@@ -1,0 +1,24 @@
+# Avisa a los buscadores al publicar un artículo y, además, una vez al día.
+name: Avisar a los buscadores
+on:
+  push:
+    branches: [main]
+    paths: ["_noticias/**", "_paginas/**"]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: read
+concurrency: avisa-buscadores
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: python3 .github/scripts/avisa.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ANTES: ${{ github.event.before }}
