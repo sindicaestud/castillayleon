@@ -142,8 +142,7 @@ footer a:hover{text-decoration:underline}
 footer>.w{display:grid;grid-template-columns:360px 380px 1fr;align-items:start;padding:21px 0 35px}
 footer>.w>div{text-align:center;text-transform:uppercase}
 .logo-pie{display:block;height:86px;margin:0 auto 28px}
-img.logo-pie{width:auto;max-width:283px;object-fit:contain;margin-bottom:4px}
-.lugar-pie{font:900 16px/20px Lato,Arial,sans-serif;letter-spacing:.04em;margin-bottom:14px}
+img.logo-pie{width:auto;max-width:283px;object-fit:contain}
 div.logo-pie{text-transform:none;padding-top:8px;font-size:14px}
 footer strong{display:block;font:900 32px/38px Lato,Arial,sans-serif;text-transform:uppercase}
 footer p{margin:0 0 20px}

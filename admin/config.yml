@@ -138,7 +138,7 @@ singletons:
     file: _data/general.json
     fields:
       - { name: logo, label: Logo de la cabecera, widget: imgbb, required: false, hint: "Se ve redondo. Mejor cuadrado, de 500 × 500 px o más." }
-      - { name: logo_pie, label: Logo del pie de página, widget: imgbb, required: false, hint: "Mejor en blanco y con fondo transparente (PNG o WebP). Se ve con 86 px de alto: súbelo al doble o más. Debajo pone siempre «Castilla y León»." }
+      - { name: logo_pie, label: Logo del pie de página, widget: imgbb, required: false, hint: "Mejor en blanco y con fondo transparente (PNG o WebP). Se ve con 86 px de alto: súbelo al doble o más. Sin logo sale «Castilla y León» en texto." }
       - { name: email, label: Correo de contacto, widget: string, required: false }
       - { name: google, label: Código de Google Search Console, widget: string, required: false, hint: "Solo el código que da Google en «Etiqueta HTML», sin el resto de la etiqueta." }
       - { name: borrador, label: Web en preparación, widget: boolean, default: false, required: false, hint: "Muestra el aviso amarillo y los huecos que faltan. Apágalo al terminar." }
