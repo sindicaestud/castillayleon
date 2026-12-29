@@ -169,7 +169,7 @@ collection_groups:
             preview_path: cookies.html
             fields:
               - { name: title, label: Título, widget: string }
-              - { name: body, label: Texto, widget: richtext, format: html, buttons: [bold, italic, underline, strikethrough, link, heading-two, heading-three, heading-four, quote, bulleted-list, numbered-list, align], editor_components: [foto, publicacion, destacado, cita, boton] }
+              - { name: body, label: Texto, hint: "Deja las líneas [cuadro de cookies] y [cuadro de navegadores] donde están: en la web salen ahí los cuadros.", widget: richtext, format: html, buttons: [bold, italic, underline, strikethrough, link, heading-two, heading-three, heading-four, quote, bulleted-list, numbered-list, align], editor_components: [foto, publicacion, destacado, cita, boton] }
   - name: apariencia
     label: Apariencia
     singletons:

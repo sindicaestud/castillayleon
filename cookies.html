@@ -5,6 +5,6 @@
 <body data-page=""><main class="w dos"><article class="texto">
 {% if pag.imagen and pag.imagen != "" %}<img class="foto" src="{{ pag.imagen | escape }}" alt="">{% endif %}
 <h1 class="centro">{{ pag.title | escape }}</h1>
-{{ pag.content | markdownify }}
+{% capture cookies %}</p>{% include tabla-cookies.html %}<p>{% endcapture %}{% capture navegadores %}</p>{% include tabla-navegadores.html %}<p>{% endcapture %}{{ pag.content | markdownify | replace: "[cuadro de cookies]", cookies | replace: "[cuadro de navegadores]", navegadores }}
 </article><aside id="lateral"></aside></main>
 {% include guiones.html %}</body></html>
