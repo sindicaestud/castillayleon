@@ -24,7 +24,7 @@ jobs:
         run: |
           pip install -q --break-system-packages pillow
           python3 .github/scripts/tarjetas.py
-          git add tarjetas _data/tarjetas.json
+          git add tarjetas boletin _data/tarjetas.json _data/boletin.json
           if ! git diff --cached --quiet; then
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Imágenes para compartir en redes"
             git push -q || { git pull -q --rebase && git push -q; }

@@ -19,7 +19,12 @@
 .esc .esc-ir a:hover{background:color-mix(in srgb,currentColor 8%,transparent)}.esc .esc-ir a.fuerte{background:#be1622;border-color:#be1622;color:#fff}.esc .esc-ir a.fuerte:hover{background:#9d121c}
 .esc-dir{max-width:620px}.esc-dir label{display:block;padding:14px 14px 8px}.esc-dir input{display:block;width:calc(100% - 28px);margin:0 14px;padding:10px;font:inherit;color:#222;background:#fff;border:1px solid #888;border-radius:4px}
 .esc-dir button{margin:14px;padding:9px 16px;font:inherit;font-weight:500;color:#fff;background:#be1622;border:0;border-radius:4px;cursor:pointer}
-.esc-nl{max-width:none;padding:0}.esc-nl iframe{display:block;width:100%;height:calc(100dvh - 130px);min-height:520px;border:0;background:#f5f6f9}.esc-nl p{margin:0;padding:10px 16px}.esc-nl p button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}`;
+.nl{max-width:1240px}.nl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.nl-cols>div{display:grid;gap:16px;min-width:0}.nl-dentro{padding:14px}.nl .nl-dentro p{padding:0}
+.nl-campo{margin:0 0 14px}.nl-campo label{display:block;margin:0 0 6px;font-weight:500}.nl-campo input,.nl-campo textarea{display:block;box-sizing:border-box;width:100%;padding:9px 10px;font:inherit;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:4px;resize:vertical}.nl-campo textarea{font-family:ui-monospace,monospace;font-size:13px}
+.nl .nl-cuenta{margin:-6px 0 0;opacity:.8}.nl-si{display:flex;gap:8px;align-items:center;margin:-4px 0 14px}.nl-botones{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.nl-botones button{padding:9px 16px;font:inherit;font-weight:500;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:4px;cursor:pointer}.nl-botones button:hover{background:color-mix(in srgb,currentColor 8%,transparent)}.nl-botones .fuerte{color:#fff;background:#be1622;border-color:#be1622}.nl-botones .fuerte:hover{background:#9d121c}.nl-botones button:disabled{opacity:.5;cursor:default}
+.nl .nl-aviso{margin:0 0 14px;padding:10px 12px;border-left:4px solid #888;background:color-mix(in srgb,currentColor 7%,transparent);overflow-wrap:anywhere}.nl .nl-aviso.mal{border-color:#be1622}.nl .nl-aviso.bien{border-color:#1a7f37}.nl .nl-nota{margin:0 0 12px;opacity:.8}.nl details{margin:0 0 10px}.nl summary{cursor:pointer;margin:0 0 10px}
+.nl-vista iframe{display:block;width:100%;height:760px;border:0;background:#f0f1f5}@media(max-width:900px){.nl-cols{grid-template-columns:minmax(0,1fr)}.nl-vista iframe{height:560px}}`;
   document.head.append(estilo);
 
   async function pide(ruta) {
@@ -95,29 +100,123 @@
   for (const t of ["pointerdown", "submit"]) addEventListener(t, () => document.querySelectorAll('input[autocomplete="username"]').forEach(recorta), true);
 
   CMS.registerCustomPage({ id: "escritorio", label: "Escritorio", icon: "dashboard", component: Escritorio });
-  // Newsletter: la herramienta de envío de Apps Script, tal cual, dentro del panel.
-  // La dirección no se escribe aquí porque este archivo es público: se pega una vez y se guarda en el navegador.
-  const DIR = "newsletter-cyl.dir", VALE = /^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/;
-  const leeDir = () => { try { const d = localStorage.getItem(DIR) || ""; return VALE.test(d) ? d : ""; } catch (e) { return ""; } };
+  {
+  // Newsletter: se rellena sola con ../boletin.txt (portada y 5 noticias siguientes) y la envía el Apps Script del sindicato.
+  // Ni la dirección ni la clave se escriben aquí porque este archivo es público: se guardan en el navegador.
+  const DIR = "newsletter-cyl.dir", CLAVE = "newsletter-cyl.clave", VALE = /^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/;
+  const saca = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+  const guarda = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) { } };
+  const leeDir = () => { const d = saca(DIR); return VALE.test(d) ? d : ""; };
+  const correos = t => [...new Set(t.toLowerCase().split(/[\s,;<>"']+/).filter(c => /^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(c)))];
+  const NUESTRA = /src="(https:\/\/(?:(?:www\.)?sindicatodeestudiantescyl\.net|i\.ibb\.co)\/[^"]+)"/g;
+  // Las fotos van dentro del correo: se descargan aquí y en el código se cambia cada dirección por su referencia interna.
+  async function conFotos(html) {
+    const urls = [...new Set([...html.matchAll(NUESTRA)].map(m => m[1]))], imagenes = [];
+    for (const [i, u] of urls.entries()) {
+      try {
+        const r = await fetch(u.replace(/&amp;/g, "&"));
+        if (!r.ok) throw 0;
+        const f = await r.blob();
+        if (!/^image\//.test(f.type)) throw 0;
+        const datos = await new Promise((ok, no) => { const l = new FileReader(); l.onload = () => ok(l.result.split(",")[1]); l.onerror = no; l.readAsDataURL(f); });
+        imagenes.push({ cid: "foto" + i, tipo: f.type, datos });
+      } catch (e) {
+        throw new Error(u.includes("i.ibb.co") ? "La foto de una noticia recién publicada todavía se está preparando. Espera unos minutos y pulsa «Volver a coger las noticias»." : "No se ha podido descargar una de las fotos. Comprueba la conexión e inténtalo otra vez.");
+      }
+    }
+    return { html: html.replace(NUESTRA, (t, u) => `src="cid:foto${urls.indexOf(u)}"`), imagenes };
+  }
+  async function manda(dir, datos) {
+    const r = await fetch(dir.replace(/\/a\/macros\/[\w.-]+\//, "/macros/"), { method: "POST", body: JSON.stringify(datos), headers: { "Content-Type": "text/plain;charset=utf-8" } });
+    let j;
+    try { j = await r.json(); } catch (e) { throw new Error("El programa de envío no ha respondido bien."); }
+    if (j.error) throw Object.assign(new Error(j.error), { rechazado: true });
+    return j;
+  }
   function Newsletter() {
     const [dir, pon] = useState(leeDir), [v, escribe] = useState(""), [mal, ponMal] = useState(false);
+    const [asunto, ponAsunto] = useState(""), [remite, ponRemite] = useState("Sindicato de Estudiantes CyL"), [lista, ponLista] = useState(""), [html, ponHtml] = useState("");
+    const [clave, ponClave] = useState(() => saca(CLAVE)), [recuerda, ponRecuerda] = useState(true), [prueba, ponPrueba] = useState(""), [aviso, ponAviso] = useState(null), [ocupado, ocupa] = useState(false);
+    const carga = async () => {
+      ponAviso(null);
+      try {
+        const r = await fetch("../boletin.txt?" + Date.now(), { cache: "no-store" });
+        if (!r.ok) throw 0;
+        ponHtml(await r.text());
+      } catch (e) { ponAviso(["mal", "No se han podido coger las noticias de la web. Recarga la página para intentarlo otra vez."]); }
+    };
+    useEffect(() => { carga(); }, []);
+    useEffect(() => {
+      if (!ocupado) return;
+      const f = e => { e.preventDefault(); e.returnValue = ""; };
+      addEventListener("beforeunload", f);
+      return () => removeEventListener("beforeunload", f);
+    }, [ocupado]);
     const guardaDir = e => {
       e.preventDefault();
       const d = v.trim().split(/[?#]/)[0];
       if (!VALE.test(d)) return ponMal(true);
-      try { localStorage.setItem(DIR, d); } catch (x) { }
-      ponMal(false); pon(d);
+      guarda(DIR, d); ponMal(false); pon(d);
     };
-    const cambia = () => { try { localStorage.removeItem(DIR); } catch (x) { } escribe(""); pon(""); };
     if (!dir) return h("div", { className: "esc" }, h("form", { className: "esc-caja esc-dir", onSubmit: guardaDir }, h("h3", null, "Conectar la newsletter"),
       h("label", { htmlFor: "nl-dir" }, "Pega la dirección de la herramienta de envío. Solo hace falta una vez en cada navegador."),
       h("input", { id: "nl-dir", type: "url", required: true, value: v, placeholder: "https://script.google.com/macros/s/…/exec", onChange: e => escribe(e.target.value), "aria-invalid": mal, "aria-describedby": mal ? "nl-mal" : undefined }),
       mal ? h("p", { id: "nl-mal", role: "alert" }, "Esa dirección no es la de la herramienta. Empieza por https://script.google.com/ y acaba en /exec.") : null,
       h("button", { type: "submit" }, "Conectar")));
-    return h("div", { className: "esc esc-nl" },
-      h("iframe", { src: dir, title: "Envío de la newsletter", referrerPolicy: "no-referrer" }),
-      h("p", null, h("a", { href: dir, target: "_blank", rel: "noopener noreferrer" }, "Abrir en otra pestaña"), " · ", h("button", { type: "button", onClick: cambia }, "Cambiar la dirección")));
+    const todos = correos(lista);
+    const envia = async modo => {
+      const a = modo === "prueba" ? correos(prueba) : todos;
+      const falta = !html.trim() ? "Falta el contenido del correo." : !asunto.trim() ? "Escribe el asunto." : !remite.trim() ? "Escribe el nombre del remitente." : !clave ? "Escribe la clave de envío." : modo === "prueba" ? (a.length !== 1 ? "Escribe un solo correo para la prueba." : "") : !a.length ? "Pega al menos un correo en la lista de destinatarios." : "";
+      if (falta) return ponAviso(["mal", falta]);
+      if (modo === "masivo" && !confirm(`Vas a enviar la newsletter a ${a.length} ${a.length === 1 ? "correo" : "correos"}. ¿Continuar?`)) return;
+      ocupa(true); ponAviso(["", "Preparando las fotos…"]);
+      let hechos = 0, i = 0, enviando = false;
+      const fallos = [];
+      try {
+        const { html: contenidoHtml, imagenes } = await conFotos(html);
+        const base = { modo, nombreRemitente: remite, asunto, contenidoHtml, imagenes, emailAuth: "info@sindicaestudiancyl.net", claveAuth: clave };
+        // Por tandas, para que Google no corte un envío largo y se sepa siempre por dónde va.
+        enviando = true;
+        for (; i < a.length; i += 20) {
+          ponAviso(["", modo === "prueba" ? "Enviando la prueba…" : `Enviando: ${hechos} de ${a.length}. No cierres esta página.`]);
+          const t = a.slice(i, i + 20), r = await manda(dir, modo === "prueba" ? { ...base, emailPrueba: t[0] } : { ...base, destinatariosRaw: t.join("\n") });
+          hechos += r.enviados; fallos.push(...(r.errores || []));
+        }
+        guarda(CLAVE, recuerda ? clave : "");
+        ponAviso(fallos.length ? ["mal", `Enviados ${hechos} de ${a.length}. No ha llegado a: ${fallos.join(" · ")}`] : ["bien", modo === "prueba" ? `Prueba enviada a ${a[0]}. Mírala antes de mandarla a toda la lista.` : `Newsletter enviada a ${hechos} ${hechos === 1 ? "correo" : "correos"}.`]);
+      } catch (e) {
+        const dudosos = i ? a.slice(i) : null, masivo = modo === "masivo";
+        if (masivo && dudosos) ponLista(dudosos.join("\n"));
+        ponAviso(["mal", (e.rechazado || !(e instanceof TypeError) ? e.message : "Se ha cortado la conexión con el programa de envío.") + (masivo && dudosos ? ` Se habían enviado ${hechos}. En la lista quedan los que faltan.` : "") + (masivo && !e.rechazado && enviando ? " Antes de repetir, mira en Enviados del correo si a los primeros de la lista ya les ha llegado." : "") + (fallos.length ? ` No ha llegado a: ${fallos.join(" · ")}` : "")]);
+      }
+      ocupa(false);
+    };
+    const campo = (id, t, val, cambia, mas) => h("div", { className: "nl-campo" }, h("label", { htmlFor: id }, t), h((mas || {}).rows ? "textarea" : "input", { id, value: val, disabled: ocupado, onChange: e => cambia(e.target.value), ...mas }));
+    return h("div", { className: "esc nl" },
+      h("div", { className: "nl-cols" },
+        h("div", null,
+          h("section", { className: "esc-caja" }, h("h3", null, "Mensaje"), h("div", { className: "nl-dentro" },
+            campo("nl-asunto", "Asunto", asunto, ponAsunto, { placeholder: "Título que verán en su bandeja de entrada" }),
+            campo("nl-remite", "Nombre del remitente", remite, ponRemite))),
+          h("section", { className: "esc-caja" }, h("h3", null, "Destinatarios"), h("div", { className: "nl-dentro" },
+            campo("nl-lista", "Pega la columna de correos de la hoja, uno debajo de otro", lista, ponLista, { rows: 7, spellCheck: false }),
+            h("p", { className: "nl-cuenta" }, todos.length === 1 ? "1 correo" : todos.length + " correos", " (sin repetidos)"))),
+          h("section", { className: "esc-caja" }, h("h3", null, "Enviar"), h("form", { className: "nl-dentro", onSubmit: e => { e.preventDefault(); envia("prueba"); } },
+            campo("nl-clave", "Clave de envío", clave, ponClave, { type: "password", autoComplete: "off" }),
+            h("label", { className: "nl-si" }, h("input", { type: "checkbox", checked: recuerda, onChange: e => { ponRecuerda(e.target.checked); if (!e.target.checked) guarda(CLAVE, ""); } }), "Recordar la clave en este navegador"),
+            campo("nl-prueba", "Correo para la prueba", prueba, ponPrueba, { type: "email" }),
+            h("div", { className: "nl-botones" }, h("button", { type: "submit", disabled: ocupado }, "Enviar prueba"), h("button", { type: "button", className: "fuerte", disabled: ocupado, onClick: () => envia("masivo") }, "Enviar a toda la lista")),
+            aviso ? h("p", { className: "nl-aviso " + aviso[0], role: aviso[0] === "mal" ? "alert" : "status" }, aviso[1]) : null,
+            h("p", { className: "nl-nota" }, "Al final de cada correo se añade solo el aviso legal con el enlace para darse de baja.")))),
+        h("section", { className: "esc-caja nl-vista" }, h("h3", null, "Así se verá"),
+          h("iframe", { title: "Vista previa de la newsletter", sandbox: "", srcDoc: html }),
+          h("div", { className: "nl-dentro" },
+            h("p", { className: "nl-nota" }, "Lleva la noticia de portada y las 5 siguientes del inicio de la web."),
+            h("div", { className: "nl-botones" }, h("button", { type: "button", disabled: ocupado, onClick: carga }, "Volver a coger las noticias")),
+            h("details", null, h("summary", null, "Cambiar el código a mano"), campo("nl-html", "Código HTML del correo", html, ponHtml, { rows: 10, spellCheck: false })),
+            h("details", null, h("summary", null, "Conexión con el programa de envío"), h("div", { className: "nl-botones" }, h("button", { type: "button", disabled: ocupado, onClick: () => { guarda(DIR, ""); escribe(""); pon(""); } }, "Cambiar la dirección")))))));
   }
   CMS.registerCustomPage({ id: "newsletter", label: "Newsletter", icon: "mail", component: Newsletter });
+  }
   if (!location.hash || location.hash === "#/") history.replaceState(null, "", "#/pages/escritorio");
 })();

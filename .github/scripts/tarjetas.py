@@ -51,3 +51,38 @@ for f in glob.glob("tarjetas/*.jpg"):
         os.remove(f)
 hechas = {os.path.basename(f)[:-4]: True for f in sorted(glob.glob("tarjetas/*.jpg"))}
 json.dump(hechas, open("_data/tarjetas.json", "w"), indent=1)
+
+# Fotos de la newsletter: 536 × 384, en JPG y en la propia web, para que la herramienta de envío las meta dentro del correo.
+import hashlib
+os.makedirs("boletin", exist_ok=True)
+ultimas = []
+for f in glob.glob("_noticias/**/*.md", recursive=True):
+    c = open(f, encoding="utf-8").read().split("\n---", 1)[0]
+    m = re.search(r"^imagen:\s*[\"']?(\S+?)[\"']?\s*$", c, re.M)
+    d = re.search(r"^date:\s*[\"']?(\d{4}-\d{2}-\d{2})", c, re.M)
+    if m and d:
+        ultimas.append((bool(re.search(r"^destacada:\s*true", c, re.M)), d[1], m[1]))
+ultimas = sorted(ultimas, key=lambda x: x[1], reverse=True)[:15] + [x for x in ultimas if x[0]]
+fotos_boletin = {}
+for _, _, url in ultimas:
+    nombre = hashlib.sha1(url.encode()).hexdigest()[:12] + ".jpg"
+    ruta = "boletin/" + nombre
+    if not os.path.exists(ruta):
+        try:
+            if url.startswith("/"):
+                datos = open(url[1:], "rb").read()
+            else:
+                p = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (castillayleon)"})
+                datos = urllib.request.urlopen(p, timeout=40).read()
+            im = ImageOps.exif_transpose(Image.open(io.BytesIO(datos))).convert("RGBA")
+        except Exception as e:
+            print(f"::warning::Sin foto de newsletter para {url}: {e}")
+            continue
+        plana = Image.new("RGBA", im.size, "white")
+        plana.alpha_composite(im)
+        ImageOps.fit(plana.convert("RGB"), (536, 384), Image.LANCZOS).save(ruta, quality=82, optimize=True)
+    fotos_boletin[url] = nombre
+for f in glob.glob("boletin/*.jpg"):
+    if os.path.basename(f) not in fotos_boletin.values():
+        os.remove(f)
+json.dump(fotos_boletin, open("_data/boletin.json", "w"), indent=1, ensure_ascii=False)
