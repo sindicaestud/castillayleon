@@ -24,6 +24,7 @@
 .nl .nl-cuenta{margin:-6px 0 0;opacity:.8}.nl-si{display:flex;gap:8px;align-items:center;margin:-4px 0 14px}.nl-botones{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .nl-botones button{padding:9px 16px;font:inherit;font-weight:500;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:4px;cursor:pointer}.nl-botones button:hover{background:color-mix(in srgb,currentColor 8%,transparent)}.nl-botones .fuerte{color:#fff;background:#be1622;border-color:#be1622}.nl-botones .fuerte:hover{background:#9d121c}.nl-botones button:disabled{opacity:.5;cursor:default}
 .nl .nl-aviso{margin:0 0 14px;padding:10px 12px;border-left:4px solid #888;background:color-mix(in srgb,currentColor 7%,transparent);overflow-wrap:anywhere}.nl .nl-aviso.mal{border-color:#be1622}.nl .nl-aviso.bien{border-color:#1a7f37}.nl .nl-nota{margin:0 0 12px;opacity:.8}.nl details{margin:0 0 10px}.nl summary{cursor:pointer;margin:0 0 10px}
+.nl .nl-dentro p.nl-aviso{padding:10px 12px}.nl .nl-tira{padding:0;font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
 .nl-vista iframe{display:block;width:100%;height:760px;border:0;background:#f0f1f5}@media(max-width:900px){.nl-cols{grid-template-columns:minmax(0,1fr)}.nl-vista iframe{height:560px}}`;
   // El apartado de serie «Recursos» no admite imgBB: se esconde y su dirección lleva a «Fotos».
   estilo.textContent += `button[role="radio"][aria-keyshortcuts="Alt+2"]:is([aria-label="Recursos"],[aria-label="Assets"]),[role="menu"][aria-label="Crear una entrada o recurso"]>:is([role="separator"],[role="separator"]~*){display:none!important}`;
@@ -131,6 +132,11 @@
   const DIR = "newsletter-cyl.dir", CLAVE = "newsletter-cyl.clave", VALE = /^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/;
   const saca = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
   const guarda = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) { } };
+  // Google limita los correos por día. Se dejan unos cuantos libres y lo que no cabe queda pendiente, con el mismo contenido, para cuando se renueve.
+  const PENDIENTE = "newsletter-cyl.pendiente", MARGEN = 10, DIA = 864e5;
+  const leePendiente = () => { try { const p = JSON.parse(saca(PENDIENTE)); return Array.isArray(p.correos) && p.correos.length && p.html ? p : null; } catch (e) { return null; } };
+  const enDiaYHora = t => new Date(t).toLocaleString("es-ES", { timeZone: "Europe/Madrid", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).replace(/, (?=\d+:)/, " a las ");
+  const cuantos = n => n === 1 ? "1 correo" : n + " correos";
   const leeDir = () => { const d = saca(DIR); return VALE.test(d) ? d : ""; };
   const correos = t => [...new Set(t.toLowerCase().split(/[\s,;<>"']+/).filter(c => /^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(c)))];
   const NUESTRA = /src="(https:\/\/(?:(?:www\.)?sindicatodeestudiantescyl\.net|i\.ibb\.co)\/[^"]+)"/g;
@@ -160,13 +166,18 @@
   }
   function Newsletter() {
     const [dir, pon] = useState(leeDir), [v, escribe] = useState(""), [mal, ponMal] = useState(false);
-    const [asunto, ponAsunto] = useState(""), [remite, ponRemite] = useState("Sindicato de Estudiantes CyL"), [lista, ponLista] = useState(""), [html, ponHtml] = useState("");
+    const [pendiente, ponPendiente] = useState(leePendiente), p0 = pendiente || {};
+    const [asunto, ponAsunto] = useState(p0.asunto || ""), [remite, ponRemite] = useState(p0.remite || "Sindicato de Estudiantes CyL"), [lista, ponLista] = useState((p0.correos || []).join("\n")), [html, ponHtml] = useState(p0.html || "");
+    const apuntaPendiente = p => { guarda(PENDIENTE, p ? JSON.stringify(p) : ""); ponPendiente(p); };
     const [clave, ponClave] = useState(() => saca(CLAVE)), [recuerda, ponRecuerda] = useState(true), [prueba, ponPrueba] = useState(""), [aviso, ponAviso] = useState(null), [ocupado, ocupa] = useState(false), [cupo, ponCupo] = useState(null);
-    // Cuántos correos deja mandar hoy Google. Hasta que el programa de envío sepa contestar, no se enseña nada.
-    const miraCupo = async () => {
-      if (!dir || !clave) return null;
-      try { const r = await manda(dir, { modo: "cupo", claveAuth: clave }), n = Number.isInteger(r.cupo) ? r.cupo : null; ponCupo(n); return n; } catch (e) { return null; }
+    // Cuántos correos de la newsletter caben hoy, quitando el margen.
+    const pideCupo = async () => {
+      const r = await manda(dir, { modo: "cupo", claveAuth: clave });
+      if (!Number.isInteger(r.cupo)) throw new Error("No se ha podido saber cuántos correos quedan hoy.");
+      const n = Math.max(0, r.cupo - MARGEN);
+      ponCupo(n); return n;
     };
+    const miraCupo = () => dir && clave ? pideCupo().catch(() => { }) : null;
     useEffect(() => { miraCupo(); }, [dir]);
     const carga = async () => {
       ponAviso(null);
@@ -176,7 +187,7 @@
         ponHtml(await r.text());
       } catch (e) { ponAviso(["mal", "No se han podido coger las noticias de la web. Recarga la página para intentarlo otra vez."]); }
     };
-    useEffect(() => { carga(); }, []);
+    useEffect(() => { if (!pendiente) carga(); }, []);
     useEffect(() => {
       if (!ocupado) return;
       const f = e => { e.preventDefault(); e.returnValue = ""; };
@@ -196,16 +207,24 @@
       h("button", { type: "submit" }, "Conectar")));
     const todos = correos(lista);
     const envia = async modo => {
-      const a = modo === "prueba" ? correos(prueba) : todos;
-      const falta = !html.trim() ? "Falta el contenido del correo." : !asunto.trim() ? "Escribe el asunto." : !remite.trim() ? "Escribe el nombre del remitente." : !clave ? "Escribe la clave de envío." : modo === "prueba" ? (a.length !== 1 ? "Escribe un solo correo para la prueba." : "") : !a.length ? "Pega al menos un correo en la lista de destinatarios." : "";
+      const masivo = modo === "masivo", todosAhora = masivo ? todos : correos(prueba);
+      const falta = !html.trim() ? "Falta el contenido del correo." : !asunto.trim() ? "Escribe el asunto." : !remite.trim() ? "Escribe el nombre del remitente." : !clave ? "Escribe la clave de envío." : !masivo ? (todosAhora.length !== 1 ? "Escribe un solo correo para la prueba." : "") : !todosAhora.length ? "Pega al menos un correo en la lista de destinatarios." : "";
       if (falta) return ponAviso(["mal", falta]);
-      if (modo === "masivo") {
+      let a = todosAhora, resto = [];
+      const queda = (lista, desde) => ({ correos: lista, asunto, remite, html, desde });
+      if (masivo) {
+        let caben;
         ocupa(true); ponAviso(["", "Comprobando cuántos correos quedan hoy…"]);
-        const quedan = await miraCupo();
+        try { caben = await pideCupo(); } catch (e) { ocupa(false); return ponAviso(["mal", (e instanceof TypeError ? "No hay conexión con el programa de envío." : e.message) + " No se ha enviado nada."]); }
         ocupa(false); ponAviso(null);
-        if (quedan !== null && a.length > quedan) return ponAviso(["mal", `Hoy Google solo deja mandar ${quedan} correos más y en la lista hay ${a.length}. Deja en la lista los que quepan y manda el resto mañana.`]);
+        if (!caben) {
+          const desde = pendiente && pendiente.desde > Date.now() ? pendiente.desde : Date.now() + DIA;
+          apuntaPendiente(queda(a, desde));
+          return ponAviso(["mal", `Hoy ya no quedan correos para la newsletter. No se ha enviado nada y la lista queda guardada aquí. Podrás mandarla a partir del ${enDiaYHora(desde)}.`]);
+        }
+        resto = a.slice(caben); a = a.slice(0, caben);
+        if (!confirm(resto.length ? `Hoy se enviará la newsletter a ${cuantos(a.length)} y ${resto.length === 1 ? "quedará 1 pendiente" : `quedarán ${resto.length} pendientes`}. La lista de pendientes llegará por correo a coordinación. ¿Continuar?` : `Vas a enviar la newsletter a ${cuantos(a.length)}. ¿Continuar?`)) return;
       }
-      if (modo === "masivo" && !confirm(`Vas a enviar la newsletter a ${a.length} ${a.length === 1 ? "correo" : "correos"}. ¿Continuar?`)) return;
       ocupa(true); ponAviso(["", "Preparando las fotos…"]);
       let hechos = 0, i = 0, enviando = false;
       const fallos = [];
@@ -215,16 +234,27 @@
         // Por tandas, para que Google no corte un envío largo y se sepa siempre por dónde va.
         enviando = true;
         for (; i < a.length; i += 20) {
-          ponAviso(["", modo === "prueba" ? "Enviando la prueba…" : `Enviando: ${hechos} de ${a.length}. No cierres esta página.`]);
-          const t = a.slice(i, i + 20), r = await manda(dir, modo === "prueba" ? { ...base, emailPrueba: t[0] } : { ...base, destinatariosRaw: t.join("\n") });
+          ponAviso(["", masivo ? `Enviando: ${hechos} de ${a.length}. No cierres esta página.` : "Enviando la prueba…"]);
+          const t = a.slice(i, i + 20), r = await manda(dir, masivo ? { ...base, destinatariosRaw: t.join("\n") } : { ...base, emailPrueba: t[0] });
           hechos += r.enviados; fallos.push(...(r.errores || []));
+          // Se apunta tras cada tanda: aunque se cierre la página, no se repite a nadie.
+          if (masivo) { const faltan = todosAhora.slice(i + 20); apuntaPendiente(faltan.length ? queda(faltan, resto.length ? Date.now() + DIA : 0) : null); }
         }
         guarda(CLAVE, recuerda ? clave : "");
-        ponAviso(fallos.length ? ["mal", `Enviados ${hechos} de ${a.length}. No ha llegado a: ${fallos.join(" · ")}`] : ["bien", modo === "prueba" ? `Prueba enviada a ${a[0]}. Mírala antes de mandarla a toda la lista.` : `Newsletter enviada a ${hechos} ${hechos === 1 ? "correo" : "correos"}.`]);
+        let mas = "", malResto = false;
+        if (resto.length) {
+          const desde = Math.ceil((Date.now() + DIA) / 3e5) * 3e5, cuando = enDiaYHora(desde);
+          ponLista(resto.join("\n")); apuntaPendiente(queda(resto, desde));
+          ponAviso(["", "Mandando la lista de pendientes a coordinación…"]);
+          mas = ` ${resto.length === 1 ? "Queda 1 pendiente" : `Quedan ${resto.length} pendientes`}, y se podrán mandar a partir del ${cuando}. La lista está guardada aquí`;
+          try { await manda(dir, { modo: "pendientes", claveAuth: clave, asunto, cuando, enviados: hechos, pendientes: resto.join("\n") }); mas += " y ha llegado por correo a coordinación."; }
+          catch (e) { malResto = true; mas += ", pero no se ha podido mandar por correo a coordinación. Cópiala de Destinatarios."; }
+        } else if (masivo) ponLista("");
+        ponAviso([fallos.length || malResto ? "mal" : "bien", (fallos.length ? `Enviados ${hechos} de ${a.length}. No ha llegado a: ${fallos.join(" · ")}.` : masivo ? `Newsletter enviada a ${cuantos(hechos)}.` : `Prueba enviada a ${a[0]}. Mírala antes de mandarla a toda la lista.`) + mas]);
       } catch (e) {
-        const dudosos = i ? a.slice(i) : null, masivo = modo === "masivo";
-        if (masivo && dudosos) ponLista(dudosos.join("\n"));
-        ponAviso(["mal", (e.rechazado || !(e instanceof TypeError) ? e.message : "Se ha cortado la conexión con el programa de envío.") + (masivo && dudosos ? ` Se habían enviado ${hechos}. En la lista quedan los que faltan.` : "") + (masivo && !e.rechazado && enviando ? " Antes de repetir, mira en Enviados del correo si a los primeros de la lista ya les ha llegado." : "") + (fallos.length ? ` No ha llegado a: ${fallos.join(" · ")}` : "")]);
+        const seguir = masivo && i;
+        if (seguir) ponLista(todosAhora.slice(i).join("\n"));
+        ponAviso(["mal", (e.rechazado || !(e instanceof TypeError) ? e.message : "Se ha cortado la conexión con el programa de envío.") + (seguir ? ` Se habían enviado ${hechos}. En la lista quedan los que faltan.` : "") + (masivo && !e.rechazado && enviando ? " Antes de repetir, mira en Enviados del correo si a los primeros de la lista ya les ha llegado." : "") + (fallos.length ? ` No ha llegado a: ${fallos.join(" · ")}` : "")]);
       }
       ocupa(false); miraCupo();
     };
@@ -236,8 +266,9 @@
             campo("nl-asunto", "Asunto", asunto, ponAsunto, { placeholder: "Título que verán en su bandeja de entrada" }),
             campo("nl-remite", "Nombre del remitente", remite, ponRemite))),
           h("section", { className: "esc-caja" }, h("h3", null, "Destinatarios"), h("div", { className: "nl-dentro" },
+            pendiente && !ocupado ? h("p", { className: "nl-aviso" }, `Tienes un envío a medias: ${cuantos(pendiente.correos.length)} por mandar de «${pendiente.asunto}». ` + (pendiente.desde > Date.now() ? `Podrás a partir del ${enDiaYHora(pendiente.desde)}. ` : "Ya puedes mandarlo. "), h("button", { type: "button", className: "nl-tira", onClick: () => { if (confirm("Se quitarán del panel los correos pendientes. ¿Continuar?")) { apuntaPendiente(null); ponLista(""); ponAsunto(""); carga(); } } }, "Descartar y empezar otra")) : null,
             campo("nl-lista", "Pega la columna de correos de la hoja, uno debajo de otro", lista, ponLista, { rows: 7, spellCheck: false }),
-            h("p", { className: "nl-cuenta" }, todos.length === 1 ? "1 correo" : todos.length + " correos", " (sin repetidos)", cupo === null ? "" : ` · Hoy puedes enviar ${cupo} más`))),
+            h("p", { className: "nl-cuenta" }, cuantos(todos.length), " (sin repetidos)", cupo === null ? "" : ` · Hoy caben ${cupo}, dejando ${MARGEN} de margen`))),
           h("section", { className: "esc-caja" }, h("h3", null, "Enviar"), h("form", { className: "nl-dentro", onSubmit: e => { e.preventDefault(); envia("prueba"); } },
             campo("nl-clave", "Clave de envío", clave, ponClave, { type: "password", autoComplete: "off" }),
             h("label", { className: "nl-si" }, h("input", { type: "checkbox", checked: recuerda, onChange: e => { ponRecuerda(e.target.checked); if (!e.target.checked) guarda(CLAVE, ""); } }), "Recordar la clave en este navegador"),
