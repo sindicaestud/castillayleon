@@ -3,7 +3,7 @@ title: El día de la investidura del Gobierno PP-Vox, salimos a las calles. ¡Or
 category: movimiento-estudiantil
 imagen: https://i.ibb.co/0Vcc81gz/261215-36.webp
 published: true
-date: 2026-12-26
+date: 2026-12-20
 autor: Sindicato de Estudiantes · Izquierda Revolucionaria · Libres y Combativas
 destacada: true
 cronica: false
