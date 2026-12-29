@@ -25,7 +25,11 @@
 .nl-botones button{padding:9px 16px;font:inherit;font-weight:500;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:4px;cursor:pointer}.nl-botones button:hover{background:color-mix(in srgb,currentColor 8%,transparent)}.nl-botones .fuerte{color:#fff;background:#be1622;border-color:#be1622}.nl-botones .fuerte:hover{background:#9d121c}.nl-botones button:disabled{opacity:.5;cursor:default}
 .nl .nl-aviso{margin:0 0 14px;padding:10px 12px;border-left:4px solid #888;background:color-mix(in srgb,currentColor 7%,transparent);overflow-wrap:anywhere}.nl .nl-aviso.mal{border-color:#be1622}.nl .nl-aviso.bien{border-color:#1a7f37}.nl .nl-nota{margin:0 0 12px;opacity:.8}.nl details{margin:0 0 10px}.nl summary{cursor:pointer;margin:0 0 10px}
 .nl-vista iframe{display:block;width:100%;height:760px;border:0;background:#f0f1f5}@media(max-width:900px){.nl-cols{grid-template-columns:minmax(0,1fr)}.nl-vista iframe{height:560px}}`;
+  // El apartado de serie «Recursos» no admite imgBB: se esconde y su dirección lleva a «Fotos».
+  estilo.textContent += `button[role="radio"][aria-keyshortcuts="Alt+2"]:is([aria-label="Recursos"],[aria-label="Assets"]),[role="menu"][aria-label="Crear una entrada o recurso"]>:is([role="separator"],[role="separator"]~*){display:none!important}`;
   document.head.append(estilo);
+  const sinRecursos = () => { if (/^#\/assets/.test(location.hash)) location.replace("#/pages/fotos"); };
+  addEventListener("hashchange", sinRecursos); sinRecursos();
 
   async function pide(ruta) {
     const t = window.IMAGENES ? IMAGENES.token() : "";
