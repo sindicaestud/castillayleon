@@ -16,7 +16,10 @@
 .esc a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .esc-ir{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
 .esc .esc-ir a{text-decoration:none!important;padding:8px 14px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:4px;font-weight:500}
-.esc .esc-ir a:hover{background:color-mix(in srgb,currentColor 8%,transparent)}.esc .esc-ir a.fuerte{background:#be1622;border-color:#be1622;color:#fff}.esc .esc-ir a.fuerte:hover{background:#9d121c}`;
+.esc .esc-ir a:hover{background:color-mix(in srgb,currentColor 8%,transparent)}.esc .esc-ir a.fuerte{background:#be1622;border-color:#be1622;color:#fff}.esc .esc-ir a.fuerte:hover{background:#9d121c}
+.esc-dir{max-width:620px}.esc-dir label{display:block;padding:14px 14px 8px}.esc-dir input{display:block;width:calc(100% - 28px);margin:0 14px;padding:10px;font:inherit;color:#222;background:#fff;border:1px solid #888;border-radius:4px}
+.esc-dir button{margin:14px;padding:9px 16px;font:inherit;font-weight:500;color:#fff;background:#be1622;border:0;border-radius:4px;cursor:pointer}
+.esc-nl{max-width:none;padding:0}.esc-nl iframe{display:block;width:100%;height:calc(100dvh - 130px);min-height:520px;border:0;background:#f5f6f9}.esc-nl p{margin:0;padding:10px 16px}.esc-nl p button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}`;
   document.head.append(estilo);
 
   async function pide(ruta) {
@@ -60,6 +63,7 @@
         h("a", { href: "#/collections/paginas" }, "Páginas"),
         h("a", { href: "#/collections/_singletons/entries/botones" }, "Portada y botones"),
         h("a", { href: "#/collections/_singletons/entries/redes" }, "Redes sociales"),
+        h("a", { href: "#/pages/newsletter" }, "Newsletter"),
         h("a", { href: "../", target: "_blank", rel: "noopener" }, "Ver la web")),
       mal ? h("p", { role: "alert" }, "No se ha podido cargar el resumen. Los accesos de arriba y el menú funcionan igual.")
       : !d ? h("p", { role: "status" }, "Cargando el resumen…")
@@ -91,5 +95,29 @@
   for (const t of ["pointerdown", "submit"]) addEventListener(t, () => document.querySelectorAll('input[autocomplete="username"]').forEach(recorta), true);
 
   CMS.registerCustomPage({ id: "escritorio", label: "Escritorio", icon: "dashboard", component: Escritorio });
+  // Newsletter: la herramienta de envío de Apps Script, tal cual, dentro del panel.
+  // La dirección no se escribe aquí porque este archivo es público: se pega una vez y se guarda en el navegador.
+  const DIR = "newsletter-cyl.dir", VALE = /^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/;
+  const leeDir = () => { try { const d = localStorage.getItem(DIR) || ""; return VALE.test(d) ? d : ""; } catch (e) { return ""; } };
+  function Newsletter() {
+    const [dir, pon] = useState(leeDir), [v, escribe] = useState(""), [mal, ponMal] = useState(false);
+    const guardaDir = e => {
+      e.preventDefault();
+      const d = v.trim().split(/[?#]/)[0];
+      if (!VALE.test(d)) return ponMal(true);
+      try { localStorage.setItem(DIR, d); } catch (x) { }
+      ponMal(false); pon(d);
+    };
+    const cambia = () => { try { localStorage.removeItem(DIR); } catch (x) { } escribe(""); pon(""); };
+    if (!dir) return h("div", { className: "esc" }, h("form", { className: "esc-caja esc-dir", onSubmit: guardaDir }, h("h3", null, "Conectar la newsletter"),
+      h("label", { htmlFor: "nl-dir" }, "Pega la dirección de la herramienta de envío. Solo hace falta una vez en cada navegador."),
+      h("input", { id: "nl-dir", type: "url", required: true, value: v, placeholder: "https://script.google.com/macros/s/…/exec", onChange: e => escribe(e.target.value), "aria-invalid": mal, "aria-describedby": mal ? "nl-mal" : undefined }),
+      mal ? h("p", { id: "nl-mal", role: "alert" }, "Esa dirección no es la de la herramienta. Empieza por https://script.google.com/ y acaba en /exec.") : null,
+      h("button", { type: "submit" }, "Conectar")));
+    return h("div", { className: "esc esc-nl" },
+      h("iframe", { src: dir, title: "Envío de la newsletter", referrerPolicy: "no-referrer" }),
+      h("p", null, h("a", { href: dir, target: "_blank", rel: "noopener noreferrer" }, "Abrir en otra pestaña"), " · ", h("button", { type: "button", onClick: cambia }, "Cambiar la dirección")));
+  }
+  CMS.registerCustomPage({ id: "newsletter", label: "Newsletter", icon: "mail", component: Newsletter });
   if (!location.hash || location.hash === "#/") history.replaceState(null, "", "#/pages/escritorio");
 })();
