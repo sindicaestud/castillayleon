@@ -48,7 +48,7 @@
       const n = web[a.path.slice(10, -3)];
       if (n) return { ruta: a.path.slice(10, -3), titulo: n.titulo, fecha: n.fecha, seccion: n.categoria, borrador: false };
       const t = guarda[a.sha] || (guarda[a.sha] = texto((await pide("/git/blobs/" + a.sha)).content).split(/\n---/)[0]);
-      return { ruta: a.path.slice(10, -3), titulo: dato(t, "title"), fecha: dato(t, "date"), seccion: dato(t, "category"), borrador: dato(t, "published") === "false" };
+      return { ruta: a.path.slice(10, -3), titulo: dato(t, "title"), fecha: dato(t, "date"), seccion: dato(t, "category"), borrador: dato(t, "published") === "false", imagen: dato(t, "imagen") };
     }))).sort((a, b) => b.fecha.localeCompare(a.fecha));
     return { noticias, paginas: es(/^_paginas\/.+\.md$/).length,
       cambios: cambios.filter(c => !/\[bot\]/.test(c.commit.author.name)).slice(0, 6).map(c => ({ id: c.sha, que: c.commit.message.split("\n")[0], quien: c.commit.author.name, fecha: c.commit.author.date })) };
@@ -68,6 +68,7 @@
         h("a", { href: "#/collections/paginas" }, "Páginas"),
         h("a", { href: "#/collections/_singletons/entries/botones" }, "Portada y botones"),
         h("a", { href: "#/collections/_singletons/entries/redes" }, "Redes sociales"),
+        h("a", { href: "#/pages/fotos" }, "Fotos"),
         h("a", { href: "#/pages/newsletter" }, "Newsletter"),
         h("a", { href: "../", target: "_blank", rel: "noopener" }, "Ver la web")),
       mal ? h("p", { role: "alert" }, "No se ha podido cargar el resumen. Los accesos de arriba y el menú funcionan igual.")
@@ -99,6 +100,26 @@
   addEventListener("keydown", e => e.key === "Enter" && recorta(e.target), true);
   for (const t of ["pointerdown", "submit"]) addEventListener(t, () => document.querySelectorAll('input[autocomplete="username"]').forEach(recorta), true);
 
+  // Fotos: todas las subidas, con su enlace y dónde se usan.
+  if (window.IMAGENES) IMAGENES.borradores = async () => (await lee()).noticias.filter(n => n.imagen).map(n => ({ url: n.imagen, donde: (n.titulo || n.ruta) + (n.borrador ? " (borrador)" : ""), fecha: n.fecha }));
+  function Fotos() {
+    const [estado, pon] = useState(null), [ocupado, ocupa] = useState(false), [vuelta, da] = useState(0), entrada = CMS.React.useRef(null);
+    const sube = async lista => {
+      const a = [...lista]; if (!a.length || ocupado) return;
+      ocupa(true);
+      let hechas = 0; const fallos = [];
+      for (const f of a) { pon(["", `Subiendo ${hechas + fallos.length + 1} de ${a.length}…`]); try { await IMAGENES.sube(f); hechas++; } catch (e) { fallos.push(f.name + ": " + e.message); } }
+      pon(fallos.length ? ["mal", "No se ha podido subir " + fallos.join(" · ")] : ["bien", hechas === 1 ? "Foto subida." : hechas + " fotos subidas."]);
+      if (entrada.current) entrada.current.value = "";
+      ocupa(false); da(v => v + 1);
+    };
+    return h("div", { className: "esc nl", onDragOver: e => e.preventDefault(), onDrop: e => { e.preventDefault(); sube(e.dataTransfer.files); } },
+      h("input", { ref: entrada, type: "file", multiple: true, accept: "image/jpeg,image/png,image/webp,image/avif,image/gif", hidden: true, onChange: e => sube(e.target.files) }),
+      h("div", { className: "nl-botones" }, h("button", { type: "button", className: "fuerte", disabled: ocupado, onClick: () => entrada.current.click() }, "Subir fotos")),
+      estado ? h("p", { className: "nl-aviso " + estado[0], role: estado[0] === "mal" ? "alert" : "status" }, estado[1]) : null,
+      h(IMAGENES.Rejilla, { vuelta }));
+  }
+  if (window.IMAGENES) CMS.registerCustomPage({ id: "fotos", label: "Fotos", icon: "photo_library", component: Fotos });
   CMS.registerCustomPage({ id: "escritorio", label: "Escritorio", icon: "dashboard", component: Escritorio });
   {
   // Newsletter: se rellena sola con ../boletin.txt (portada y 5 noticias siguientes) y la envía el Apps Script del sindicato.
@@ -136,7 +157,13 @@
   function Newsletter() {
     const [dir, pon] = useState(leeDir), [v, escribe] = useState(""), [mal, ponMal] = useState(false);
     const [asunto, ponAsunto] = useState(""), [remite, ponRemite] = useState("Sindicato de Estudiantes CyL"), [lista, ponLista] = useState(""), [html, ponHtml] = useState("");
-    const [clave, ponClave] = useState(() => saca(CLAVE)), [recuerda, ponRecuerda] = useState(true), [prueba, ponPrueba] = useState(""), [aviso, ponAviso] = useState(null), [ocupado, ocupa] = useState(false);
+    const [clave, ponClave] = useState(() => saca(CLAVE)), [recuerda, ponRecuerda] = useState(true), [prueba, ponPrueba] = useState(""), [aviso, ponAviso] = useState(null), [ocupado, ocupa] = useState(false), [cupo, ponCupo] = useState(null);
+    // Cuántos correos deja mandar hoy Google. Hasta que el programa de envío sepa contestar, no se enseña nada.
+    const miraCupo = async () => {
+      if (!dir || !clave) return null;
+      try { const r = await manda(dir, { modo: "cupo", claveAuth: clave }), n = Number.isInteger(r.cupo) ? r.cupo : null; ponCupo(n); return n; } catch (e) { return null; }
+    };
+    useEffect(() => { miraCupo(); }, [dir]);
     const carga = async () => {
       ponAviso(null);
       try {
@@ -168,6 +195,12 @@
       const a = modo === "prueba" ? correos(prueba) : todos;
       const falta = !html.trim() ? "Falta el contenido del correo." : !asunto.trim() ? "Escribe el asunto." : !remite.trim() ? "Escribe el nombre del remitente." : !clave ? "Escribe la clave de envío." : modo === "prueba" ? (a.length !== 1 ? "Escribe un solo correo para la prueba." : "") : !a.length ? "Pega al menos un correo en la lista de destinatarios." : "";
       if (falta) return ponAviso(["mal", falta]);
+      if (modo === "masivo") {
+        ocupa(true); ponAviso(["", "Comprobando cuántos correos quedan hoy…"]);
+        const quedan = await miraCupo();
+        ocupa(false); ponAviso(null);
+        if (quedan !== null && a.length > quedan) return ponAviso(["mal", `Hoy Google solo deja mandar ${quedan} correos más y en la lista hay ${a.length}. Deja en la lista los que quepan y manda el resto mañana.`]);
+      }
       if (modo === "masivo" && !confirm(`Vas a enviar la newsletter a ${a.length} ${a.length === 1 ? "correo" : "correos"}. ¿Continuar?`)) return;
       ocupa(true); ponAviso(["", "Preparando las fotos…"]);
       let hechos = 0, i = 0, enviando = false;
@@ -189,7 +222,7 @@
         if (masivo && dudosos) ponLista(dudosos.join("\n"));
         ponAviso(["mal", (e.rechazado || !(e instanceof TypeError) ? e.message : "Se ha cortado la conexión con el programa de envío.") + (masivo && dudosos ? ` Se habían enviado ${hechos}. En la lista quedan los que faltan.` : "") + (masivo && !e.rechazado && enviando ? " Antes de repetir, mira en Enviados del correo si a los primeros de la lista ya les ha llegado." : "") + (fallos.length ? ` No ha llegado a: ${fallos.join(" · ")}` : "")]);
       }
-      ocupa(false);
+      ocupa(false); miraCupo();
     };
     const campo = (id, t, val, cambia, mas) => h("div", { className: "nl-campo" }, h("label", { htmlFor: id }, t), h((mas || {}).rows ? "textarea" : "input", { id, value: val, disabled: ocupado, onChange: e => cambia(e.target.value), ...mas }));
     return h("div", { className: "esc nl" },
@@ -200,7 +233,7 @@
             campo("nl-remite", "Nombre del remitente", remite, ponRemite))),
           h("section", { className: "esc-caja" }, h("h3", null, "Destinatarios"), h("div", { className: "nl-dentro" },
             campo("nl-lista", "Pega la columna de correos de la hoja, uno debajo de otro", lista, ponLista, { rows: 7, spellCheck: false }),
-            h("p", { className: "nl-cuenta" }, todos.length === 1 ? "1 correo" : todos.length + " correos", " (sin repetidos)"))),
+            h("p", { className: "nl-cuenta" }, todos.length === 1 ? "1 correo" : todos.length + " correos", " (sin repetidos)", cupo === null ? "" : ` · Hoy puedes enviar ${cupo} más`))),
           h("section", { className: "esc-caja" }, h("h3", null, "Enviar"), h("form", { className: "nl-dentro", onSubmit: e => { e.preventDefault(); envia("prueba"); } },
             campo("nl-clave", "Clave de envío", clave, ponClave, { type: "password", autoComplete: "off" }),
             h("label", { className: "nl-si" }, h("input", { type: "checkbox", checked: recuerda, onChange: e => { ponRecuerda(e.target.checked); if (!e.target.checked) guarda(CLAVE, ""); } }), "Recordar la clave en este navegador"),
