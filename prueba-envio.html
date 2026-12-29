@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Comprobación</title></head><body><pre id="r">…</pre><script>
+(async()=>{const o=t=>document.getElementById("r").textContent+="\n"+t;
+try{const b=await(await fetch("boletin.txt")).text();o("boletin "+b.length+" ibb:"+(b.match(/i\.ibb\.co/g)||[]).length);const u=[...b.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]);for(const x of u){const r=await fetch(x);o(r.status+" "+r.headers.get("content-type")+" "+x)}}catch(e){o("fallo boletin "+e)}
+try{const r=await fetch("https://script.google.com/macros/s/"+location.hash.slice(1)+"/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({modo:"prueba",nombreRemitente:"x",asunto:"x",contenidoHtml:"x",claveAuth:"",emailPrueba:"info@sindicaestudiancyl.net"})});o("envío sin clave: "+r.status+" "+await r.text())}catch(e){o("fallo envío "+e)}o("FIN")})()</script></body></html>
