@@ -4,7 +4,8 @@
 {% assign raiz = site.url | append: site.baseurl %}{% assign lista = site.noticias | sort: "date" | reverse %}{% assign fin = lista | first %}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>{{ raiz }}/</loc><lastmod>{{ fin.date | date: "%Y-%m-%d" }}</lastmod></url>
 <url><loc>{{ raiz }}/articulos/</loc><lastmod>{{ fin.date | date: "%Y-%m-%d" }}</lastmod></url>{% for s in site.data.secciones %}
-<url><loc>{{ raiz }}/articulos/{{ s.id }}/</loc>{% assign suyas = lista | where: "category", s.id %}{% if suyas.size > 0 %}{% assign ult = suyas | first %}<lastmod>{{ ult.date | date: "%Y-%m-%d" }}</lastmod>{% endif %}</url>{% endfor %}{% assign fijas = "cronicas,derechos,afiliate,contacto,organiza,newsletter,privacidad,cookies" | split: "," %}{% for f in fijas %}
-<url><loc>{{ raiz }}/{{ f }}.html</loc></url>{% endfor %}{% for n in site.noticias %}{% assign inicio = n.title | slice: 0, 7 %}{% unless inicio == "Ejemplo" %}
-<url><loc>{{ raiz }}{{ n.url }}</loc><lastmod>{{ n.date | date: "%Y-%m-%d" }}</lastmod>{% if n.imagen contains "://" %}<image:image><image:loc>{{ n.imagen | escape }}</image:loc></image:image>{% endif %}</url>{% endunless %}{% endfor %}
+<url><loc>{{ raiz }}/articulos/{{ s.id }}/</loc>{% assign suyas = lista | where: "category", s.id %}{% if suyas.size > 0 %}{% assign ult = suyas | first %}<lastmod>{{ ult.date | date: "%Y-%m-%d" }}</lastmod>{% endif %}</url>{% endfor %}{% assign cro = site.noticias | where: "cronica", true %}{% assign fijas = "derechos,afiliate,contacto,organiza,newsletter,privacidad,cookies" | split: "," %}{% for f in fijas %}
+<url><loc>{{ raiz }}/{{ f }}.html</loc></url>{% endfor %}{% if cro.size > 0 %}
+<url><loc>{{ raiz }}/cronicas.html</loc></url>{% endif %}{% for n in site.noticias %}{% assign inicio = n.title | slice: 0, 7 %}{% unless inicio == "Ejemplo" %}
+<url><loc>{{ raiz }}{{ n.url }}</loc><lastmod>{{ n.date | date: "%Y-%m-%d" }}</lastmod>{% if n.imagen and n.imagen != "" %}{% assign im = n.imagen %}{% unless im contains "://" %}{% assign im = im | prepend: raiz %}{% endunless %}<image:image><image:loc>{{ im | escape }}</image:loc></image:image>{% endif %}</url>{% endunless %}{% endfor %}
 </urlset>

@@ -1,7 +1,7 @@
 ---
 ---
 {% for p in site.paginas %}{% if p.path contains "_paginas/afiliate." %}{% assign pag = p %}{% endif %}{% endfor %}<!DOCTYPE html>
-<html lang="es"><head>{% include cabeza.html titulo=pag.title desc=pag.content imagen=pag.imagen ruta=page.url %}</head>
+<html lang="es"><head>{% assign desc = pag.content | strip %}{% if desc == "" %}{% assign desc = "Afíliate al Sindicato de Estudiantes en Castilla y León: rellena el formulario y nos ponemos en contacto contigo." %}{% endif %}{% include cabeza.html titulo=pag.title desc=desc imagen=pag.imagen ruta=page.url %}</head>
 <body data-page="afiliate"><main class="w dos"><article class="texto pagina">
 {% if pag.imagen and pag.imagen != "" %}<img class="foto" src="{{ pag.imagen | escape }}" alt="">{% endif %}
 <h1 class="centro">{{ pag.title | escape }}</h1>
