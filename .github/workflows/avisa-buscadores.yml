@@ -23,6 +23,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q --break-system-packages pillow
+          (sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr) > /dev/null || true
           python3 .github/scripts/tarjetas.py
           git add tarjetas boletin _data/tarjetas.json _data/boletin.json
           if ! git diff --cached --quiet; then
