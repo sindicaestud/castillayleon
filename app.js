@@ -297,9 +297,15 @@
     if (n) location.replace(n.url);
     else if (fijas[vieja]) location.replace(fijas[vieja]);
     else if (/^curso-[\d-]+$/.test(vieja) || /^curso-[\d-]+\/articulos$/.test(vieja)) location.replace("articulos/");
-    else if (tema && vieja.split("/").length === 3) location.replace(CAT[listas[tema] || tema] ? seccion(listas[tema] || tema) : "articulos/");
-    // Lo que aún no está en esta web se abre en la copia antigua, que tiene las mismas rutas
-    else if (/^(curso-[\d-]+|comunidad|directorios|contacta|redes-sociales)\/./.test(vieja)) location.replace("https://sites.google.com/view/sindicato-de-estudiantes-cyl" + location.pathname);
+    // El resto de direcciones antiguas va a la página de esta web que más se le parece, nunca a Google Sites
+    else if (tema) location.replace(CAT[listas[tema] || tema] ? seccion(listas[tema] || tema) : "articulos/");
+    else if (/^(curso-[\d-]+|comunidad|directorios|contacta|redes-sociales|articulos)(\/|$)/.test(vieja)) location.replace(
+      /palestina|gaza|genocidio/.test(vieja) ? seccion("internacional")
+      : /^curso-[\d-]+\/movilizaciones/.test(vieja) ? "articulos/"
+      : /huelga|derecho/.test(vieja) ? "derechos.html"
+      : /afilia|unete/.test(vieja) ? "afiliate.html"
+      : /legaliza|organiza/.test(vieja) ? "organiza.html"
+      : /contact/.test(vieja) ? "contacto.html" : "articulos/");
   }
   const lat = $("#lateral");
   if (lat) lat.innerHTML = redondos + redes() + `<div class="lista">${N.slice(0, 6).map(mini).join("")}</div>`;
