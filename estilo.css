@@ -325,3 +325,21 @@ footer li.cabeza::before{display:none}
   .destacado div{padding:18px 20px}
   .texto .publi.vertical{margin-inline:auto}
 }
+/* Artículos secundarios: mismas medidas y comportamiento que en la web estatal (el principal no cambia) */
+.cuerpo{display:flow-root}
+.rejilla .card h2 a:hover,.rejilla .card h2 a:focus-visible{color:inherit;text-decoration:underline}
+.mini{color:#555}
+.mini:hover>span:last-child{text-decoration:none}
+.mini>span:last-child:hover,.mini:focus-visible>span:last-child{text-decoration:underline}
+@media(min-width:901px){
+  .rejilla{gap:32px 16px}
+  .cuerpo{height:215px;margin-bottom:12px;overflow:hidden}
+  .rejilla .card h2{font-size:21.3px;line-height:23px;margin:20px 19px 25px}
+  .rejilla .entradilla,[data-page=inicio] .rejilla .entradilla{display:block;min-height:0;margin:0 20px;font:16px/20px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  .rejilla .entradilla p,.rejilla .entradilla ul,.rejilla .entradilla ol{margin:0 0 16px}
+  .rejilla .card .pie{border-top:1px solid #bbb;padding:0 8px;font:10.65px/20px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#6c757d}
+  .lista{gap:10px}
+  .mini{grid-template-columns:133px 1fr;height:90px;min-height:0;line-height:16px}
+  .mini img.foto{width:133px}
+  .mini>span:last-child{align-self:start;max-height:73px;padding:9px 14px 0 15px;overflow:hidden}
+}

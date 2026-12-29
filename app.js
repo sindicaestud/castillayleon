@@ -55,8 +55,11 @@
   // Solo la imagen y el titular son enlace, para poder seleccionar el texto.
   const enlaceFoto = n => `<a class="ver" href="${url(n)}" tabindex="-1" aria-hidden="true">${foto(n)}</a>`;
   const titular = n => `<h2><a href="${url(n)}">${esc(n.titulo)}</a></h2>`;
-  const resto = n => `<div class="entradilla">${rico(n.entradilla)}</div><div class="pie">${fecha(n.fecha)}<b><a href="${seccion(n.categoria)}">${esc(cat(n)[0])}</a></b></div>`;
-  const card = n => `<article class="card">${enlaceFoto(n)}${titular(n)}${resto(n)}</article>`;
+  const entradilla = n => `<div class="entradilla">${rico(n.entradilla)}</div>`;
+  const pie = n => `<div class="pie">${fecha(n.fecha)}<b><a href="${seccion(n.categoria)}">${esc(cat(n)[0])}</a></b></div>`;
+  const resto = n => entradilla(n) + pie(n);
+  // El titular y el texto van en una caja de alto fijo: lo que no cabe se mete por debajo de la barra de la fecha.
+  const card = n => `<article class="card">${enlaceFoto(n)}<div class="cuerpo">${titular(n)}${entradilla(n)}</div>${pie(n)}</article>`;
   const destacada = n => `<article class="card grande"><div class="tapa">${enlaceFoto(n)}${titular(n)}</div>${resto(n)}</article>`;
   const mini = n => `<a class="mini" href="${url(n)}">${foto(n, false)}<span>${esc(n.titulo)}</span></a>`;
   // Botón con imagen subida desde el gestor, o el de color si no hay imagen.
@@ -277,8 +280,8 @@
       return (ini ? "…" : "") + h + esc(corte.slice(ult)) + (ini + corte.length < texto.length ? "…" : "");
     };
     const pinta = d => `<article class="card">${d.pagina && !d.imagen
-      ? `<a class="ver" href="${url(d)}" tabindex="-1" aria-hidden="true"><span class="foto cartel" style="--c:#8c0811"><b>${esc(d.titulo)}</b></span></a>` : enlaceFoto(d)}${titular(d)}
-      <div class="entradilla"><p>${trozo(d)}</p></div><div class="pie">${d.pagina ? "<b>Página</b>" : `${fecha(d.fecha)}<b><a href="${seccion(d.categoria)}">${esc(cat(d)[0])}</a></b>`}</div></article>`;
+      ? `<a class="ver" href="${url(d)}" tabindex="-1" aria-hidden="true"><span class="foto cartel" style="--c:#8c0811"><b>${esc(d.titulo)}</b></span></a>` : enlaceFoto(d)}<div class="cuerpo">${titular(d)}
+      <div class="entradilla"><p>${trozo(d)}</p></div></div><div class="pie">${d.pagina ? "<b>Página</b>" : `${fecha(d.fecha)}<b><a href="${seccion(d.categoria)}">${esc(cat(d)[0])}</a></b>`}</div></article>`;
     z.innerHTML = rotulo + (lista.length
       ? `<p class="cuenta" role="status">${lista.length === 1 ? "1 resultado" : lista.length + " resultados"}</p>` + rejilla(lista, "articulos/?q=" + encodeURIComponent(q) + "&", pinta)
       : `<p class="cuenta" role="status">No hay nada con «${esc(q)}». Prueba con menos palabras o mira <a href="articulos/">todos los artículos</a>.</p>`);
