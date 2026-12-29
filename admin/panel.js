@@ -243,11 +243,11 @@
         guarda(CLAVE, recuerda ? clave : "");
         let mas = "", malResto = false;
         if (resto.length) {
-          const desde = Math.ceil((Date.now() + DIA) / 3e5) * 3e5, cuando = enDiaYHora(desde);
+          const desde = Math.ceil((Date.now() + DIA) / 6e4) * 6e4, cuando = enDiaYHora(desde);
           ponLista(resto.join("\n")); apuntaPendiente(queda(resto, desde));
           ponAviso(["", "Mandando la lista de pendientes a coordinación…"]);
           mas = ` ${resto.length === 1 ? "Queda 1 pendiente" : `Quedan ${resto.length} pendientes`}, y se podrán mandar a partir del ${cuando}. La lista está guardada aquí`;
-          try { await manda(dir, { modo: "pendientes", claveAuth: clave, asunto, cuando, enviados: hechos, pendientes: resto.join("\n") }); mas += " y ha llegado por correo a coordinación."; }
+          try { await manda(dir, { modo: "pendientes", claveAuth: clave, asunto, cuando, desde, enviados: hechos, pendientes: resto.join("\n") }); mas += " y ha llegado por correo a coordinación."; }
           catch (e) { malResto = true; mas += ", pero no se ha podido mandar por correo a coordinación. Cópiala de Destinatarios."; }
         } else if (masivo) ponLista("");
         ponAviso([fallos.length || malResto ? "mal" : "bien", (fallos.length ? `Enviados ${hechos} de ${a.length}. No ha llegado a: ${fallos.join(" · ")}.` : masivo ? `Newsletter enviada a ${cuantos(hechos)}.` : `Prueba enviada a ${a[0]}. Mírala antes de mandarla a toda la lista.`) + mas]);
