@@ -237,7 +237,7 @@
   // Buscador: artículos y páginas enteros, con todas las palabras en cualquier orden, sin tildes y en singular o plural.
   async function buscaEn(q) {
     const rotulo = `<h1 class="titulo">Resultados: ${esc(q)}</h1>`;
-    document.title = C.nombre + " | Resultados: " + q;
+    document.title = "Resultados: " + q + " | " + C.nombre;
     $(".buscar input").value = q;
     z.innerHTML = rotulo + `<p class="cuenta" role="status">Buscando…</p>`;
     const raiz = p => p.length > 5 && p.endsWith("es") ? p.slice(0, -2) : p.length > 3 && p.endsWith("s") ? p.slice(0, -1) : p;
