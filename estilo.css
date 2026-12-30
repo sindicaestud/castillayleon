@@ -134,7 +134,7 @@ summary{cursor:pointer;padding:19px 34px;color:var(--rojo);font:900 20px Lato,Ar
 details div{padding:0 34px 20px;white-space:pre-line}
 .paginas{display:flex;flex-wrap:wrap;margin-top:36px}
 .paginas a{background:#fff;border:1px solid #ccc;padding:9px 14px;text-decoration:none;color:#444}
-.paginas a.on{background:#777;color:#fff}
+.paginas a.on{background:#777;color:#fff}.paginas span{padding:10px 8px;color:#444}
 
 /* Pie */
 footer{background:var(--rojo);color:#fff;font:13px/20px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}

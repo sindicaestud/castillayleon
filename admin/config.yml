@@ -60,7 +60,7 @@ collection_groups:
           - { field: published, label: Publicada }
         pagination: true
         search_fields: [title, autor, entradilla, body]
-        bulk_edit: { fields: [title, date, autor, published, destacada, cronica] }
+        bulk_edit: { fields: [title, date, autor, published, destacada, cronica, hemeroteca] }
         sortable_fields:
           fields: [date, title, autor]
           default: { field: date, direction: descending }
@@ -71,6 +71,7 @@ collection_groups:
           - { label: Borradores, field: published, pattern: false }
           - { label: Destacadas, field: destacada, pattern: true }
           - { label: Crónicas, field: cronica, pattern: true }
+          - { label: Hemeroteca, field: hemeroteca, pattern: true }
           - { label: Movimiento estudiantil, field: category, pattern: movimiento-estudiantil }
           - { label: Feminismo, field: category, pattern: feminismo }
           - { label: Antifascismo, field: category, pattern: antifascismo }
@@ -102,6 +103,7 @@ collection_groups:
               - { name: autor, label: Autor, widget: string, default: "Sindicato de Estudiantes · Castilla y León", hint: "Sale junto a la fecha, bajo el titular. Si firman varias organizaciones, sepáralas con · Si firma una persona, pon su nombre, un · y su cargo u organización." }
               - { name: destacada, label: Destacar en la portada, widget: boolean, default: false, required: false, hint: "Si hay varias destacadas, sale la más reciente." }
               - { name: cronica, label: Mostrar en Crónicas y fotos, widget: boolean, default: false, required: false }
+              - { name: hemeroteca, label: Hemeroteca, widget: boolean, default: false, required: false, hint: "Encendido, el artículo sigue en su sección, en el buscador y en Google, pero no sale en la portada." }
               - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto de las tarjetas, con negritas y enlaces: se ven entre 3 y 7 líneas. No sale dentro de la noticia. Vacía, se usa el principio del texto. Google también la lee: resume la noticia en una o dos frases." }
       - name: paginas
         label: Páginas

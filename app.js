@@ -139,8 +139,10 @@
     const total = Math.ceil(lista.length / 9);
     const pag = Math.min(total, Math.max(1, parseInt(P.get("p"), 10) || 1));
     let h = `<div class="rejilla">${lista.slice((pag - 1) * 9, pag * 9).map(n => pinta(n)).join("")}</div>`;
-    if (total > 1) h += `<div class="paginas">` + Array.from({ length: total }, (_, i) =>
-      `<a class="${i + 1 === pag ? "on" : ""}" href="${enlace}p=${i + 1}">${i + 1}</a>`).join("") + `</div>`;
+    // Con muchas páginas solo salen la primera, la última y las cercanas.
+    const cerca = Array.from({ length: total }, (_, i) => i + 1).filter(i => total < 10 || i === 1 || i === total || Math.abs(i - pag) < 3);
+    if (total > 1) h += `<div class="paginas">` + cerca.map((i, k) =>
+      (k && i - cerca[k - 1] > 1 ? `<span>…</span>` : "") + `<a class="${i === pag ? "on" : ""}" href="${enlace}p=${i}">${i}</a>`).join("") + `</div>`;
     return h;
   }
 
@@ -219,8 +221,8 @@
   // Contenido de cada página
   const z = $("#contenido");
   if (pagina === "inicio") {
-    const d = N.find(n => n.destacada) || N[0];
-    const r = N.filter(n => n !== d);
+    const v = N.filter(n => !n.hemeroteca), d = v.find(n => n.destacada) || v[0];
+    const r = v.filter(n => n !== d);
     z.innerHTML = `<h1 class="oculto">Sindicato de Estudiantes de Castilla y León</h1><div class="portada${post ? " igualada" : ""}"><div class="principal">${d ? destacada(d) : ""}
         ${banda("afiliate", "afiliate.html", "Afíliate y apoya", "la lucha en Castilla y León")}
         ${banda("newsletter", "newsletter.html", "Newsletter", "Recibe todas las novedades")}${redondos}</div>
@@ -311,7 +313,7 @@
       : /contact/.test(vieja) ? "contacto.html" : "articulos/");
   }
   const lat = $("#lateral");
-  if (lat) lat.innerHTML = redondos + redes() + `<div class="lista">${N.slice(0, 6).map(mini).join("")}</div>`;
+  if (lat) lat.innerHTML = redondos + redes() + `<div class="lista">${N.filter(n => !n.hemeroteca).slice(0, 6).map(mini).join("")}</div>`;
   const prov = $("#provincias");
   if (prov) prov.innerHTML = (K.provincias || []).map(p => [p.nombre, p.contacto]).filter(([, v]) => v || C.borrador)
     .map(([k, v]) => `<details><summary>${esc(k)}</summary><div>${v ? esc(v) : hueco("Falta el contacto de esta provincia")}</div></details>`).join("");
