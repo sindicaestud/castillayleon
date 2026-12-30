@@ -1,0 +1,5 @@
+---
+seccion: "movimiento-estudiantil"
+p: 2
+---
+{% include pagina.html seccion=page.seccion p=page.p %}

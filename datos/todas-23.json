@@ -1,0 +1,5 @@
+---
+seccion: ""
+p: 23
+---
+{% include pagina.html seccion=page.seccion p=page.p %}

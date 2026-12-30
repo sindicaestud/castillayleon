@@ -12,7 +12,7 @@
     const v = String((K.redes || {})[k] || "").trim();
     return !v || /^https?:\/\//i.test(v) ? v : v.includes("/") ? "https://" + v : PERFIL[k](k === "whatsapp" ? v : encodeURIComponent(v.replace(/^@/, "")));
   };
-  const N = [...window.NOTICIAS].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const N = [...(window.NOTICIAS || (window.PAGINA || {}).lista || [])].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const CAT = Object.fromEntries((K.secciones || []).map(s => [s.id, [s.nombre, s.color]]));
   const seccion = k => "articulos/" + k + "/";
   const REDES = {
@@ -140,11 +140,12 @@
     return C.borrador ? `<div class="red falta" style="--c:${r[3]}">${dentro} (falta enlace)</span></div>` : "";
   }).join("") + `</div>`;
 
-  function rejilla(lista, enlace, pinta = card) {
+  // Con «total», la lista ya es solo la página que toca.
+  function rejilla(lista, enlace, pinta = card, cuantos = 0) {
     if (!lista.length) return `<p>Todavía no hay nada publicado aquí.</p>`;
-    const total = Math.ceil(lista.length / 9);
+    const total = Math.ceil((cuantos || lista.length) / 9);
     const pag = Math.min(total, Math.max(1, parseInt(P.get("p"), 10) || 1));
-    let h = `<div class="rejilla">${lista.slice((pag - 1) * 9, pag * 9).map(n => pinta(n)).join("")}</div>`;
+    let h = `<div class="rejilla">${(cuantos ? lista : lista.slice((pag - 1) * 9, pag * 9)).map(n => pinta(n)).join("")}</div>`;
     // Con muchas páginas solo salen la primera, la última y las cercanas.
     const cerca = Array.from({ length: total }, (_, i) => i + 1).filter(i => total < 10 || i === 1 || i === total || Math.abs(i - pag) < 3);
     if (total > 1) h += `<div class="paginas">` + cerca.map((i, k) =>
@@ -240,7 +241,26 @@
   if (pagina === "noticias" && z) {
     const c = document.body.dataset.seccion || "", q = (P.get("q") || "").trim();
     if (q) buscaEn(q);
-    else z.innerHTML = `<h1 class="titulo">${esc(c ? CAT[c][0] : "Artículos")}</h1>` + rejilla(N.filter(n => !c || n.categoria === c), (c ? seccion(c) : "articulos/") + "?");
+    else listado(c);
+  }
+  // Cada página del listado trae solo sus 9 artículos. La primera viene ya dentro de la página.
+  function version() { return document.querySelector('script[src*="app.js"]').src.split("?")[1] || ""; }
+  async function listado(c) {
+    const titulo = `<h1 class="titulo">${esc(c ? CAT[c][0] : "Artículos")}</h1>`, dir = (c ? seccion(c) : "articulos/") + "?";
+    const total = window.PAGINA.total, pag = Math.min(Math.ceil(total / 9) || 1, Math.max(1, parseInt(P.get("p"), 10) || 1));
+    if (pag === 1) { z.innerHTML = titulo + rejilla(N, dir, card, total); return; }
+    z.innerHTML = titulo + `<p class="cuenta" role="status">Cargando…</p>`;
+    let lista;
+    try {
+      const r = await fetch(`datos/${c || "todas"}-${pag}.json?${version()}`);
+      if (!r.ok) throw 0;
+      lista = (await r.json()).lista;
+    } catch (e) {
+      // Recién publicado un artículo puede faltar la última página: entonces se saca de la lista entera.
+      await carga("noticias.js?" + version()).catch(() => {});
+      lista = [...(window.NOTICIAS || [])].sort((a, b) => b.fecha.localeCompare(a.fecha)).filter(n => !c || n.categoria === c).slice((pag - 1) * 9, pag * 9);
+    }
+    z.innerHTML = titulo + rejilla(lista, dir, card, total);
   }
   // Buscador: artículos y páginas enteros, con todas las palabras en cualquier orden, sin tildes y en singular o plural.
   async function buscaEn(q) {
@@ -254,15 +274,14 @@
     const palabras = [...new Set((utiles.length ? utiles : sueltas).map(raiz))];
     let datos;
     try {
-      const v = (document.querySelector('script[src*="app.js"]').src.split("?")[1] || "");
-      const r = await fetch("buscar.json?" + v);
+      const [r] = await Promise.all([fetch("buscar.json?" + version()), carga("noticias.js?" + version())]);
       if (!r.ok) throw 0;
       datos = await r.json();
     } catch (e) {
       z.innerHTML = rotulo + `<p class="cuenta">No se ha podido buscar. Recarga la página para intentarlo de nuevo.</p>`;
       return;
     }
-    const porUrl = Object.fromEntries(N.map(n => [n.url, n]));
+    const porUrl = Object.fromEntries(window.NOTICIAS.map(n => [n.url, n]));
     // Cada palabra tiene que empezar por lo buscado: «huelga» encuentra «huelgas», pero no «descuelga».
     const donde = (t, p) => (" " + t).search(new RegExp("[^a-z0-9]" + p));
     const lista = !palabras.length ? [] : datos.map(d => ({ ...d, ...porUrl[d.url] })).map(d => {

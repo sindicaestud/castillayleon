@@ -1,0 +1,5 @@
+---
+seccion: "obreros-y-estudiantes"
+p: 3
+---
+{% include pagina.html seccion=page.seccion p=page.p %}

@@ -1,0 +1,5 @@
+---
+seccion: "antifascismo"
+p: 3
+---
+{% include pagina.html seccion=page.seccion p=page.p %}

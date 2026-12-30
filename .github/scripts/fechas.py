@@ -38,3 +38,19 @@ for ruta in sorted(glob.glob("_noticias/**/*.md", recursive=True)):
         sale[f"/articulos/{seccion}/{final}/"] = {"publicado": publicado, "modificado": modificado}
 json.dump(sale, open("_data/fechas.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(len(sale), "artículos con fecha")
+
+# Páginas del listado, de 9 en 9: un archivo por página, que Jekyll rellena con _includes/pagina.html. La 1 va dentro de la propia sección.
+import os
+cuantos = {"": len(sale)}
+for u in sale:
+    s = u.split("/")[2]
+    cuantos[s] = cuantos.get(s, 0) + 1
+os.makedirs("datos", exist_ok=True)
+quedan = set()
+for s, n in cuantos.items():
+    for p in range(2, -(-n // 9) + 1):
+        f = f"datos/{s or 'todas'}-{p}.json"
+        quedan.add(f)
+        open(f, "w", encoding="utf-8").write(f"---\nseccion: \"{s}\"\np: {p}\n---\n{{% include pagina.html seccion=page.seccion p=page.p %}}\n")
+for f in set(glob.glob("datos/*.json")) - quedan:
+    os.remove(f)

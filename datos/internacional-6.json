@@ -1,0 +1,5 @@
+---
+seccion: "internacional"
+p: 6
+---
+{% include pagina.html seccion=page.seccion p=page.p %}

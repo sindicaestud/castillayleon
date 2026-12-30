@@ -1,0 +1,5 @@
+---
+seccion: "feminismo"
+p: 4
+---
+{% include pagina.html seccion=page.seccion p=page.p %}
