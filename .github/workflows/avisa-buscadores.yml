@@ -3,7 +3,7 @@ name: Tarjetas y buscadores
 on:
   push:
     branches: [main]
-    paths: ["_noticias/**", "_paginas/**", "_data/general.json", ".github/scripts/tarjetas.py", ".github/scripts/fechas.py", ".github/scripts/copias.py", "_data/botones.json"]
+    paths: ["_noticias/**", "_paginas/**", "_data/general.json", ".github/scripts/tarjetas.py", ".github/scripts/fechas.py"]
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
@@ -18,16 +18,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 0 }
-      - name: Copias ligeras de las fotos y horas de publicación
+      - name: Horas de publicación
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          pip install -q --break-system-packages pillow
-          python3 .github/scripts/copias.py
           python3 .github/scripts/fechas.py
-          git add fotos _data/copias.json _data/fechas.json
+          git add _data/fechas.json
           if ! git diff --cached --quiet; then
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Copias ligeras de las fotos y horas de publicación"
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Horas de publicación"
             git push -q || { git pull -q --rebase && git push -q; }
             gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null
           fi
