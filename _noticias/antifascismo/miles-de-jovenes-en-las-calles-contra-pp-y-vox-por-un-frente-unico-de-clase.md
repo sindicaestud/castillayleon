@@ -1,7 +1,7 @@
 ---
 title: "Miles de jóvenes en las calles contra PP y Vox. ¡Por un frente único de clase contra la extrema derecha!"
 category: antifascismo
-imagen: /img/articulos/miles-de-jovenes-en-las-calles-contra-pp-y-vox-por-un-frente.webp
+imagen: https://i.ibb.co/HTvVS2SZ/miles-de-jovenes-en-las-calles-contra-pp-y-vox-por.webp
 published: true
 date: 2026-12-01
 autor: "Sindicato de Estudiantes · Izquierda Revolucionaria"

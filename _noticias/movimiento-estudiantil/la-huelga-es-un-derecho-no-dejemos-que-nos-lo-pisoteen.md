@@ -1,7 +1,7 @@
 ---
 title: "La huelga es un derecho ¡No dejemos que nos lo pisoteen!"
 category: movimiento-estudiantil
-imagen: /img/articulos/la-huelga-es-un-derecho-no-dejemos-que-nos-lo-pisoteen.webp
+imagen: https://i.ibb.co/Q7FyTJn3/la-huelga-es-un-derecho-no-dejemos-que-nos-lo-piso.webp
 published: true
 date: 2026-11-19
 autor: "Sindicato de Estudiantes"

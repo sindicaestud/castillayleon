@@ -3,7 +3,7 @@ name: Tarjetas y buscadores
 on:
   push:
     branches: [main]
-    paths: ["_noticias/**", "_paginas/**", "_data/general.json", ".github/scripts/tarjetas.py", ".github/scripts/fechas.py"]
+    paths: ["_noticias/**", "_paginas/**", "_data/general.json", ".github/scripts/imagenes.py", "_data/botones.json", ".github/scripts/fechas.py"]
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
@@ -35,10 +35,10 @@ jobs:
         run: |
           pip install -q --break-system-packages pillow
           (sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr) > /dev/null || true
-          python3 .github/scripts/tarjetas.py
-          git add tarjetas boletin _data/tarjetas.json _data/boletin.json
+          python3 .github/scripts/imagenes.py
+          git add boletin _data/imagenes.json _data/boletin.json
           if ! git diff --cached --quiet; then
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Imágenes para compartir en redes"
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Enlaces de las imágenes en imgBB"
             git push -q || { git pull -q --rebase && git push -q; }
             gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null
           elif [ "$GITHUB_EVENT_NAME" = schedule ]; then

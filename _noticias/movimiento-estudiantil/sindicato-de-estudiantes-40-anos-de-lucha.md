@@ -1,7 +1,7 @@
 ---
 title: "Sindicato de Estudiantes | 40 años de lucha"
 category: movimiento-estudiantil
-imagen: /img/articulos/sindicato-de-estudiantes-40-anos-de-lucha.webp
+imagen: https://i.ibb.co/d4RpxpH9/sindicato-de-estudiantes-40-anos-de-lucha.webp
 published: true
 date: 2026-11-09
 autor: "Sindicato de Estudiantes"

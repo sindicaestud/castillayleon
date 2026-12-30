@@ -1,7 +1,7 @@
 ---
 title: "Este 25N: Feministas antifascistas contra la violencia machista. ¡TODAS A LAS CALLES!"
 category: feminismo
-imagen: /img/articulos/este-25n-feministas-antifascistas-contra-la-violencia-machis.webp
+imagen: https://i.ibb.co/S4hbCYty/este-25n-feministas-antifascistas-contra-la-violen.webp
 published: true
 date: 2026-11-20
 autor: "Libres y Combativas · Sindicato de Estudiantes"

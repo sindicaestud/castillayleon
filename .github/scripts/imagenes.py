@@ -1,13 +1,17 @@
-"""Crea las imágenes de 1200 × 628 que enseñan X, WhatsApp o Facebook al compartir un enlace.
-La foto llena todo el marco, sin franjas. Como el marco es más apaisado que las fotos, se recorta un poco por arriba o por abajo:
+"""Prepara las versiones de cada foto y las sube a imgBB, donde se alojan todas las imágenes: aquí solo se guardan sus enlaces
+(_data/imagenes.json). «card» es la de 1200 × 628 que enseñan X, WhatsApp o Facebook al compartir; «m», la ligera de las tarjetas
+y los botones; «g», la grande del artículo. Las versiones ligeras no se hacen si la original ya pesa poco.
+La foto de «card» llena todo el marco, sin franjas. Como el marco es más apaisado que las fotos, se recorta un poco por arriba o por abajo:
 se lee el texto de los carteles y pancartas para no cortarlo."""
-import glob, io, json, os, re, shutil, subprocess, urllib.request
+import glob, io, json, os, re, shutil, subprocess, threading, time, urllib.request, uuid
+from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageChops, ImageFilter, ImageOps, ImageStat
 
 W, H = 1200, 628
 VERSION = "v2"  # Se cambia si cambia el diseño: X solo vuelve a mirar una imagen si cambia de nombre.
+PASARELA = "https://imagenes-castillayleon.yellow-cherry-0a60.workers.dev"
+SUBIDAS_MAX, MINUTOS = 330, 13  # Por vez, para no pasar el límite de GitHub. Lo que falte se hace en la siguiente.
 ABAJO = {"hRJVxYLj"}  # Fotos con una pancarta abajo que el programa no sabe leer.
-os.makedirs("tarjetas", exist_ok=True)
 
 
 def clave(url):
@@ -73,55 +77,98 @@ def llena(im, k):
     return ImageOps.fit(im, (W, H), Image.LANCZOS, centering=(0.5, donde))
 
 
+def bytes_de(im, formato, calidad):
+    b = io.BytesIO()
+    im.save(b, formato, quality=calidad, **({"method": 6} if formato == "WEBP" else {"optimize": True, "progressive": True}))
+    return b.getvalue()
+
+
+def sube(datos, nombre, tipo):
+    """A imgBB por la misma pasarela que usa el panel. Devuelve el enlace."""
+    raya = uuid.uuid4().hex
+    cuerpo = f'--{raya}\r\nContent-Disposition: form-data; name="imagen"; filename="{nombre}"\r\nContent-Type: {tipo}\r\n\r\n'.encode() + datos + f"\r\n--{raya}--\r\n".encode()
+    for i in range(3):
+        try:
+            p = urllib.request.Request(PASARELA, cuerpo, {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Origin": "https://www.sindicatodeestudiantescyl.net",
+                "User-Agent": "Mozilla/5.0 (castillayleon)", "Content-Type": "multipart/form-data; boundary=" + raya})
+            return json.load(urllib.request.urlopen(p, timeout=90))["url"]
+        except Exception as e:
+            error = e
+            time.sleep(5 * (i + 1))
+    raise error
+
+
 fotos = {}
-for f in glob.glob("_noticias/**/*.md", recursive=True) + glob.glob("_paginas/*.md"):
+fecha = lambda f: (re.search(r"^date:\s*[\"']?([\d-]+)", open(f, encoding="utf-8").read(), re.M) or ["", ""])[1]
+for f in sorted(glob.glob("_noticias/**/*.md", recursive=True), key=fecha, reverse=True) + glob.glob("_paginas/*.md"):
     m = re.search(r"^imagen:\s*[\"']?(\S+?)[\"']?\s*$", open(f, encoding="utf-8").read().split("\n---", 1)[0], re.M)
     if m and clave(m[1]):
-        fotos[clave(m[1])] = (m[1], False)
+        fotos[clave(m[1])] = (m[1], "foto")
+for u in re.findall(r"https://i\.ibb\.co/[^\"\s]+", open("_data/botones.json", encoding="utf-8").read()):
+    fotos.setdefault(clave(u), (u, "boton"))
 logo = json.load(open("_data/general.json", encoding="utf-8")).get("logo")
 if clave(logo):
-    fotos[clave(logo)] = (logo, True)
+    fotos[clave(logo)] = (logo, "logo")
 
-for k, (url, es_logo) in fotos.items():
-    ruta = f"tarjetas/{k}-{VERSION}.jpg"
-    if os.path.exists(ruta):
-        continue
+try:
+    hechas = json.load(open("_data/imagenes.json", encoding="utf-8"))
+except FileNotFoundError:
+    hechas = {}
+hechas = {k: v for k, v in hechas.items() if k in fotos}
+inicio, cuenta, cerrojo = time.time(), [0], threading.Lock()
+
+
+def prepara(k):
+    url, tipo = fotos[k]
+    v = dict(hechas.get(k, {}))
+    faltan = [c for c in ("m", "g") if c not in v and (c == "m" or tipo == "foto")] + (["card"] if tipo != "boton" and v.get("v") != VERSION else [])
+    if not faltan or time.time() - inicio > MINUTOS * 60:
+        return
+    with cerrojo:
+        if cuenta[0] + len(faltan) > SUBIDAS_MAX:
+            return
+        cuenta[0] += len(faltan)
     try:
         if url.startswith("/"):
             datos = open(url[1:], "rb").read()
         else:
             p = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (castillayleon)"})
-            datos = urllib.request.urlopen(p, timeout=40).read()
-        im = ImageOps.exif_transpose(Image.open(io.BytesIO(datos))).convert("RGBA")
+            datos = urllib.request.urlopen(p, timeout=60).read()
+        im = Image.open(io.BytesIO(datos))
+        quieta = not getattr(im, "is_animated", False)
+        im = ImageOps.exif_transpose(im).convert("RGBA")
+        lisa = im if im.getextrema()[3][0] < 255 else im.convert("RGB")
+        for c, ancho, calidad in (("m", 720, 82), ("g", 1300, 84)):
+            if c in faltan:
+                chica = lisa if lisa.width <= ancho else lisa.resize((ancho, round(lisa.height * ancho / lisa.width)), Image.LANCZOS)
+                b = bytes_de(chica, "WEBP", calidad)
+                vale = quieta and len(b) < len(datos) * 0.8 and (c == "m" or len(datos) > 150000)
+                v[c] = sube(b, f"{k}-{c}.webp", "image/webp") if vale else ""
+        if "card" in faltan:
+            plana = Image.new("RGBA", im.size, "#ededed" if tipo == "logo" else "white")
+            plana.alpha_composite(im)
+            plana = plana.convert("RGB")
+            if tipo == "logo":
+                fondo = Image.new("RGB", (W, H), "#ededed")
+                dentro = ImageOps.contain(plana, (520, 520), Image.LANCZOS)
+                fondo.paste(dentro, ((W - dentro.width) // 2, (H - dentro.height) // 2))
+            else:
+                fondo = llena(plana, k)
+            v["card"], v["v"] = sube(bytes_de(fondo, "JPEG", 84), f"{k}-{VERSION}.jpg", "image/jpeg"), VERSION
+        print(k, *faltan)
     except Exception as e:
-        print(f"::warning::No se ha podido leer {url}: {e}")
-        continue
-    plana = Image.new("RGBA", im.size, "#ededed" if es_logo else "white")
-    plana.alpha_composite(im)
-    im = plana.convert("RGB")
-    if es_logo:
-        fondo = Image.new("RGB", (W, H), "#ededed")
-        im = ImageOps.contain(im, (520, 520), Image.LANCZOS)
-        fondo.paste(im, ((W - im.width) // 2, (H - im.height) // 2))
-    else:
-        fondo = llena(im, k)
-    fondo.save(ruta, quality=84, optimize=True, progressive=True)
-    print(ruta, os.path.getsize(ruta) // 1024, "KB")
+        print(f"::warning::No se ha podido preparar {url}: {e}")
+    if v:
+        hechas[k] = v
 
-hechas = {k: f"{k}-{VERSION}.jpg" for k in sorted(fotos) if os.path.exists(f"tarjetas/{k}-{VERSION}.jpg")}
-# Las viejas solo se quitan cuando ya existe la nueva o la foto no se usa.
-for f in glob.glob("tarjetas/*.jpg"):
-    n = os.path.basename(f)
-    k = n[:-4].removesuffix("-" + VERSION)
-    if n in hechas.values():
-        continue
-    if k in fotos and k not in hechas:
-        hechas[k] = n
-    else:
-        os.remove(f)
-json.dump(hechas, open("_data/tarjetas.json", "w"), indent=1)
 
-# Fotos de la newsletter: 536 × 384, en JPG y en la propia web, para que la herramienta de envío las meta dentro del correo.
+# Primero lo último publicado, que es lo que se comparte.
+with ThreadPoolExecutor(4) as ex:
+    list(ex.map(prepara, fotos))
+json.dump(dict(sorted(hechas.items())), open("_data/imagenes.json", "w"), indent=1)
+print(cuenta[0], "imágenes subidas;", sum("card" not in v for v in hechas.values()), "por terminar")
+
+# Fotos de la newsletter: 536 × 384, las únicas que se guardan aquí: imgBB no deja usarlas en correos. Solo hay las de los 15 últimos artículos.
 import hashlib
 os.makedirs("boletin", exist_ok=True)
 ultimas = []

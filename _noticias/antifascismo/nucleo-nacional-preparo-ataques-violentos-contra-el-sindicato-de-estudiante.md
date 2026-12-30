@@ -1,7 +1,7 @@
 ---
 title: "Núcleo Nacional preparó ataques violentos contra el Sindicato de Estudiantes"
 category: antifascismo
-imagen: /img/articulos/nucleo-nacional-preparo-ataques-violentos-contra-el-sindicat.webp
+imagen: https://i.ibb.co/d4jxwVR0/nucleo-nacional-preparo-ataques-violentos-contra-e.webp
 published: true
 date: 2026-11-18
 autor: "Sindicato de Estudiantes · Izquierda Revolucionaria"

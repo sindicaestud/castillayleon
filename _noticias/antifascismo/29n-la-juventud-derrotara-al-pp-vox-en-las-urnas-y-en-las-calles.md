@@ -1,7 +1,7 @@
 ---
 title: "29N | La juventud derrotará al PP-Vox en las urnas y en las calles"
 category: antifascismo
-imagen: /img/articulos/29n-la-juventud-derrotara-al-pp-vox-en-las-urnas-y-en-las-ca.webp
+imagen: https://i.ibb.co/v4wwbZbm/29n-la-juventud-derrotara-al-pp-vox-en-las-urnas-y.webp
 published: true
 date: 2026-11-25
 autor: "Declaración del Sindicato de Estudiantes"

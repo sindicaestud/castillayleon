@@ -1,7 +1,7 @@
 ---
 title: "¡La huelga general es un éxito rotundo!"
 category: obreros-y-estudiantes
-imagen: /img/articulos/la-huelga-general-es-un-exito-rotundo.webp
+imagen: https://i.ibb.co/SDQDXpXH/la-huelga-general-es-un-exito-rotundo.webp
 published: true
 date: 2026-11-11
 autor: "Sindicato de Estudiantes · Izquierda Revolucionaria"

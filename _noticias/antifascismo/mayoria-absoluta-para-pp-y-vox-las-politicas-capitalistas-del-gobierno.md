@@ -1,7 +1,7 @@
 ---
 title: "Mayoría absoluta para PP y Vox. Las políticas capitalistas del Gobierno “progresista” asfaltan el triunfo de la reacción"
 category: antifascismo
-imagen: /img/articulos/mayoria-absoluta-para-pp-y-vox-las-politicas-capitalistas-de.webp
+imagen: https://i.ibb.co/b52shngQ/mayoria-absoluta-para-pp-y-vox-las-politicas-capit.webp
 published: true
 date: 2026-12-01
 autor: "Declaración del Sindicato de Estudiantes"

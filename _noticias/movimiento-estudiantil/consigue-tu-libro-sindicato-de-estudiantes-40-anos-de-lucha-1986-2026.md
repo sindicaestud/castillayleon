@@ -1,7 +1,7 @@
 ---
 title: "Consigue tu libro: Sindicato de Estudiantes. 40 años de lucha. 1986-2026"
 category: movimiento-estudiantil
-imagen: /img/articulos/consigue-tu-libro-sindicato-de-estudiantes-40-anos-de-lucha.webp
+imagen: https://i.ibb.co/CpHD7pTR/consigue-tu-libro-sindicato-de-estudiantes-40-anos.webp
 published: true
 date: 2026-12-11
 autor: "Sindicato de Estudiantes"

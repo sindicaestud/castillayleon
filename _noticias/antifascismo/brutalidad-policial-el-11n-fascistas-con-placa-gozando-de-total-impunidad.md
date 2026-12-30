@@ -1,7 +1,7 @@
 ---
 title: "Brutalidad policial el 11N. Fascistas con placa gozando de total impunidad"
 category: antifascismo
-imagen: /img/articulos/brutalidad-policial-el-11n-fascistas-con-placa-gozando-de-to.webp
+imagen: https://i.ibb.co/ZsNQkf0/brutalidad-policial-el-11n-fascistas-con-placa-goz.webp
 published: true
 date: 2026-11-13
 autor: "Juan Ignacio Ramos · Secretario General de Izquierda Revolucionaria"
