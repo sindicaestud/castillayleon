@@ -3,14 +3,14 @@
 y los botones; «g», la grande del artículo. Las versiones ligeras no se hacen si la original ya pesa poco.
 La foto de «card» llena todo el marco, sin franjas. Como el marco es más apaisado que las fotos, se recorta un poco por arriba o por abajo:
 se lee el texto de los carteles y pancartas para no cortarlo."""
-import glob, io, json, os, re, shutil, subprocess, threading, time, urllib.request, uuid
+import glob, io, json, os, re, shutil, subprocess, threading, time, urllib.error, urllib.request, uuid
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageChops, ImageFilter, ImageOps, ImageStat
 
 W, H = 1200, 628
 VERSION = "v2"  # Se cambia si cambia el diseño: X solo vuelve a mirar una imagen si cambia de nombre.
 PASARELA = "https://imagenes-castillayleon.yellow-cherry-0a60.workers.dev"
-SUBIDAS_MAX, MINUTOS = 330, 13  # Por vez, para no pasar el límite de GitHub. Lo que falte se hace en la siguiente.
+SUBIDAS_MAX, MINUTOS = 60, 10  # Por vez, para dejar margen en imgBB a las fotos del panel. Lo que falte se hace en la siguiente.
 ABAJO = {"hRJVxYLj"}  # Fotos con una pancarta abajo que el programa no sabe leer.
 
 
@@ -77,6 +77,9 @@ def llena(im, k):
     return ImageOps.fit(im, (W, H), Image.LANCZOS, centering=(0.5, donde))
 
 
+para = threading.Event()
+
+
 def bytes_de(im, formato, calidad):
     b = io.BytesIO()
     im.save(b, formato, quality=calidad, **({"method": 6} if formato == "WEBP" else {"optimize": True, "progressive": True}))
@@ -92,9 +95,14 @@ def sube(datos, nombre, tipo):
             p = urllib.request.Request(PASARELA, cuerpo, {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Origin": "https://www.sindicatodeestudiantescyl.net",
                 "User-Agent": "Mozilla/5.0 (castillayleon)", "Content-Type": "multipart/form-data; boundary=" + raya})
             return json.load(urllib.request.urlopen(p, timeout=90))["url"]
+        except urllib.error.HTTPError as e:
+            error = RuntimeError(f"{e.code} {e.read()[:300].decode(errors='replace')}")
+            if "limit" in str(error).lower():  # imgBB no admite más por ahora
+                para.set()
+                break
         except Exception as e:
             error = e
-            time.sleep(5 * (i + 1))
+        time.sleep(5 * (i + 1))
     raise error
 
 
@@ -122,7 +130,7 @@ def prepara(k):
     url, tipo = fotos[k]
     v = dict(hechas.get(k, {}))
     faltan = [c for c in ("m", "g") if c not in v and (c == "m" or tipo == "foto")] + (["card"] if tipo != "boton" and v.get("v") != VERSION else [])
-    if not faltan or time.time() - inicio > MINUTOS * 60:
+    if not faltan or para.is_set() or time.time() - inicio > MINUTOS * 60:
         return
     with cerrojo:
         if cuenta[0] + len(faltan) > SUBIDAS_MAX:
