@@ -2,7 +2,7 @@
 {% if include.base %}<base href="{{ site.baseurl }}/">
 {% endif %}<title>{{ titular }}{% unless include.portada %} | Castilla y León{% endunless %}</title>
 <meta name="description" content="{{ resumen }}">
-<meta name="robots" content="{% if include.oculta %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
+<meta name="robots" content="{% if include.oculta %}noindex,follow{% else %}index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1{% endif %}">
 <link rel="canonical" href="{{ raiz }}{{ include.ruta }}">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/img/icono-144.png" sizes="144x144"><link rel="apple-touch-icon" href="/img/icono-180.png">
 <link rel="alternate" type="application/rss+xml" title="Artículos" href="{{ raiz }}/feed.xml">

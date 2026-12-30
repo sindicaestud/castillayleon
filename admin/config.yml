@@ -80,7 +80,7 @@ collection_groups:
           - name: contenido
             label: Contenido
             fields:
-              - { name: title, label: Titular, widget: string }
+              - { name: title, label: Titular, widget: string, hint: "Para salir en Google, di qué pasa, dónde y cuándo con las palabras que buscaría la gente, y mejor en menos de 110 caracteres." }
               - name: category
                 label: Sección
                 widget: select
@@ -99,10 +99,10 @@ collection_groups:
             fields:
               - { name: published, label: Publicada, widget: boolean, default: true, required: false, hint: "Apágalo para guardarla como borrador: se queda en el panel y no sale en la web. Enciéndelo cuando quieras publicarla." }
               - { name: date, label: Fecha, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
-              - { name: autor, label: Autor, widget: string, default: "Sindicato de Estudiantes · Castilla y León", hint: "Sale junto a la fecha, bajo el titular. Si firman varias organizaciones, sepáralas con ·" }
+              - { name: autor, label: Autor, widget: string, default: "Sindicato de Estudiantes · Castilla y León", hint: "Sale junto a la fecha, bajo el titular. Si firman varias organizaciones, sepáralas con · Si firma una persona, pon su nombre, un · y su cargo u organización." }
               - { name: destacada, label: Destacar en la portada, widget: boolean, default: false, required: false, hint: "Si hay varias destacadas, sale la más reciente." }
               - { name: cronica, label: Mostrar en Crónicas y fotos, widget: boolean, default: false, required: false }
-              - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto de las tarjetas, con negritas y enlaces: se ven entre 3 y 7 líneas. No sale dentro de la noticia. Vacía, se usa el principio del texto." }
+              - { name: entradilla, label: Entradilla, widget: richtext, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Texto corto de las tarjetas, con negritas y enlaces: se ven entre 3 y 7 líneas. No sale dentro de la noticia. Vacía, se usa el principio del texto. Google también la lee: resume la noticia en una o dos frases." }
       - name: paginas
         label: Páginas
         icon: article

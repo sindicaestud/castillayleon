@@ -1,0 +1,6 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{% comment %} Artículos de los últimos dos días, para Google Noticias. La hora sale de _data/fechas.json. {% endcomment %}{% assign raiz = site.url | append: site.baseurl %}{% assign limite = site.time | date: "%s" | minus: 172800 | date: "%Y%m%d" | plus: 0 %}{% assign hoy = site.time | date: "%Y%m%d" | plus: 0 %}{% assign lista = site.noticias | sort: "date" | reverse %}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">{% for n in lista %}{% assign dia = n.date | date: "%Y%m%d" | plus: 0 %}{% assign inicio = n.title | slice: 0, 7 %}{% if dia >= limite and dia <= hoy and inicio != "Ejemplo" %}{% assign publicado = n.date | date: "%Y-%m-%d" %}{% assign f = site.data.fechas[n.url] %}{% assign d = f.publicado | slice: 0, 10 %}{% if d == publicado %}{% assign publicado = f.publicado %}{% endif %}
+<url><loc>{{ raiz }}{{ n.url }}</loc><news:news><news:publication><news:name>Sindicato de Estudiantes de CyL</news:name><news:language>es</news:language></news:publication><news:publication_date>{{ publicado }}</news:publication_date><news:title>{{ n.title | xml_escape }}</news:title></news:news></url>{% endif %}{% endfor %}
+</urlset>

@@ -1,0 +1,17 @@
+---
+---
+# Sindicato de Estudiantes de Castilla y León
+
+> Web del Sindicato de Estudiantes en Castilla y León: noticias, convocatorias, derechos de los estudiantes y cómo afiliarse. Es la sección en Castilla y León del Sindicato de Estudiantes, una organización estudiantil de izquierdas de ámbito estatal.
+{% assign raiz = site.url | append: site.baseurl %}
+## Páginas
+{% for p in site.paginas %}{% assign id = p.path | split: "/" | last | split: "." | first %}{% unless id == "privacidad" or id == "cookies" %}
+- [{{ p.title }}]({{ raiz }}/{{ id }}.html){% endunless %}{% endfor %}
+
+## Secciones
+{% for s in site.data.secciones %}
+- [{{ s.nombre }}]({{ raiz }}/articulos/{{ s.id }}/): {{ s.descripcion }}{% endfor %}
+
+## Artículos
+{% assign lista = site.noticias | sort: "date" | reverse %}{% for n in lista %}{% assign inicio = n.title | slice: 0, 7 %}{% unless inicio == "Ejemplo" %}
+- [{{ n.title }}]({{ raiz }}{{ n.url }}) ({{ n.date | date: "%d/%m/%Y" }}){% endunless %}{% endfor %}

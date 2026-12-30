@@ -1,6 +1,27 @@
 ---
 ---
+# Todos los buscadores y las inteligencias artificiales pueden leer la web entera y citarla.
 User-agent: *
 Allow: /
 
+# Google: buscador, noticias, imágenes y sus inteligencias artificiales
+User-agent: Googlebot
+User-agent: Googlebot-News
+User-agent: Googlebot-Image
+User-agent: Google-Extended
+Allow: /
+
+# Otros buscadores y asistentes
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml
+Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap-noticias.xml
