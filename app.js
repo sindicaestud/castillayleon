@@ -34,14 +34,17 @@
   const fecha = f => new Date(f + "T12:00").toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" }).replace(/ de /g, " ");
   const hueco = t => C.borrador ? `<span class="hueco">${t}</span>` : "";
 
-  const ligera = u => (window.CONFIG.ligeras || {})[u] || u;
+  // Con «Fotos rápidas» (Ajustes generales), las fotos de imgBB pasan por Cloudflare, que guarda una copia una semana.
+  const IBB = "https://i.ibb.co/", RAPIDA = "https://imagenes-castillayleon.yellow-cherry-0a60.workers.dev/f/";
+  const via = u => G.fotos_rapidas ? String(u || "").replace(IBB, RAPIDA) : u;
+  const ligera = u => via((window.CONFIG.ligeras || {})[u] || u);
   // Si una foto falla, se vuelve a pedir la original de imgBB, hasta tres veces.
-  const reintenta = i => { const u = i.dataset.original, n = +i.dataset.intento || 0; if (!u || n > 2) return; i.dataset.intento = n + 1; setTimeout(() => { i.src = u + (n ? "?r=" + n : ""); }, n * 2000); };
+  const reintenta = i => { const u = i.dataset.original || (i.src.startsWith(RAPIDA) ? i.src.replace(RAPIDA, IBB) : ""), n = +i.dataset.intento || 0; if (!u || n > 2) return; i.dataset.intento = n + 1; setTimeout(() => { i.src = u + (n ? "?r=" + n : ""); }, n * 2000); };
   document.addEventListener("error", e => { if (e.target.tagName === "IMG") reintenta(e.target); }, true);
-  document.querySelectorAll("img[data-original]").forEach(i => { if (i.complete && !i.naturalWidth) reintenta(i); });
+  document.querySelectorAll("#contenido img, #articulo img, main img.foto").forEach(i => { if (i.complete && !i.naturalWidth) reintenta(i); });
   let pintadas = 0;
   const foto = (n, rotulo) => n.imagen
-    ? `<img class="foto"${pintadas++ < 3 ? "" : ` loading="lazy"`} decoding="async" alt="" src="${esc(n.mini || n.imagen)}" data-original="${esc(n.imagen)}">`
+    ? `<img class="foto"${pintadas++ < 3 ? "" : ` loading="lazy"`} decoding="async" alt="" src="${esc(via(n.mini || n.imagen))}" data-original="${esc(n.imagen)}">`
     : `<span class="foto cartel" style="--c:${cat(n)[1]}"><b>${rotulo === false ? "" : esc(cat(n)[0])}</b></span>`;
   const url = n => esc(n.url);
   // Entradilla con formato: solo negrita, cursiva, listas y enlaces seguros.

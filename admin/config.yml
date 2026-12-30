@@ -295,6 +295,7 @@ collection_groups:
           - name: estado
             label: Mantenimiento
             fields:
+              - { name: fotos_rapidas, label: Fotos rápidas, widget: boolean, default: true, required: false, hint: "Las fotos siguen alojadas en imgBB. Encendido, Cloudflare guarda una copia de cada una durante una semana para darla más rápido. Apagado, vienen directamente de imgBB." }
               - { name: borrador, label: Web en preparación, widget: boolean, default: false, required: false, hint: "Muestra el aviso amarillo y los huecos que faltan. Apágalo al terminar." }
       - name: provincias
         label: Provincias

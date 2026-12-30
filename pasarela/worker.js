@@ -38,6 +38,9 @@ export default {
   async fetch(peticion, env) {
     const origen = peticion.headers.get("Origin") || "";
     if (peticion.method === "OPTIONS") return responde({}, 200, origen);
+    // Fotos de imgBB por el camino corto: Cloudflare guarda una copia un tiempo y, cuando caduca, la vuelve a pedir a imgBB.
+    const foto = new URL(peticion.url).pathname.match(/^\/f\/([\w-]{4,20}\/[\w.-]{1,120}\.(?:webp|jpe?g|png|gif|avif))$/i);
+    if (foto && peticion.method === "GET") { const f = await fetch("https://i.ibb.co/" + foto[1], { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 604800, "300-599": 0 } } }); const tipo = f.headers.get("Content-Type") || ""; if (!f.ok || !tipo.startsWith("image/")) return new Response("No existe", { status: 404, headers: { "Cache-Control": "no-store" } }); return new Response(f.body, { headers: { "Content-Type": tipo, "Cache-Control": "public, max-age=604800", "Access-Control-Allow-Origin": "*", "Access-Control-Expose-Headers": "X-Copia", "X-Content-Type-Options": "nosniff", "X-Copia": f.headers.get("CF-Cache-Status") || "" } }); }
     if (peticion.method === "GET") return responde({ pasarela: "activa", clave: Boolean(env.IMGBB_KEY) }, 200, origen);
     if (peticion.method !== "POST") return responde({ error: "Método no permitido." }, 405, origen);
     if (!ORIGENES.includes(origen)) return responde({ error: "Origen no permitido." }, 403, origen);
