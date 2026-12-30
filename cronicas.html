@@ -3,4 +3,4 @@
 <!DOCTYPE html>
 <html lang="es"><head>{% assign cro = site.noticias | where: "cronica", true %}{% if cro.size == 0 %}{% assign oculta = true %}{% else %}{% assign oculta = false %}{% endif %}{% include cabeza.html oculta=oculta titulo="Crónicas y fotos" desc="Crónicas y fotos de las movilizaciones estudiantiles en Castilla y León." ruta=page.url %}</head>
 <body data-page="cronicas"><main class="w" id="contenido"><h1 class="titulo">Crónicas y fotos</h1>{% for n in cro %}<p><a href="{{ n.url | remove_first: '/' }}">{{ n.title | escape }}</a></p>{% endfor %}</main>
-{% include guiones.html %}</body></html>
+{% include guiones.html todas=true %}</body></html>

@@ -4,4 +4,4 @@
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"{{ raiz }}/"},{"@type":"ListItem","position":2,"name":"Artículos","item":"{{ raiz }}/articulos/"}{% if s %},{"@type":"ListItem","position":3,"name":{{ s.nombre | jsonify }},"item":"{{ raiz }}{{ page.url }}"}{% endif %}]}]}</script></head>
 <body data-page="noticias" data-seccion="{{ page.seccion }}"><main class="w" id="contenido"><h1 class="titulo">{{ nombre }}</h1>
 {% include lista.html seccion=page.seccion %}</main>
-{% include guiones.html %}</body></html>
+{% include guiones.html todas=true %}</body></html>
